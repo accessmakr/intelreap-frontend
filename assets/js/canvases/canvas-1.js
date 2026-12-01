@@ -57,9 +57,12 @@ const Canvas1 = (() => {
       n.upstreamProvider || '—'
     )
 
-    // Shown only when an ASN was actually found for the address
     setText('c1-announcement-status',
-      n.asn ? (n.announcementStatus || '—') : '—'
+      n.announcementStatus || '—'
+    )
+
+    setText('c1-bgp-route-status',
+      n.bgpRouteStatus || '—'
     )
 
     // Network health score with color
