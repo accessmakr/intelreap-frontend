@@ -150,12 +150,12 @@
           "name": "What is BGP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "BGP, the Border Gateway Protocol, is how networks announce to the rest of the internet which IP ranges they are responsible for. The Announcement Status row reflects only that your address was found in an ASN database built from public routing data. This panel does not run a live BGP test."
+            "text": "BGP, the Border Gateway Protocol, is how networks announce to the rest of the internet which IP ranges they are responsible for. The Announcement Status row reflects that your address was found in an ASN database built from public routing data. The BGP Route Status row shows the expected state, not a live test."
           }
         },
         {
           "@type": "Question",
-          "name": "What does Typical Upstream mean?",
+          "name": "What does the Upstream Provider row show?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "An upstream provider is the larger network an ISP connects through to reach the rest of the internet. It affects routing efficiency, latency to distant destinations and resilience if the ISP has an outage. This panel shows only a typical description for your network’s tier, not the name of your provider’s actual upstream network."
@@ -174,15 +174,15 @@
           "name": "Is the route status measured live?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Your address is looked up in an ASN database built from public routing data, and finding it there means the network is visible on the internet. This panel does not run a live routing test."
+            "text": "No. Your address is looked up in an ASN database built from public routing data, and finding it there means the network is visible on the internet. The BGP Route Status row shows the expected state, not a live routing test."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does the address block look so broad?",
+          "name": "Why does the IP range look so broad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It groups the first part of your address, a /16 for IPv4 or a /48 for IPv6. The block your provider actually announces can be larger or smaller."
+            "text": "It groups the first part of your address, a /16 for IPv4 or a /48 for IPv6. The range your provider actually announces can be larger or smaller."
           }
         }
       ]
@@ -259,19 +259,20 @@
               <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.asn_number">ASN Number</span><span class="ndic-param-value" id="c1-asn-number">—</span></div>
               <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.asn_owner">ASN Owner</span><span class="ndic-param-value" id="c1-asn-owner">—</span></div>
               <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.asn_type">ASN Type</span><span class="ndic-param-value" id="c1-asn-type">—</span></div>
-              <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.network_tier">Network Tier (estimated)</span><span class="ndic-param-value" id="c1-network-tier">—</span></div>
-              <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.ip_range">Address Block</span><span class="ndic-param-value" id="c1-ip-range">—</span></div>
+              <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.network_tier">Network Tier</span><span class="ndic-param-value" id="c1-network-tier">—</span></div>
+              <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.ip_range">IP Range</span><span class="ndic-param-value" id="c1-ip-range">—</span></div>
               <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.allocation_registry">Allocation Registry</span><span class="ndic-param-value" id="c1-allocation-registry">—</span></div>
               <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.route_origin">Route Origin</span><span class="ndic-param-value" id="c1-route-origin">—</span></div>
               <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.peering_count">Estimated Peering Count</span><span class="ndic-param-value" id="c1-peering-count">—</span></div>
-              <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.upstream_provider">Typical Upstream</span><span class="ndic-param-value" id="c1-upstream-provider">—</span></div>
+              <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.upstream_provider">Upstream Provider</span><span class="ndic-param-value" id="c1-upstream-provider">—</span></div>
               <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.announcement_status">Announcement Status</span><span class="ndic-param-value" id="c1-announcement-status">—</span></div>
+              <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.bgp_route_status">BGP Route Status</span><span class="ndic-param-value" id="c1-bgp-route-status">—</span></div>
               <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="labels.route_health">Route Health</span><span class="ndic-param-value" id="c1-network-health">—</span></div>
               <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.classification_source">Classification Source</span><span class="ndic-param-value" id="c1-classification-source">—</span></div>
               <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.classification_confidence">Classification Confidence</span><span class="ndic-param-value" id="c1-classification-confidence">—</span></div>
               <div class="ndic-param-row ndic-hidden" id="c1-known-provider-row"><span class="ndic-param-label" data-i18n="canvas1.params.known_provider">Known Provider</span><span class="ndic-param-value" id="c1-known-provider">—</span></div>
               <div class="ndic-hidden" id="c1-peeringdb-section">
-                <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.peeringdb_traffic">Registry Traffic Band</span><span class="ndic-param-value" id="c1-peeringdb-traffic">—</span></div>
+                <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="canvas1.params.peeringdb_traffic">PeeringDB Traffic</span><span class="ndic-param-value" id="c1-peeringdb-traffic">—</span></div>
                 <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="labels.registry_ipv4_prefixes">Registry IPv4 Prefixes</span><span class="ndic-param-value" id="c1-peeringdb-prefixes4">—</span></div>
                 <div class="ndic-param-row"><span class="ndic-param-label" data-i18n="labels.registry_ipv6_prefixes">Registry IPv6 Prefixes</span><span class="ndic-param-value" id="c1-peeringdb-prefixes6">—</span></div>
               </div>
@@ -313,18 +314,18 @@
           </div>
 
           <div class="ndic-explain-item">
-            <h4 data-i18n="canvas1.params.network_tier">Network Tier (estimated)</h4>
+            <h4 data-i18n="canvas1.params.network_tier">Network Tier</h4>
             <p>Tier 1 networks reach the entire internet without paying for transit. Tier 2 networks are regional providers that both buy and sell transit. Tier 3 networks are local providers that mostly buy transit and serve end users. The tier shown is an estimate: unless a detailed registry record exists, mobile and residential networks appear as Tier 3 and datacenter and proxy networks as Tier 2. A large national mobile operator can therefore appear as Tier 3 even though it has extensive connections of its own.</p>
           </div>
 
           <div class="ndic-explain-item">
-            <h4>Address Block &amp; Allocation Registry</h4>
-            <p>The address block is the first part of your address, shown as a /16 block for IPv4 or a /48 block for IPv6. It is a convenient grouping, not the exact block your provider announces, which can be larger or smaller. The registry is chosen from the country your address is placed in (ARIN, RIPE NCC, APNIC, LACNIC or AFRINIC), so it can differ from the registry that originally allocated a transferred block.</p>
+            <h4>IP Range &amp; Allocation Registry</h4>
+            <p>The IP range shown is the first part of your address, as a /16 block for IPv4 or a /48 block for IPv6. It is a convenient grouping, not the exact range your provider announces, which can be larger or smaller. The registry is chosen from the country your address is placed in (ARIN, RIPE NCC, APNIC, LACNIC or AFRINIC), so it can differ from the registry that originally allocated a transferred block.</p>
           </div>
 
           <div class="ndic-explain-item">
-            <h4>Route Origin &amp; Typical Upstream</h4>
-            <p>Route origin summarizes how your traffic enters the internet: directly through an ISP, through a mobile gateway, from a cloud host, a CDN or a satellite link. It is derived from the network type. The upstream row is a typical description for that tier, such as “Regional transit provider”, not the name of your provider’s actual upstream network.</p>
+            <h4>Route Origin &amp; Upstream Provider</h4>
+            <p>Route origin summarizes how your traffic enters the internet: directly through an ISP, through a mobile gateway, from a cloud host, a CDN or a satellite link. It is derived from the network type. The Upstream Provider row is a typical description for that tier, such as “Regional transit provider”, not the name of your provider’s actual upstream network.</p>
           </div>
 
           <div class="ndic-explain-item">
@@ -333,8 +334,8 @@
           </div>
 
           <div class="ndic-explain-item">
-            <h4>Announcement Status</h4>
-            <p>Your address was found in an ASN database built from public routing data, which means the network that owns it is visible on the internet. This panel does not run a live routing test.</p>
+            <h4>Announcement Status &amp; BGP Route Status</h4>
+            <p>Announcement Status shows “announced” when your address was found in an ASN database built from public routing data, which means the network that owns it is visible on the internet. BGP Route Status currently shows “active” as the expected state; this panel does not yet run a live routing check.</p>
           </div>
 
           <div class="ndic-explain-item">
@@ -353,7 +354,7 @@
           </div>
 <div class="ndic-explain-item">
 <h4>Optional Registry Details</h4>
-<p>When a network has a public registry profile, extra rows can appear: Known Provider, Registry Traffic Band, Registry IPv4 Prefixes and Registry IPv6 Prefixes. Known Provider is the operator’s registered name. The traffic band and the prefix counts are supplied by the operator, so they can be out of date. Most home and mobile networks have no such profile, so these rows usually stay hidden.</p>
+<p>When a network has a public registry profile, extra rows can appear: Known Provider, PeeringDB Traffic, Registry IPv4 Prefixes and Registry IPv6 Prefixes. Known Provider is the operator’s registered name. The traffic band and the prefix counts are supplied by the operator, so they can be out of date. Most home and mobile networks have no such profile, so these rows usually stay hidden.</p>
 </div>
 
         </div>
@@ -397,7 +398,7 @@
 <thead><tr><th scope="col">Reading</th><th scope="col">Home broadband</th><th scope="col">Mobile carrier</th><th scope="col">Datacenter or hosting</th></tr></thead>
 <tbody>
 <tr><th scope="row">ASN type</th><td>Residential ISP</td><td>Mobile Carrier</td><td>Datacenter</td></tr>
-<tr><th scope="row">Network tier (estimated)</th><td>Tier 3 — Local Provider</td><td>Tier 3 — Local Provider</td><td>Tier 2 — Regional Provider</td></tr>
+<tr><th scope="row">Network tier</th><td>Tier 3 — Local Provider</td><td>Tier 3 — Local Provider</td><td>Tier 2 — Regional Provider</td></tr>
 <tr><th scope="row">Route origin</th><td>Direct ISP</td><td>Mobile Network</td><td>Cloud Hosted</td></tr>
 <tr><th scope="row">Hosting / Mobile / Proxy flags</th><td>No / No / No</td><td>No / Yes / No</td><td>Yes / No / No</td></tr>
 <tr><th scope="row">Typical Route Health</th><td>70/100</td><td>55/100</td><td>65/100</td></tr>
@@ -434,12 +435,12 @@
               <span>What is BGP?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">BGP, the Border Gateway Protocol, is how networks announce to the rest of the internet which IP ranges they are responsible for. The Announcement Status row reflects only that your address was found in an ASN database built from public routing data. This panel does not run a live BGP test.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">BGP, the Border Gateway Protocol, is how networks announce to the rest of the internet which IP ranges they are responsible for. The Announcement Status row reflects that your address was found in an ASN database built from public routing data. The BGP Route Status row shows the expected state, not a live test.</div></div>
           </div>
 
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
-              <span>What does Typical Upstream mean?</span>
+              <span>What does the Upstream Provider row show?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
             <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">An upstream provider is the larger network an ISP connects through to reach the rest of the internet. It affects routing efficiency, latency to distant destinations and resilience if the ISP has an outage. This panel shows only a typical description for your network’s tier, not the name of your provider’s actual upstream network.</div></div>
@@ -457,14 +458,14 @@
 <span>Is the route status measured live?</span>
 <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
 </button>
-<div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. Your address is looked up in an ASN database built from public routing data, and finding it there means the network is visible on the internet. This panel does not run a live routing test.</div></div>
+<div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. Your address is looked up in an ASN database built from public routing data, and finding it there means the network is visible on the internet. The BGP Route Status row shows the expected state, not a live routing test.</div></div>
 </div>
 <div class="ndic-faq-item">
 <button class="ndic-faq-question" aria-expanded="false">
-<span>Why does the address block look so broad?</span>
+<span>Why does the IP range look so broad?</span>
 <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
 </button>
-<div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It groups the first part of your address, a /16 for IPv4 or a /48 for IPv6. The block your provider actually announces can be larger or smaller.</div></div>
+<div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It groups the first part of your address, a /16 for IPv4 or a /48 for IPv6. The range your provider actually announces can be larger or smaller.</div></div>
 </div>
 </div>
       </section>
