@@ -315,7 +315,7 @@
 
           <div class="ndic-explain-item">
             <h4 data-i18n="canvas1.params.network_tier">Network Tier</h4>
-            <p>Tier 1 networks reach the entire internet without paying for transit. Tier 2 networks are regional providers that both buy and sell transit. Tier 3 networks are local providers that mostly buy transit and serve end users. The tier shown is an estimate: unless a detailed registry record exists, mobile and residential networks appear as Tier 3 and datacenter and proxy networks as Tier 2. A large national mobile operator can therefore appear as Tier 3 even though it has extensive connections of its own.</p>
+            <p>Tier 1 networks reach the entire internet without paying for transit. Tier 2 networks are regional providers that both buy and sell transit. Tier 3 networks are local providers that mostly buy transit and serve end users; most home and mobile connections fall into Tier 2 or 3. The tier shown is an estimate: unless a detailed registry record exists, mobile and residential networks appear as Tier 3 and datacenter and proxy networks as Tier 2. A large national mobile operator can therefore appear as Tier 3 even though it has extensive connections of its own.</p>
           </div>
 
           <div class="ndic-explain-item">
@@ -325,17 +325,17 @@
 
           <div class="ndic-explain-item">
             <h4>Route Origin &amp; Upstream Provider</h4>
-            <p>Route origin summarizes how your traffic enters the internet: directly through an ISP, through a mobile gateway, from a cloud host, a CDN or a satellite link. It is derived from the network type. The Upstream Provider row is a typical description for that tier, such as “Regional transit provider”, not the name of your provider’s actual upstream network.</p>
+            <p>Route origin summarizes how your traffic enters the internet: directly through an ISP, through a mobile gateway, from a cloud host, a CDN or a satellite link. It is derived from the network type. The upstream provider is the larger transit network your ISP itself connects through to reach destinations outside its own network. The Upstream Provider row is a typical description for that tier, such as “Regional transit provider”, not the name of your provider’s actual upstream network.</p>
           </div>
 
           <div class="ndic-explain-item">
             <h4 data-i18n="canvas1.params.peering_count">Estimated Peering Count</h4>
-            <p>A rough band for how many networks this operator exchanges traffic with directly. It comes from the network’s tier or, when available, from how many address blocks it is known to operate, so treat it as a size indicator rather than an exact count.</p>
+            <p>A rough band for how many networks this operator exchanges traffic with directly. It comes from the network’s tier or, when available, from how many address blocks it is known to operate, so treat it as a size indicator rather than an exact count. Higher peering counts generally mean shorter, more efficient routes to popular destinations, since traffic does not need to pass through as many intermediate networks.</p>
           </div>
 
           <div class="ndic-explain-item">
             <h4>Announcement Status &amp; BGP Route Status</h4>
-            <p>Announcement Status shows “announced” when your address was found in an ASN database built from public routing data, which means the network that owns it is visible on the internet. BGP Route Status currently shows “active” as the expected state; this panel does not yet run a live routing check.</p>
+            <p>BGP, the Border Gateway Protocol, is how networks announce which IP ranges they are responsible for. Announcement Status shows “announced” when your address was found in an ASN database built from public routing data, which means the network that owns it is visible on the internet. BGP Route Status currently shows “active” as the expected state; this panel does not yet run a live routing check.</p>
           </div>
 
           <div class="ndic-explain-item">
