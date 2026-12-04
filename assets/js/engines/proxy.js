@@ -66,49 +66,180 @@ const ProxyEngine = (() => {
   }
 
   // ───────────────────────────────────────
-  // WEBRTC MISMATCH CHECK
-  // Compares WebRTC local IP subnet
-  // with IP geolocation country
+  // WEBRTC ADDRESS MATCH
+  // Compares the public addresses the browser
+  // reports through WebRTC with the addresses
+  // this site sees for the same device (the
+  // main address and the other one, if any).
+  //   PASS         every comparable address matches
+  //   FAIL         WebRTC reports a different address
+  //                of the same IP version
+  //   INCONCLUSIVE nothing of the same version to
+  //                compare with
+  //   UNKNOWN      WebRTC gave no public address
   // ───────────────────────────────────────
 
-  const checkWebRTCMismatch = () => {
-    const localIPs = STATE.security.localIp
-    const publicCountry =
-      STATE.identity.countryCode
+  const WEBRTC_DIFF_FLAG =
+    'WebRTC address differs from connection address'
 
-    if (!localIPs || !publicCountry) {
+  const ipVersionOf = (ip) =>
+    String(ip).includes(':') ? 6 : 4
+
+  // First 64 bits of an IPv6 address as a string,
+  // or null when the form is not understood
+  const ipv6Prefix64 = (ip) => {
+    let v = String(ip).toLowerCase().replace(/%.*$/, '')
+    if (v.includes('.')) return null
+    const halves = v.split('::')
+    if (halves.length > 2) return null
+    const head = halves[0] ? halves[0].split(':') : []
+    const tail = halves.length === 2 && halves[1]
+      ? halves[1].split(':')
+      : []
+    let groups
+    if (halves.length === 2) {
+      const gap = 8 - head.length - tail.length
+      if (gap < 0) return null
+      groups = [...head, ...Array(gap).fill('0'), ...tail]
+    } else {
+      groups = head
+    }
+    if (groups.length !== 8) return null
+    if (!groups.every(g => /^[0-9a-f]{1,4}$/.test(g))) {
+      return null
+    }
+    return groups
+      .slice(0, 4)
+      .map(g => parseInt(g, 16).toString(16))
+      .join(':')
+  }
+
+  // IPv4 must be identical. IPv6 is compared on the
+  // first 64 bits, because a device can hold several
+  // addresses inside the same network.
+  const sameAddress = (a, b) => {
+    if (ipVersionOf(a) !== ipVersionOf(b)) return false
+    if (ipVersionOf(a) === 4) {
+      return String(a).trim() === String(b).trim()
+    }
+    const pa = ipv6Prefix64(a)
+    const pb = ipv6Prefix64(b)
+    return pa !== null && pa === pb
+  }
+
+  const compareWebRTC = (webrtcIPs, knownIPs) => {
+    const seen = Array.isArray(webrtcIPs)
+      ? webrtcIPs.filter(Boolean)
+      : []
+    const known = Array.isArray(knownIPs)
+      ? knownIPs.filter(Boolean)
+      : []
+
+    if (seen.length === 0) {
+      return { result: 'UNKNOWN', comparisons: [] }
+    }
+
+    const comparisons = seen.map((w) => {
+      const sameVersion = known.filter(
+        k => ipVersionOf(k) === ipVersionOf(w)
+      )
+      let outcome = 'no-reference'
+      if (sameVersion.length > 0) {
+        outcome = sameVersion.some(k => sameAddress(w, k))
+          ? 'match'
+          : 'differ'
+      }
       return {
-        webrtcMatch: 'UNKNOWN',
-        webrtcMismatchDetails: null
+        address: w,
+        version: ipVersionOf(w),
+        outcome: outcome
       }
+    })
+
+    let result = 'INCONCLUSIVE'
+    if (comparisons.some(c => c.outcome === 'differ')) {
+      result = 'FAIL'
+    } else if (comparisons.some(c => c.outcome === 'match')) {
+      result = 'PASS'
     }
+    return { result, comparisons }
+  }
 
-    // Local IP starting with 192.168 or 10.
-    // is a standard private network
-    // A VPN would typically assign
-    // a different private range
-    const isStandardPrivate =
-      localIPs.startsWith('192.168.') ||
-      localIPs.startsWith('10.') ||
-      localIPs.startsWith('172.16.') ||
-      localIPs.startsWith('172.17.') ||
-      localIPs.startsWith('172.18.') ||
-      localIPs.startsWith('172.19.') ||
-      localIPs.startsWith('172.2') ||
-      localIPs.startsWith('172.3')
+  const checkWebRTCMismatch = () => {
+    const sec = STATE.security || {}
+    const localIP = sec.localIp || null
+    const webrtcPublicIPs = Array.isArray(sec.webrtcPublicIPs)
+      ? sec.webrtcPublicIPs
+      : []
 
-    // We cannot do a true subnet-to-country
-    // comparison from browser alone
-    // Standard private range = likely no VPN
+    const knownIPs = [
+      STATE.identity.ip,
+      STATE.identity.alt && STATE.identity.alt.ip
+    ].filter(Boolean)
+
+    const cmp = compareWebRTC(webrtcPublicIPs, knownIPs)
+
+    // Kept from the earlier check: whether the local
+    // address (when the browser exposes one) is in a
+    // standard private range
+    const isStandardPrivate = localIP
+      ? localIP.startsWith('192.168.') ||
+        localIP.startsWith('10.') ||
+        localIP.startsWith('172.16.') ||
+        localIP.startsWith('172.17.') ||
+        localIP.startsWith('172.18.') ||
+        localIP.startsWith('172.19.') ||
+        localIP.startsWith('172.2') ||
+        localIP.startsWith('172.3')
+      : null
+
     return {
-      webrtcMatch: isStandardPrivate
-        ? 'PASS'
-        : 'INCONCLUSIVE',
+      webrtcMatch: cmp.result,
       webrtcMismatchDetails: {
-        localIP: localIPs,
-        isStandardPrivate: isStandardPrivate
+        localIP: localIP,
+        isStandardPrivate: isStandardPrivate,
+        webrtcPublicIPs: webrtcPublicIPs,
+        knownIPs: knownIPs,
+        comparisons: cmp.comparisons
       }
     }
+  }
+
+  // The other address of the device can arrive after
+  // the proxy scan finished, so the match is worked
+  // out again when it does.
+  const refreshWebrtcMatch = () => {
+    if (
+      !STATE.meta ||
+      !STATE.meta.enginesComplete ||
+      !STATE.meta.enginesComplete.proxy
+    ) {
+      return
+    }
+    const previous = STATE.vpn.webrtcMatch
+    const check = checkWebRTCMismatch()
+    if (check.webrtcMatch === previous) return
+
+    const flags = (STATE.vpn.detectionFlags || [])
+      .filter(f => f !== WEBRTC_DIFF_FLAG)
+    if (check.webrtcMatch === 'FAIL') {
+      flags.push(WEBRTC_DIFF_FLAG)
+    }
+
+    updateVPN({
+      webrtcMatch: check.webrtcMatch,
+      webrtcDetails: check.webrtcMismatchDetails,
+      detectionFlags: flags
+    })
+
+    if (check.webrtcMatch === 'FAIL' && previous !== 'FAIL') {
+      logSecurity(
+        'WARNING',
+        'WebRTC address differs from the address ' +
+        'this site sees for the connection'
+      )
+    }
+    triggerRender()
   }
 
   // ───────────────────────────────────────
@@ -234,6 +365,9 @@ const ProxyEngine = (() => {
         ...(webrtcCheck.webrtcMismatchDetails
           ?.isStandardPrivate === false
           ? ['non-standard WebRTC local IP']
+          : []),
+        ...(webrtcCheck.webrtcMatch === 'FAIL'
+          ? [WEBRTC_DIFF_FLAG]
           : [])
       ],
 
@@ -302,6 +436,14 @@ const ProxyEngine = (() => {
         'Timezone mismatch detected — ' +
         'IP location does not match ' +
         'browser timezone'
+      )
+    }
+
+    if (vpnData.webrtcMatch === 'FAIL') {
+      logSecurity(
+        'WARNING',
+        'WebRTC address differs from the address ' +
+        'this site sees for the connection'
       )
     }
 
@@ -390,6 +532,8 @@ const ProxyEngine = (() => {
     fetchProxyIntelligence,
     buildBrowserSignals,
     checkWebRTCMismatch,
+    compareWebRTC,
+    refreshWebrtcMatch,
     mergeProxyData
   }
 

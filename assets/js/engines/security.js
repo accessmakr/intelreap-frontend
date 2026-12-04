@@ -75,6 +75,44 @@ const SecurityEngine = (() => {
   // This is the most important privacy leak
   // ───────────────────────────────────────
 
+  // Reads the address of one ICE candidate line:
+  // "candidate:<id> <comp> <proto> <prio> <address> <port> typ <type> ..."
+  // Returns the address only when it is a public one
+  // (not private, link-local, unique-local, loopback,
+  // carrier-grade NAT, unspecified or a .local name).
+  const parseWebRTCPublicAddress = (candidate) => {
+    if (typeof candidate !== 'string') return null
+    const parts = candidate.trim().split(/\s+/)
+    if (parts.length < 8 || parts[6] !== 'typ') return null
+    const type = parts[7]
+    if (type !== 'srflx' && type !== 'host' && type !== 'prflx') {
+      return null
+    }
+    const ip = parts[4].replace(/%.*$/, '').toLowerCase()
+
+    if (/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)) {
+      const o = ip.split('.').map(Number)
+      if (o.some(n => n > 255)) return null
+      if (o[0] === 0 || o[0] === 10 || o[0] === 127) return null
+      if (o[0] === 169 && o[1] === 254) return null
+      if (o[0] === 172 && o[1] >= 16 && o[1] <= 31) return null
+      if (o[0] === 192 && o[1] === 168) return null
+      if (o[0] === 100 && o[1] >= 64 && o[1] <= 127) return null
+      if (o[0] >= 224) return null
+      return ip
+    }
+
+    if (/^[0-9a-f:]+$/.test(ip) && ip.includes(':')) {
+      if (ip === '::' || ip === '::1') return null
+      if (/^fe[89ab]/.test(ip)) return null
+      if (/^f[cd]/.test(ip)) return null
+      if (/^ff/.test(ip)) return null
+      return ip
+    }
+
+    return null
+  }
+
   const detectWebRTCExposure = () => {
     return new Promise((resolve) => {
       const result = {
@@ -83,7 +121,8 @@ const SecurityEngine = (() => {
         publicIpViaWebRTC: null,
         webrtcIpMatch: 'Unknown',
         localIPs: [],
-        publicIPs: []
+        publicIPs: [],
+        webrtcPublicIPs: []
       }
 
       // Check if WebRTC is available
@@ -133,6 +172,17 @@ const SecurityEngine = (() => {
 
           const candidate =
             event.candidate.candidate
+
+          // Public address as the browser reports it.
+          // Read from the candidate's own address field
+          // so compressed IPv6 addresses are kept too.
+          const pub = parseWebRTCPublicAddress(candidate)
+          if (
+            pub &&
+            !result.webrtcPublicIPs.includes(pub)
+          ) {
+            result.webrtcPublicIPs.push(pub)
+          }
 
           // Extract IP addresses from
           // ICE candidate string
@@ -650,6 +700,7 @@ const SecurityEngine = (() => {
     collect,
     detectHTTPS,
     detectWebRTCExposure,
+    parseWebRTCPublicAddress,
     detectStorageAccess,
     detectPermissions,
     detectMixedContent,

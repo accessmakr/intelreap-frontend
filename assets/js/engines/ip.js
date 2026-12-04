@@ -356,6 +356,12 @@ const IPEngine = (() => {
       if (typeof triggerRenders === 'function') {
         triggerRenders()
       }
+      if (
+        typeof ProxyEngine !== 'undefined' &&
+        ProxyEngine.refreshWebrtcMatch
+      ) {
+        ProxyEngine.refreshWebrtcMatch()
+      }
     })
 
     // Initialize map if coordinates available
@@ -425,6 +431,12 @@ const IPEngine = (() => {
       updateIdentity({ alt: null })
       fetchAltAddress(identityData).then(() => {
         triggerRenders()
+        if (
+          typeof ProxyEngine !== 'undefined' &&
+          ProxyEngine.refreshWebrtcMatch
+        ) {
+          ProxyEngine.refreshWebrtcMatch()
+        }
       })
 
       logNetwork(
