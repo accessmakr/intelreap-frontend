@@ -80,6 +80,15 @@ const LeafletMapViz = (() => {
     return km > 0 ? km * 1000 : 50000
   }
 
+  // Zoom that shows the whole accuracy circle (never closer than
+  // street-city level, 10). A country-level result of about 500 km
+  // then shows a wide area instead of looking like a precise spot.
+  const zoomForAccuracy = () => {
+    if (!map || !circle) return 10
+    const z = map.getBoundsZoom(circle.getBounds(), false, [16, 16])
+    return Math.max(3, Math.min(10, z))
+  }
+
   const buildPopupContent = (
     city,
     region,
@@ -222,6 +231,7 @@ const LeafletMapViz = (() => {
           weight: 1,
           radius: circleRadiusMeters()
         }).addTo(map)
+        map.setView([lat, lng], zoomForAccuracy(), { animate: false })
       }
 
       initialized = true
@@ -260,8 +270,14 @@ const LeafletMapViz = (() => {
     currentIsp = typeof isp === 'undefined' ? currentIsp : isp
 
     try {
+      // Move the circle first so the zoom can fit it
+      if (circle) {
+        circle.setLatLng([lat, lng])
+        circle.setRadius(circleRadiusMeters())
+      }
+
       // Smooth pan to new location
-      map.flyTo([lat, lng], 10, {
+      map.flyTo([lat, lng], zoomForAccuracy(), {
         duration: 1.5,
         easeLinearity: 0.25
       })
@@ -282,11 +298,6 @@ const LeafletMapViz = (() => {
         )
 
         marker.setPopupContent(popupContent)
-      }
-
-      if (circle) {
-        circle.setLatLng([lat, lng])
-        circle.setRadius(circleRadiusMeters())
       }
 
       logSystem(
