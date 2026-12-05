@@ -362,6 +362,14 @@ const IPEngine = (() => {
       ) {
         ProxyEngine.refreshWebrtcMatch()
       }
+      // The identity sentence may have been written before the
+      // other address arrived and the location basis changed
+      if (
+        typeof AISummaryEngine !== 'undefined' &&
+        AISummaryEngine.requestCanvasSummary
+      ) {
+        AISummaryEngine.requestCanvasSummary('canvas2')
+      }
     })
 
     // Initialize map if coordinates available
@@ -436,6 +444,12 @@ const IPEngine = (() => {
           ProxyEngine.refreshWebrtcMatch
         ) {
           ProxyEngine.refreshWebrtcMatch()
+        }
+        if (
+          typeof AISummaryEngine !== 'undefined' &&
+          AISummaryEngine.requestCanvasSummary
+        ) {
+          AISummaryEngine.requestCanvasSummary('canvas2')
         }
       })
 
