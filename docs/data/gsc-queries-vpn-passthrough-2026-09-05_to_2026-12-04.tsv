@@ -1,0 +1,28 @@
+# Search Console, Performance, Top queries, 3 months (report chart range 2026-09-05 to 2026-12-04, last update 3.5 hours before the paste on 2026-12-06). Owner pasted the table into chat; transcribed row for row (26 of 26). The paste is the passthrough query set; no page filter was shown. Compare docs/data/gsc-export-2026-10-30.txt (31 Jul to 30 Oct): the same top five queries carry identical impressions in both.
+query	clicks	impressions	ctr	avg_position
+vpn passthrough	0	132	0%	25.0
+what is vpn passthrough	0	38	0%	18.6
+pptp passthrough	0	34	0%	23.1
+passthrough vpn	0	31	0%	20.8
+ipsec passthrough	0	15	0%	29.5
+l2tp passthrough	0	4	0%	7.8
+ipsec passthrough vpn	0	3	0%	26.7
+ipsec pass through	0	2	0%	27.0
+pass through vpn	0	2	0%	27.0
+throughwire vpn	0	2	0%	28.0
+vpn pass through	0	2	0%	32.0
+modem vpn passthrough	0	2	0%	37.0
+ipsec pass-through	0	1	0%	1.0
+vpn behind nat	0	1	0%	13.0
+throughwire	0	1	0%	17.0
+pptp vpn passthrough	0	1	0%	22.0
+what is pptp passthrough	0	1	0%	22.0
+what is ipsec passthrough	0	1	0%	24.0
+pptp pass-through	0	1	0%	27.0
+vpn pass-through	0	1	0%	27.0
+vpn passthrough ports	0	1	0%	34.0
+ipsec passthrough routers	0	1	0%	35.0
+l2tp pass-through	0	1	0%	39.0
+pptp passthrough on or off	0	1	0%	43.0
+passthrough	0	1	0%	61.0
+passtrough	0	1	0%	64.0
