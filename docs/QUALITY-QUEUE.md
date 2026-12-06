@@ -241,7 +241,8 @@ Metrics are from the audit. "Defects" come from headings, structure and metrics;
 - **Retrofit work:** Link to the live panel; add how signals combine; honest limits of blocking.
 - **Diagrams (purpose of each):** Teaches: many weak signals combine into a strong identifier; Teaches: cookies vs fingerprints
 
-### A12 VPN concentrator
+### A12 VPN concentrator (REDONE 2026-12-06, queue item 12)
+- **Status:** redone to standard (2,678 words by the generator count against 1,924 before, 8 sections, 14 FAQs, 4 diagrams with separate phone versions, 2 tables, 11 sources, sizing calculator). Query data used: stored Search Console exports (31 Jul to 30 Oct; 6 Nov to 3 Dec) and Ahrefs rows in `docs/data/`; 17 matching queries, 579 impressions in the November window. Covered: meaning, what it does, versus gateway, firewall and router, remote access versus site-to-site, ports and placement, Cisco history, cloud, sizing. NOT covered, queries still open: 'aruba vpn concentrator', 'concentrator network device', 'network concentrator', 'access concentrator' (no source verified), Azure. NIST SP 800-77r1 section 7 (placement and large-server design) was not read. Removed as unsourced: small-business tunnel counts, 1 to 5 ms overhead, capacity tiers, the 100/500 user heuristic, 'dominant since 2020', 'standalone category absorbed by NGFWs', and a stray sentence about MAC addresses. Sources were read as described in HANDOFF.
 - **URL:** `/learn/what-is-a-vpn-concentrator`
 - **Current state:** 1924 words, 8 sections, 1 table(s), 0 diagrams, 12 FAQs, 4 in-text links, no TOC
 - **Mapped keywords:** no Semrush data supplied
