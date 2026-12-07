@@ -251,7 +251,8 @@ Metrics are from the audit. "Defects" come from headings, structure and metrics;
 - **Retrofit work:** Add topology diagrams; verify terminology.
 - **Diagrams (purpose of each):** Teaches: remote-access vs site-to-site; Teaches: concentrator vs gateway vs firewall
 
-### A13 VPN passthrough
+### A13 VPN passthrough (REDONE 2026-12-07, queue item 13)
+- **Status:** redone to standard (2,045 words by the generator count, 7 sections, 13 FAQs, 4 diagrams with phone versions, 2 tables, 15 sources, protocol and NAT checker). Why it was done now: Search Console URL Inspection said 'Crawled - currently not indexed' (last crawl 6 Oct 2026, referring page none detected). Repo checks found no blocker (indexable, canonical correct, in a valid sitemap, only 3 internal links in). Queries used: stored Oct export (14 passthrough queries) and the owner's 26-query paste. Not covered: 'throughwire' and misspellings, and any router menu path other than ASUS and Cisco RV-series. Removed as unsourced: TP-Link and Netgear paths, the protocol-strength column, 'newer routers hide the setting'. Sources were read as described in HANDOFF.
 - **URL:** `/learn/what-is-vpn-passthrough`
 - **Current state:** 1916 words, 7 sections, 1 table(s), 0 diagrams, 12 FAQs, 4 in-text links, no TOC
 - **Mapped keywords:** no Semrush data supplied
