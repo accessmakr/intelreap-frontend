@@ -10,36 +10,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-  <title>What Is VPN Passthrough? PPTP and IPsec Explained</title>
-  <meta name="description" content="VPN passthrough lets VPN client traffic travel through a NAT router to an external VPN server. Learn what it is, when you need it, and how to enable it — plus why most modern VPNs don't require it at all.">
-  <meta name="keywords" content="what is vpn passthrough, what is vpn passthrough on a router, how to enable vpn passthrough, ipsec passthrough, pptp passthrough, l2tp passthrough, do i need vpn passthrough, vpn passthrough vs vpn client, what does vpn passthrough do, vpn passthrough router setting">
+  <title>What Is VPN Passthrough? PPTP and IPsec Explained — IntelReap</title>
+  <meta name="description" content="What VPN passthrough does on a router, which protocols need it (PPTP, IPsec, L2TP) and which do not, with a free protocol and NAT checker.">
+  <meta name="keywords" content="vpn passthrough, what is vpn passthrough, pptp passthrough, passthrough vpn, ipsec passthrough, l2tp passthrough, vpn passthrough ports, modem vpn passthrough, vpn behind nat, pptp passthrough on or off">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="author" content="IntelReap">
-
   <link rel="canonical" href="https://intelreap.com/learn/what-is-vpn-passthrough">
   <link rel="alternate" hreflang="en"        href="https://intelreap.com/learn/what-is-vpn-passthrough">
   <link rel="alternate" hreflang="x-default" href="https://intelreap.com/learn/what-is-vpn-passthrough">
-
   <meta property="og:type"         content="article">
-  <meta property="og:title"        content="What Is VPN Passthrough? PPTP and IPsec Explained">
-  <meta property="og:description"  content="VPN passthrough allows VPN client connections to traverse a NAT router to reach an external VPN server. Explains what it is, the three protocol types, how to enable it, and why most modern VPNs no longer need it.">
+  <meta property="og:title"        content="What Is VPN Passthrough? PPTP and IPsec Explained — IntelReap">
+  <meta property="og:description"  content="What VPN passthrough does on a router, which protocols need it (PPTP, IPsec, L2TP) and which do not, with a free protocol and NAT checker.">
   <meta property="og:url"          content="https://intelreap.com/learn/what-is-vpn-passthrough">
   <meta property="og:site_name"    content="IntelReap">
-  <meta property="og:image"        content="https://intelreap.com/assets/images/og-image.png">
+  <meta property="og:image"        content="https://intelreap.com/assets/images/og/what-is-vpn-passthrough.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Card titled What Is VPN Passthrough? from IntelReap">
   <meta property="article:published_time" content="2026-07-02T00:00:00Z">
-<meta property="article:modified_time" content="2026-10-02T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-07T00:00:00Z">
 <meta property="og:locale"       content="en_US">
-
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="What Is VPN Passthrough? PPTP and IPsec Explained">
-  <meta name="twitter:description" content="VPN passthrough is not the same as having a VPN on your router. Here is what it actually does, the three protocol variants, and whether you need it with a modern VPN.">
-  <meta name="twitter:image"       content="https://intelreap.com/assets/images/og-image.png">
+  <meta name="twitter:title"       content="What Is VPN Passthrough? PPTP and IPsec Explained — IntelReap">
+  <meta name="twitter:description" content="What VPN passthrough does on a router, which protocols need it (PPTP, IPsec, L2TP) and which do not, with a free protocol and NAT checker.">
+  <meta name="twitter:image"       content="https://intelreap.com/assets/images/og/what-is-vpn-passthrough.png">
   <meta name="twitter:site"        content="@intelreap">
-
-
   <link rel="manifest" href="../manifest.json">
   <meta name="theme-color" content="#0ea5e9">
   <meta name="mobile-web-app-capable" content="yes">
@@ -53,27 +49,30 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/icons/favicon-16.png">
   <link rel="shortcut icon" href="../assets/images/icons/favicon.ico">
   <link rel="sitemap" type="application/xml" href="../sitemap.xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="../assets/css/ndic-design-system.css">
   <link rel="stylesheet" href="../assets/css/ndic-animations.css">
   <link rel="stylesheet" href="../assets/css/ndic-rtl.css">
-
   <style>
     #scroll-progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--color-accent,var(--color-accent-primary)),var(--color-accent-primary));z-index:9999;transition:width 0.1s linear;pointer-events:none;}
     .ir-breadcrumb{max-width:760px;margin:0 auto;padding:1rem 1.5rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:0.375rem;font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.75rem;color:var(--color-text-tertiary,#475569);}
-    .ir-breadcrumb a{color:var(--color-accent,var(--color-accent-primary));text-decoration:none;}.ir-breadcrumb a:hover{text-decoration:underline;}.ir-breadcrumb-sep{opacity:0.4;}.ir-breadcrumb-current{color:var(--color-text-secondary,#94a3b8);font-weight:500;}
+    .ir-breadcrumb a{color:var(--color-accent,var(--color-accent-primary));text-decoration:none;}
+    .ir-breadcrumb a:hover{text-decoration:underline;}
+    .ir-breadcrumb-sep{opacity:0.4;}
+    .ir-breadcrumb-current{color:var(--color-text-secondary,#94a3b8);font-weight:500;}
     .ir-article{max-width:760px;margin:0 auto;padding:0 1.5rem 4rem;}
     .ir-article h2{font-family:var(--font-display,'Syne',sans-serif);font-size:1.1rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin:2.75rem 0 1rem;padding-bottom:0.6rem;border-bottom:1px solid var(--color-border,var(--color-border-primary));display:flex;align-items:center;gap:0.6rem;line-height:1.35;scroll-margin-top:5rem;}
     .ir-article h3{font-family:var(--font-display,'Syne',sans-serif);font-size:0.975rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin:1.75rem 0 0.6rem;line-height:1.4;}
     .ir-article p{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.9rem;line-height:1.85;color:var(--color-text-secondary,#94a3b8);margin-bottom:1rem;}
     .ir-article ul,.ir-article ol{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.9rem;line-height:1.8;color:var(--color-text-secondary,#94a3b8);margin:0.5rem 0 1.25rem 1.25rem;}
-    .ir-article li{margin-bottom:0.4rem;padding-left:0.25rem;}.ir-article li::marker{color:var(--color-accent,var(--color-accent-primary));}
-    .ir-article strong{font-weight:600;color:var(--color-text-primary,#e2e8f0);}.ir-article em{font-style:italic;}
-    .ir-article a{color:var(--color-accent,var(--color-accent-primary));text-decoration:underline;text-underline-offset:2px;}.ir-article a:hover{opacity:0.8;}
+    .ir-article li{margin-bottom:0.4rem;padding-left:0.25rem;}
+    .ir-article li::marker{color:var(--color-accent,var(--color-accent-primary));}
+    .ir-article strong{font-weight:600;color:var(--color-text-primary,#e2e8f0);}
+    .ir-article em{font-style:italic;}
+    .ir-article a{color:var(--color-accent,var(--color-accent-primary));text-decoration:underline;text-underline-offset:2px;}
+    .ir-article a:hover{opacity:0.8;}
     .ir-article code{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.8125rem;color:var(--color-accent,var(--color-accent-primary));background:color-mix(in srgb, var(--color-accent-primary) 8%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-primary) 15%, transparent);border-radius:4px;padding:0.1rem 0.4rem;white-space:nowrap;}
     .section-num{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.65rem;color:var(--color-accent,var(--color-accent-primary));font-weight:500;background:color-mix(in srgb, var(--color-accent-primary) 10%, transparent);padding:0.15rem 0.4rem;border-radius:3px;flex-shrink:0;}
     .ir-callout{background:color-mix(in srgb, var(--color-accent-primary) 5%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-primary) 15%, transparent);border-left:3px solid var(--color-accent,var(--color-accent-primary));border-radius:6px;padding:1.25rem 1.5rem;margin:1.5rem 0;}
@@ -90,17 +89,13 @@
     .ir-table th{background:var(--color-bg-hover);color:var(--color-text-primary,#e2e8f0);font-family:var(--font-display,'Syne',sans-serif);font-weight:600;font-size:0.8rem;padding:0.75rem 1rem;text-align:left;border-bottom:1px solid var(--color-border,var(--color-border-primary));white-space:nowrap;}
     .ir-table td{padding:0.75rem 1rem;color:var(--color-text-secondary,#94a3b8);border-bottom:1px solid var(--color-border,var(--color-border-primary));vertical-align:middle;line-height:1.55;}
     .ir-table tr:last-child td{border-bottom:none;}
-    .ir-check{color:var(--color-success);font-weight:600;}.ir-cross{color:var(--color-danger);}.ir-neutral{color:var(--color-text-tertiary,#475569);}
-    /* ── ENTERPRISE CTA BUTTONS — !important overrides design system cascade ── */
-    .ir-cta-block{background:color-mix(in srgb, var(--color-accent-primary) 6%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-primary) 18%, transparent);border-radius:10px;padding:2rem 2rem 1.75rem;margin:2.5rem 0;text-align:center;}
-    .ir-cta-eyebrow{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.625rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--color-accent,var(--color-accent-primary));margin-bottom:0.625rem;display:block;}
+    .ir-check{color:var(--color-success);font-weight:600;}
+    .ir-cross{color:var(--color-danger);}
+    .ir-neutral{color:var(--color-text-tertiary,#475569);}
+    .ir-cta-block{background:color-mix(in srgb, var(--color-accent-primary) 5%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-primary) 15%, transparent);border-radius:8px;padding:1.875rem 1.75rem;margin:2.5rem 0;text-align:center;}
+    .ir-cta-eyebrow{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent,var(--color-accent-primary));margin-bottom:0.625rem;display:block;}
     .ir-cta-block h3{font-family:var(--font-display,'Syne',sans-serif);font-size:1.1rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin:0 0 0.5rem;line-height:1.3;}
-    .ir-cta-block>p{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.875rem;line-height:1.7;color:var(--color-text-secondary,#94a3b8);margin:0 0 1.5rem;max-width:520px;margin-left:auto;margin-right:auto;}
-    .ir-btn-row{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;}
-    .ir-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.8125rem 1.75rem;background:var(--color-accent-primary) !important;color: var(--color-text-inverse) !important;border:2px solid var(--color-accent-primary) !important;border-radius:6px;font-family:var(--font-display,'Syne',sans-serif);font-size:0.8125rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none !important;cursor:pointer;transition:background 0.15s,transform 0.1s;white-space:nowrap;min-width:180px;}
-    .ir-btn-primary:hover{background:color-mix(in srgb, var(--color-accent-primary) 82%, var(--color-text-primary)) !important;border-color:color-mix(in srgb, var(--color-accent-primary) 82%, var(--color-text-primary)) !important;transform:translateY(-1px);}
-    .ir-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.8125rem 1.75rem;background: var(--color-bg-elevated) !important;color: var(--color-text-primary) !important;border:2px solid var(--color-border-secondary) !important;border-radius:6px;font-family:var(--font-display,'Syne',sans-serif);font-size:0.8125rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none !important;cursor:pointer;transition:background 0.15s,transform 0.1s;white-space:nowrap;min-width:180px;}
-    .ir-btn-secondary:hover{background: var(--color-bg-secondary) !important;border-color:var(--color-accent-primary) !important;transform:translateY(-1px);}
+    .ir-cta-block>p{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.875rem;line-height:1.7;color:var(--color-text-secondary,#94a3b8);margin:0 0 1.375rem;max-width:520px;margin-left:auto;margin-right:auto;}
     .ir-logic-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0;}
     @media(max-width:560px){.ir-logic-grid{grid-template-columns:1fr;}}
     .ir-logic-card{background:var(--color-bg-hover);border:1px solid var(--color-border,var(--color-border-primary));border-radius:6px;padding:1.25rem 1.5rem;}
@@ -120,13 +115,23 @@
     .ir-contact-sub{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.8rem;color:var(--color-text-tertiary,#475569);line-height:1.6;}
     .ir-form-wrap{max-width:400px;margin:0 auto;}
     .ir-form-card{background:var(--color-bg-secondary);border:1px solid var(--color-border-primary);border-radius:12px;padding:2rem;}
-    .form-group{margin-bottom:1rem;}.form-group label{display:block;font-size:0.75rem;font-weight:500;color:var(--color-text-secondary,#94a3b8);margin-bottom:0.35rem;letter-spacing:0.03em;}
+    .form-group{margin-bottom:1rem;}
+    .form-group label{display:block;font-size:0.75rem;font-weight:500;color:var(--color-text-secondary,#94a3b8);margin-bottom:0.35rem;letter-spacing:0.03em;}
     .form-group input,.form-group textarea{width:100%;background:var(--color-bg-hover);border:1px solid var(--color-border-primary);border-radius:6px;padding:0.65rem 0.9rem;font-size:0.875rem;color:var(--color-text-primary,#e2e8f0);font-family:var(--font-body,'Be Vietnam Pro',sans-serif);transition:border-color 0.2s;box-sizing:border-box;}
     .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--color-accent,var(--color-accent-primary));}
-    .form-group textarea{resize:vertical;min-height:100px;}.form-hidden{display:none;}
+    .form-group textarea{resize:vertical;min-height:100px;}
+    .form-hidden{display:none;}
     .form-submit{width:100%;background:var(--color-accent,var(--color-accent-primary));color: var(--color-text-inverse);border:none;border-radius:6px;padding:0.75rem 1.5rem;font-size:0.875rem;font-weight:600;cursor:pointer;font-family:var(--font-display,'Syne',sans-serif);letter-spacing:0.03em;transition:opacity 0.2s;margin-top:0.5rem;}
     .form-submit:hover{opacity:0.9;}
     #dynamic-internal-links{margin:3rem 0;border-top:1px solid var(--color-border,var(--color-border-primary));padding-top:2rem;}
+
+    /* ── ENTERPRISE CTA BUTTONS — !important overrides design system cascade ── */
+    .ir-btn-row{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;}
+    .ir-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.8125rem 1.75rem;background:var(--color-accent-primary) !important;color: var(--color-text-inverse) !important;border:2px solid var(--color-accent-primary) !important;border-radius:6px;font-family:var(--font-display,'Syne',sans-serif);font-size:0.8125rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none !important;cursor:pointer;transition:background 0.15s,transform 0.1s;white-space:nowrap;min-width:180px;}
+    .ir-btn-primary:hover{background:color-mix(in srgb, var(--color-accent-primary) 82%, var(--color-text-primary)) !important;border-color:color-mix(in srgb, var(--color-accent-primary) 82%, var(--color-text-primary)) !important;transform:translateY(-1px);}
+    .ir-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.8125rem 1.75rem;background: var(--color-bg-elevated) !important;color: var(--color-text-primary) !important;border:2px solid var(--color-border-secondary) !important;border-radius:6px;font-family:var(--font-display,'Syne',sans-serif);font-size:0.8125rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none !important;cursor:pointer;transition:background 0.15s,transform 0.1s;white-space:nowrap;min-width:180px;}
+    .ir-btn-secondary:hover{background: var(--color-bg-secondary) !important;border-color:var(--color-accent-primary) !important;transform:translateY(-1px);}
+
     @media(max-width:640px){.ir-article h2{font-size:1rem;margin-top:2rem;}.ir-article h3{font-size:0.9375rem;}.ir-article p,.ir-article li{font-size:0.875rem;}.ir-cta-block{padding:1.5rem 1.25rem;}.ir-form-card{padding:1.5rem 1.125rem;}.ir-browser-block{padding:1.25rem 1rem 0.75rem;}.ir-faq-outer,.ir-contact-outer,.ir-article{padding-left:1rem;padding-right:1rem;}.ir-btn-primary,.ir-btn-secondary{min-width:0;width:100%;}}
   </style>
 
@@ -134,19 +139,42 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://intelreap.com/learn/what-is-vpn-passthrough#webpage",
+      "url": "https://intelreap.com/learn/what-is-vpn-passthrough",
+      "name": "What Is VPN Passthrough? PPTP and IPsec Explained — IntelReap",
+      "description": "What VPN passthrough does on a router, which protocols need it (PPTP, IPsec, L2TP) and which do not, with a free protocol and NAT checker.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://intelreap.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://intelreap.com/assets/images/og/what-is-vpn-passthrough.png"
+      },
+      "datePublished": "2026-07-02",
+      "dateModified": "2026-12-07",
+      "breadcrumb": {
+        "@id": "https://intelreap.com/learn/what-is-vpn-passthrough#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://intelreap.com/learn/what-is-vpn-passthrough#article"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://intelreap.com/learn/what-is-vpn-passthrough#article",
-      "headline": "What Is VPN Passthrough? IPsec, PPTP, and L2TP Passthrough Explained",
-      "description": "VPN passthrough is a router feature that allows VPN client traffic to traverse NAT to reach an external VPN server. This guide explains what it does, the three protocol types, how to enable it, and why most modern VPNs no longer require it.",
+      "headline": "What Is VPN Passthrough? PPTP, IPsec and L2TP Explained, With a Protocol Checker",
+      "description": "What VPN passthrough does on a router, which protocols need it (PPTP, IPsec, L2TP) and which do not, with a free protocol and NAT checker.",
       "url": "https://intelreap.com/learn/what-is-vpn-passthrough",
       "image": {
         "@type": "ImageObject",
-        "url": "https://intelreap.com/assets/images/og-image.png",
+        "url": "https://intelreap.com/assets/images/og/what-is-vpn-passthrough.png",
         "width": 1200,
         "height": 630
       },
       "datePublished": "2026-07-02",
-      "dateModified": "2026-10-02",
+      "dateModified": "2026-12-07",
       "author": {
         "@type": "Organization",
         "@id": "https://intelreap.com/#organization"
@@ -159,9 +187,91 @@
         "@id": "https://intelreap.com/learn/what-is-vpn-passthrough"
       },
       "inLanguage": "en-US",
-      "keywords": "what is vpn passthrough, ipsec passthrough, pptp passthrough, l2tp passthrough, how to enable vpn passthrough, do i need vpn passthrough",
+      "keywords": "vpn passthrough, what is vpn passthrough, pptp passthrough, passthrough vpn, ipsec passthrough, l2tp passthrough, vpn passthrough ports, modem vpn passthrough, vpn behind nat, pptp passthrough on or off",
       "articleSection": "Network Guides",
-      "wordCount": 2750
+      "wordCount": 2045,
+      "isAccessibleForFree": true,
+      "about": {
+        "@type": "Thing",
+        "name": "VPN passthrough"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "NIST SP 800-77 Revision 1: Guide to IPsec VPNs",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "IANA: Assigned Internet Protocol Numbers",
+          "url": "https://www.iana.org/assignments/protocol-numbers"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "RFC 2637: Point-to-Point Tunneling Protocol (PPTP)",
+          "url": "https://www.rfc-editor.org/info/rfc2637"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Microsoft TechNet: Point-to-Point Tunneling Protocol",
+          "url": "https://technet.microsoft.com/en-us/library/cc958045"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "RFC 3193: Securing L2TP using IPsec",
+          "url": "https://www.rfc-editor.org/rfc/rfc3193.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Microsoft Learn: Select and set up VPNs",
+          "url": "https://learn.microsoft.com/en-us/training/modules/implement-remote-access/3-set-up-vpns"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Microsoft Support: L2TP and PPTP removal",
+          "url": "https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/10/l2tp-pptp-removal-article"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Microsoft Learn: VPN tunneling protocols (Windows Server 2008 R2)",
+          "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ff687723(v=ws.10)"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "OpenVPN: OpenVPN vs WireGuard",
+          "url": "https://openvpn.net/openvpn-vs-wireguard/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "OpenVPN blog: What is VPN passthrough",
+          "url": "https://blog.openvpn.net/what-is-vpn-passthrough-how-it-works-and-when-you-need-it"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "GNU Guix manual: VPN services",
+          "url": "https://www.gnu.org/software/guix/manual/devel/en/html_node/VPN-Services.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Cisco: Enable VPN passthrough on the RV34x",
+          "url": "https://www.cisco.com/c/en/us/support/docs/smb/routers/cisco-rv-series-small-business-routers/smb5528-enable-virtual-private-network-vpn-passthrough-on-the-rv34x.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Cisco: VPN passthrough configuration on the RV215W",
+          "url": "https://www.cisco.com/c/en/us/support/docs/smb/routers/cisco-rv-series-small-business-routers/smb3791-vpn-passthrough-configuration-on-rv215w.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "ASUS: WAN, NAT Passthrough introduction",
+          "url": "https://www.asus.com/us/support/faq/1011727/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "TP-Link: VPN passthrough support FAQ",
+          "url": "https://www.tp-link.com/hk/support/faq/558"
+        }
+      ]
     },
     {
       "@type": "Organization",
@@ -206,7 +316,8 @@
           "name": "What Is VPN Passthrough?",
           "item": "https://intelreap.com/learn/what-is-vpn-passthrough"
         }
-      ]
+      ],
+      "@id": "https://intelreap.com/learn/what-is-vpn-passthrough#breadcrumb"
     },
     {
       "@type": "FAQPage",
@@ -216,23 +327,15 @@
           "name": "What is VPN passthrough?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "VPN passthrough is a feature on home routers and NAT firewalls that allows VPN client connections originating from devices on the local network to pass through to an external VPN server without being blocked or mangled by NAT. It does not create a VPN connection itself — it simply allows VPN traffic from client devices to traverse the router transparently. The three types correspond to the three older VPN protocols most affected by NAT: IPsec passthrough, PPTP passthrough, and L2TP passthrough."
+            "text": "It is a router setting that lets a VPN connection started by a device behind the router reach its VPN server. The router does not create or encrypt the VPN. It only stops NAT from getting in the way of PPTP, L2TP or IPsec traffic."
           }
         },
         {
           "@type": "Question",
-          "name": "What is VPN passthrough on a router?",
+          "name": "Is VPN passthrough the same as a VPN router?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "VPN passthrough on a router is a setting in the router's admin panel — usually found under Advanced, Security, or VPN settings — that enables specific VPN protocols to traverse NAT without interference. When enabled, the router forwards GRE packets (for PPTP), ESP packets (for IPsec), and UDP 1701 traffic (for L2TP) from local devices through to external VPN servers. It is a receive-side setting: the router is not creating or terminating the VPN — it is letting client-initiated VPN traffic pass through it."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the difference between VPN passthrough and a VPN router?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "VPN passthrough allows client devices behind the router to connect to an external VPN server through the router's NAT — the router itself is not involved in the VPN. A VPN router runs the VPN client directly on the router hardware, creating an encrypted tunnel for all traffic from all devices on the network without requiring individual device configuration. They are completely different concepts: passthrough is about allowing traffic through; a VPN router is about creating the tunnel itself."
+            "text": "No. A VPN router runs a VPN client or server and encrypts traffic for every device behind it. Passthrough only lets a device's own VPN traffic get through the router."
           }
         },
         {
@@ -240,15 +343,15 @@
           "name": "Do I need VPN passthrough?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Probably not if you are using a modern consumer VPN service in 2026. Services using OpenVPN, WireGuard, or IKEv2 with NAT Traversal (NAT-T) work through standard NAT without needing passthrough settings. VPN passthrough is primarily relevant when connecting to corporate VPNs using older IPsec configurations without NAT-T support, or when using PPTP or L2TP-based connections. If your VPN client is failing to connect and you have eliminated other causes, checking passthrough settings is a reasonable troubleshooting step."
+            "text": "Only if your VPN uses PPTP, L2TP or IPsec without NAT traversal. OpenVPN, WireGuard and most modern IPsec and IKEv2 clients work without it. The checker on this page shows the answer for each protocol."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I enable VPN passthrough on my router?",
+          "name": "Should PPTP passthrough be on or off?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Log into your router's admin panel — typically by typing 192.168.1.1 or 192.168.0.1 in a browser. Look for a section labelled VPN, Advanced, or Security. Find the VPN Passthrough settings and enable the toggles for IPsec Passthrough, PPTP Passthrough, and L2TP Passthrough as needed. Save the settings and test the VPN connection. The exact location varies by router manufacturer — consult your router's manual for the specific menu path."
+            "text": "Turn it on only if you still use PPTP. Microsoft's guidance is not to use PPTP because of security vulnerabilities, so moving to IKEv2 is the better fix when you can."
           }
         },
         {
@@ -256,15 +359,7 @@
           "name": "What is IPsec passthrough?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "IPsec passthrough enables IPsec VPN traffic — specifically ESP (Encapsulating Security Payload) packets on IP protocol 50 and IKE packets on UDP 500 — to traverse NAT from client devices to an external IPsec VPN server. Standard NAT has difficulty with IPsec because ESP packets do not contain port numbers, making it hard for the router to track the connection state. IPsec passthrough works around this by specifically handling ESP packet forwarding. Modern IPsec implementations use NAT-T (NAT Traversal), which encapsulates ESP inside UDP 4500 and eliminates the need for passthrough."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is PPTP passthrough?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "PPTP passthrough enables PPTP VPN traffic — specifically GRE (Generic Routing Encapsulation) packets on IP protocol 47 — to traverse NAT from a local device to a PPTP VPN server. PPTP relies on GRE for its data tunnel, and standard NAT typically blocks or mishandles GRE packets because they do not use TCP or UDP port numbers. PPTP itself is considered cryptographically weak and should not be used for privacy-sensitive applications. Most security professionals recommend migrating away from PPTP entirely."
+            "text": "It lets IPsec traffic, which uses ESP, an IP protocol with no port numbers, get through NAT. It matters when the VPN does not use NAT traversal, which wraps ESP in UDP port 4500."
           }
         },
         {
@@ -272,45 +367,83 @@
           "name": "What is L2TP passthrough?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "L2TP passthrough enables L2TP/IPsec VPN traffic — using UDP port 1701 for L2TP and UDP 500/4500 for the IPsec component — to traverse NAT from a client device to an L2TP/IPsec VPN server. L2TP on its own provides no encryption; it is always combined with IPsec for security. Because L2TP uses UDP, NAT handling is generally less problematic than with PPTP or pure IPsec, but some router configurations still require the passthrough setting to be explicitly enabled for reliable operation."
+            "text": "L2TP is normally protected by IPsec, so it has the same NAT issue and the same fixes. NAT traversal handles it on modern systems, and passthrough on older ones."
           }
         },
         {
           "@type": "Question",
-          "name": "Does VPN passthrough affect performance?",
+          "name": "What ports does VPN passthrough use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No meaningful performance impact. VPN passthrough is a routing configuration that tells the router how to handle specific packet types — it does not add processing overhead or throttle connections. The VPN encryption and decryption still happen on the client device and the VPN server, not on the router. The router's role in a passthrough scenario is simply to forward packets correctly rather than drop or mangle them."
+            "text": "Passthrough itself has no ports to open. Cisco says none need opening to enable it. The protocols use these: PPTP uses TCP 1723 and GRE, IPsec uses UDP 500 and 4500, and L2TP uses UDP 1701 inside IPsec."
           }
         },
         {
           "@type": "Question",
-          "name": "Why do modern VPNs not need passthrough?",
+          "name": "What is NAT traversal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Modern VPN protocols solve the NAT traversal problem at the protocol level rather than requiring the router to have special handling. WireGuard uses UDP natively, which traverses NAT without any special treatment. OpenVPN typically runs on UDP or TCP and uses standard ports. IKEv2 includes NAT-T by default, which encapsulates IPsec inside UDP 4500. SSL/TLS VPNs operate on port 443 and pass through NAT identically to normal HTTPS traffic. The passthrough setting was a workaround for older protocol limitations that newer protocols have eliminated architecturally."
+            "text": "For IPsec, it means the key exchange moves to UDP port 4500 when NAT is detected, and the encrypted ESP traffic is wrapped in UDP so the router treats it as ordinary UDP."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I have multiple VPN passthroughs active simultaneously?",
+          "name": "Does OpenVPN or WireGuard need VPN passthrough?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes — most routers allow IPsec, PPTP, and L2TP passthrough to be enabled simultaneously with no conflict between them. However, older routers may have issues when multiple devices on the local network simultaneously try to use the same passthrough protocol to different VPN servers, because GRE and ESP packets do not carry port numbers that the router can use to distinguish between sessions. This limitation is another reason modern NAT-T-based protocols are preferred over legacy passthrough-dependent configurations."
+            "text": "No. OpenVPN runs over UDP, with 1194 as the usual default, or over TCP. WireGuard runs over UDP only. Both are ordinary traffic to a NAT router."
           }
         },
         {
           "@type": "Question",
-          "name": "Is VPN passthrough a security risk?",
+          "name": "Why will my VPN not connect at home?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Enabling VPN passthrough is not inherently a security risk. It allows specific VPN traffic to pass through the router's NAT, but the VPN protocols themselves remain encrypted end-to-end — the router only facilitates the connection, it does not decrypt or inspect the traffic. The security considerations are those of the underlying VPN protocol: PPTP has well-documented cryptographic weaknesses and should be avoided; IPsec and L2TP/IPsec are substantially more secure when properly configured."
+            "text": "Common causes are a protocol that needs passthrough, double NAT from an ISP modem that is also a router, and a firewall blocking the needed ports. Try another network first to see whether the problem is at home."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is the VPN passthrough setting on my router?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It varies. On ASUS routers it is NAT Passthrough under WAN. On Cisco small-business routers it is VPN, then VPN Passthrough. Search the admin menus for the word passthrough if yours differs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does VPN passthrough slow down my internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenVPN's guidance says no. Passthrough only allows VPN traffic from other devices through the router, and it does not encrypt or process the traffic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is PPTP still safe to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Microsoft advises against it because of security vulnerabilities, and deprecated PPTP and L2TP in Windows Server routing and remote access in 2024. IKEv2 and SSTP are the protocols it recommends instead."
           }
         }
-      ]
+      ],
+      "@id": "https://intelreap.com/learn/what-is-vpn-passthrough#faq",
+      "url": "https://intelreap.com/learn/what-is-vpn-passthrough",
+      "isPartOf": {
+        "@id": "https://intelreap.com/learn/what-is-vpn-passthrough#article"
+      }
     }
   ]
 }</script>
+<style>
+.ir-toc{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;padding:1rem 1.25rem;margin:0 0 2rem}.ir-toc-label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:.5rem}.ir-toc ol{margin:0;padding-left:1.25rem;columns:2;column-gap:2rem}.ir-toc li{margin:.2rem 0}@media(max-width:600px){.ir-toc ol{columns:1}}
+.ir-fig{margin:1.75rem 0}.ir-fig svg{width:100%;height:auto;display:block;color:var(--color-text-primary,#e2e8f0)}.ir-fig figcaption{font-size:.85rem;opacity:.75;margin-top:.5rem;text-align:center}
+.ir-tool{border:1px solid color-mix(in srgb,var(--color-accent-primary,#0ea5e9) 35%,transparent);border-radius:10px;padding:1.25rem;margin:1rem 0 1.5rem}.ir-tool-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.ir-tool-eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.ir-tool dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem 1.5rem;margin:1rem 0 0}.ir-tool-row dt{font-size:.75rem;opacity:.65}.ir-tool-row dd{margin:0;font-weight:600;word-break:break-word}.ir-tool-note,.ir-tool-empty{font-size:.85rem;opacity:.75;margin:.75rem 0 0}
+.ir-dns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;margin-top:1rem}.ir-dns-card{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;padding:.8rem 1rem}.ir-dns-name{font-weight:700;margin-bottom:.5rem}.ir-dns-stats{display:flex;gap:1.25rem;flex-wrap:wrap}.ir-dns-stats span{display:block;font-size:.72rem;opacity:.65}.ir-dns-stats strong{font-size:1rem}
+.ir-pick{font:inherit;padding:.6rem .8rem;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;max-width:100%}.ir-steps{margin:1rem 0 0;padding-left:1.25rem}.ir-steps li{margin:.5rem 0}.ir-steps code,.ir-code{font-family:var(--font-mono,monospace);font-size:.85em;background:color-mix(in srgb,currentColor 9%,transparent);padding:.1em .4em;border-radius:4px;word-break:break-all}
+@media(max-width:600px){.ir-table code,.ir-table .ir-code{white-space:normal;word-break:break-word;overflow-wrap:anywhere}.ir-table{min-width:0;font-size:.8rem}.ir-table th,.ir-table td{padding:.5rem .55rem}}
+.ir-fig .d-m{display:none}@media(max-width:640px){.ir-fig .d-w{display:none}.ir-fig .d-m{display:block;max-width:420px;margin:0 auto}}
+</style>
 </head>
 <body>
   <div id="scroll-progress-bar" role="progressbar" aria-hidden="true"></div>
@@ -336,30 +469,19 @@
 
     <nav class="ir-breadcrumb" aria-label="Breadcrumb navigation">
       <a href="/">IntelReap</a>
-      <span class="ir-breadcrumb-sep" aria-hidden="true">&#8250;</span>
-      <a href="/learn/" data-i18n="footer.col_learn">Learn</a>
-      <span class="ir-breadcrumb-sep" aria-hidden="true">&#8250;</span>
+      <span class="ir-breadcrumb-sep" aria-hidden="true">›</span>
+      <a href="/learn/">Learn</a>
+      <span class="ir-breadcrumb-sep" aria-hidden="true">›</span>
       <span class="ir-breadcrumb-current" aria-current="page">What Is VPN Passthrough?</span>
     </nav>
 
     <section class="ndic-hero">
       <div class="ndic-hero-inner">
-        <div class="ndic-hero-badge">
-          <span class="ndic-hero-badge-dot" aria-hidden="true"></span>
-          <span id="seasonal-label">Network Guide</span>
-        </div>
-        <h1 class="ndic-hero-title">
-          What Is<br>
-          <span class="ndic-highlight">VPN Passthrough?</span>
-        </h1>
-        <p class="ndic-hero-tagline">
-          VPN passthrough is one of the most misunderstood router settings — and one of the least necessary in 2026. It does not give you a VPN, it does not secure your connection, and with modern VPN protocols you probably do not need it at all. Here is what it actually does, why it exists, and when you genuinely need to touch it.
-        </p>
-        <div class="ndic-hero-cta-group">
-          <a href="/intelligence/vpn-proxy" class="ir-btn-primary cta-rotate">Check My VPN Status</a>
-          <a href="/intelligence/security" class="ir-btn-secondary">Check My Security Score &#8594;</a>
-        </div>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 2 October 2026</div>
+        <div class="ndic-hero-badge"><span class="ndic-hero-badge-dot" aria-hidden="true"></span><span>Network Guides</span></div>
+        <h1 class="ndic-hero-title">What Is <span class="ndic-highlight">VPN Passthrough</span>?</h1>
+        <p class="ndic-hero-tagline">What VPN passthrough does on a router, why PPTP and IPsec need it behind NAT, which protocols do not, and how to fix a VPN that will not connect from home.</p>
+        <div class="ndic-hero-cta-group"><a href="#what" class="ir-btn-primary">Check My Protocol</a><a href="/intelligence/vpn-proxy" class="ir-btn-secondary">Analyse My VPN Connection →</a></div>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 7 December 2026</div>
         <div class="ndic-trust-strip" aria-label="IntelReap platform statistics">
           <div class="ndic-trust-item"><span class="ndic-trust-value">285 data points</span><span class="ndic-trust-label">per scan</span></div>
           <span class="ndic-trust-sep" aria-hidden="true">|</span>
@@ -370,252 +492,47 @@
       </div>
     </section>
 
-    <section class="ndic-quick-answer">
-      <div class="ndic-quick-answer-label">Quick Answer</div>
-      <h2 class="ndic-quick-answer-title">VPN passthrough lets devices behind your router connect to an external VPN server — the router is not creating the VPN, it is simply not blocking it</h2>
-      <p class="ndic-quick-answer-body">
-        When a device on your home network tries to connect to a corporate or consumer VPN server, that connection has to travel through your router's NAT. Some older VPN protocols — particularly IPsec, PPTP, and L2TP — use packet types that standard NAT does not handle well, and the connection fails. VPN passthrough is the router setting that tells the NAT layer to let those specific packet types through. It is purely a compatibility feature. It does not encrypt anything, does not create any tunnel, and with modern VPN protocols like WireGuard, OpenVPN, and IKEv2, you almost certainly do not need it.
-      </p>
-    </section>
+    <section class="ndic-quick-answer"><div class="ndic-quick-answer-label">Quick Answer</div><h2 class="ndic-quick-answer-title">Passthrough lets a VPN reach its server through your router</h2><p class="ndic-quick-answer-body">VPN passthrough is a router setting that lets a VPN started on a device behind the router reach its VPN server through NAT. It does not create a VPN or encrypt anything. You need it for PPTP, L2TP or IPsec without NAT traversal, while OpenVPN, WireGuard and modern IPsec work without it.</p></section>
 
     <article class="ir-article" itemscope itemtype="https://schema.org/Article">
-
-      <h2><span class="section-num">01</span> What Problem Does VPN Passthrough Actually Solve?</h2>
-      <p>To understand VPN passthrough you need to understand what NAT (Network Address Translation) does. Your home router assigns a private IP address to each device — 192.168.1.x range — and then translates all outgoing traffic to use its single public IP address. This is how multiple devices share one internet connection. The router keeps a translation table tracking which device sent which traffic, so it can route incoming responses back to the right device.</p>
-      <p>NAT works well for TCP and UDP traffic because those protocols include port numbers, which the router uses as a reference in its translation table. The problem arises with VPN protocols that do not use standard TCP or UDP for their data tunnels. PPTP uses GRE (Generic Routing Encapsulation) on IP protocol 47 — which carries no port number. IPsec uses ESP (Encapsulating Security Payload) on IP protocol 50 — also port-less. When NAT encounters these packets, it has no port number to track, so it either drops them or fails to route responses correctly, and the VPN connection dies before it is established.</p>
-      <p>VPN passthrough solves this by adding special handling for these packet types in the router's NAT engine. The router learns to track GRE sessions and ESP sessions differently, forwarding them correctly without needing port numbers. That is the whole mechanism — nothing more. It is a compatibility shim for protocols that predated widespread NAT deployment.</p>
-
-      <h2><span class="section-num">02</span> VPN Passthrough Is Not the Same as a VPN Router</h2>
-      <p>This is the most common confusion around VPN passthrough, and it matters enough to address directly. A VPN router runs a VPN client on the router itself, establishing an encrypted tunnel that all devices on the network use automatically — every phone, laptop, and smart TV behind the router gets VPN protection without any individual configuration. The router is an active participant in the VPN connection.</p>
-      <p>VPN passthrough is completely different. The router is a passive bystander. The VPN client is on one of the devices behind the router — your laptop, your phone — and it is trying to reach an external VPN server somewhere on the internet. The passthrough setting simply tells the router not to interfere with that device's VPN traffic as it passes through the NAT layer on the way out. The router has no VPN configuration, no encryption keys, no tunnel of its own. It is the networking equivalent of a door that opens wide enough to let something through rather than blocking it.</p>
-      <p>Enabling VPN passthrough on your router does not give you a VPN. Disabling it does not remove any VPN protection. It only determines whether specific protocol traffic can traverse the router's NAT without being dropped. For the full picture of what a VPN actually changes about your connection and what it does not, <a href="/learn/does-a-vpn-change-your-mac-address">our guide on VPN connection behaviour covers each layer specifically</a> — including the common misconceptions about what enabling or disabling a VPN actually protects.</p>
-
-      <h2><span class="section-num">03</span> The Three Passthrough Types — IPsec, PPTP, and L2TP</h2>
-      <p>Most routers with passthrough settings offer three separate toggles, one for each protocol. They are independent — you can enable any combination without the others affecting it.</p>
-
-      <h3>IPsec Passthrough</h3>
-      <p>IPsec is the most commonly needed passthrough type for corporate VPN connections. The problem is ESP (Encapsulating Security Payload, IP protocol 50), which IPsec uses for encrypted data — ESP has no port number, making standard NAT tracking impossible. IPsec passthrough adds special ESP packet handling to the NAT engine. The same issue affects IKE key exchange packets (UDP 500), though these are UDP and handled slightly differently.</p>
-      <p>Modern IPsec implementations use NAT-T (NAT Traversal, RFC 3947), which wraps ESP packets inside UDP 4500. This makes IPsec look like regular UDP traffic to the router, eliminating the NAT problem entirely without any passthrough setting. If your corporate VPN requires IPsec passthrough, it is likely using an older configuration without NAT-T enabled on the server side.</p>
-
-      <h3>PPTP Passthrough</h3>
-      <p>PPTP (Point-to-Point Tunneling Protocol) uses GRE (Generic Routing Encapsulation, IP protocol 47) for its data tunnel, which has the same NAT problem as ESP. PPTP passthrough adds GRE tracking to the NAT engine. There is an important caveat here: PPTP is cryptographically broken. Microsoft deprecated it; security researchers have demonstrated practical attacks against MS-CHAPv2, its primary authentication method. If you are using PPTP for anything beyond a non-sensitive internal network purpose, the passthrough question is secondary to the protocol choice itself.</p>
-
-      <h3>L2TP Passthrough</h3>
-      <p>L2TP (Layer 2 Tunneling Protocol) uses UDP port 1701, making it easier to handle in NAT than GRE or ESP. However, the IPsec component that provides its security (L2TP is always paired with IPsec for encryption) still involves UDP 500 and the ESP issue. L2TP passthrough is the least commonly needed of the three, since UDP-based traffic is generally handled well by modern NAT without special treatment.</p>
-
-      <!-- CTA 1 -->
-      <div class="ir-cta-block">
-        <span class="ir-cta-eyebrow">VPN &amp; Proxy Intelligence</span>
-        <h3>Verify Your VPN Is Connected and Routing Correctly</h3>
-        <p>IntelReap's VPN &amp; Proxy panel checks whether your connection is classified as a VPN, proxy, data centre, or residential IP — confirming your VPN is active and routing as expected, or flagging if something is leaking your real identity.</p>
-        <div class="ir-btn-row">
-          <a href="/intelligence/vpn-proxy" class="ir-btn-primary cta-rotate">Check My VPN Status</a>
-        </div>
-      </div>
-
-      <h2><span class="section-num">04</span> How to Enable VPN Passthrough on Your Router</h2>
-      <p>The setting is in your router's admin panel, but the exact location varies significantly by manufacturer. The general path is consistent across most brands.</p>
-
-      <div class="ir-browser-block">
-        <span class="ir-browser-label">General Router — VPN Passthrough Steps</span>
-        <ol class="ir-browser-steps">
-          <li class="ir-browser-step"><div class="ir-browser-step-num" aria-hidden="true">1</div><div class="ir-browser-step-text">Open a browser on a device connected to your network and type <strong>192.168.1.1</strong> or <strong>192.168.0.1</strong> in the address bar — one of these is almost always the default gateway for your router</div></li>
-          <li class="ir-browser-step"><div class="ir-browser-step-num" aria-hidden="true">2</div><div class="ir-browser-step-text">Log in with your router's admin credentials — often printed on the label on the back or bottom of the device</div></li>
-          <li class="ir-browser-step"><div class="ir-browser-step-num" aria-hidden="true">3</div><div class="ir-browser-step-text">Navigate to <strong>Advanced</strong>, <strong>Security</strong>, or <strong>VPN</strong> — the label depends on your manufacturer. On ASUS routers it is under Advanced Settings → VPN. On TP-Link it is under Advanced → VPN Passthrough. On Netgear it is under Advanced → Advanced Setup → WAN Setup</div></li>
-          <li class="ir-browser-step"><div class="ir-browser-step-num" aria-hidden="true">4</div><div class="ir-browser-step-text">Find the VPN Passthrough section and enable the toggles for <strong>IPsec Passthrough</strong>, <strong>PPTP Passthrough</strong>, and <strong>L2TP Passthrough</strong> as needed for your specific VPN protocol</div></li>
-          <li class="ir-browser-step"><div class="ir-browser-step-num" aria-hidden="true">5</div><div class="ir-browser-step-text">Save the settings — most routers apply them immediately without a restart. Test your VPN connection from the client device</div></li>
-        </ol>
-      </div>
-      <div class="ir-callout"><p><strong>If you cannot find the passthrough settings:</strong> Many newer routers enable all passthrough types by default and do not display the toggle unless something is explicitly disabled. If your router's admin panel has no VPN passthrough section, the functionality is almost certainly already enabled and not the source of your connection problem.</p></div>
-
-      <h2><span class="section-num">05</span> Do You Actually Need VPN Passthrough in 2026?</h2>
-      <p>For the vast majority of users — no. Here is why the answer has shifted so decisively in the last decade.</p>
-      <p>Consumer VPN services — NordVPN, ExpressVPN, Mullvad, ProtonVPN, and their equivalents — use WireGuard, OpenVPN, or IKEv2 as their primary protocols. WireGuard is UDP-based and traverses NAT natively. OpenVPN on UDP or TCP uses standard port-based traffic that NAT handles without any special treatment. IKEv2 includes NAT-T by default, wrapping ESP in UDP 4500. None of these require passthrough settings on the router. You install the VPN app, connect, and it works regardless of what your router's VPN passthrough toggles are set to.</p>
-      <p>The scenario where passthrough remains relevant is connecting to a corporate VPN that uses legacy IPsec without NAT-T — a configuration that is increasingly uncommon as organisations upgrade their VPN infrastructure. If you are trying to connect to a company network and the VPN client is failing, and you have already ruled out firewall rules, client configuration, and server availability, then checking passthrough is a reasonable next diagnostic step. It is rarely the answer, but it is a quick check. If you want to see exactly how your VPN connection is classified and whether it is routing as expected, <a href="/intelligence/vpn-proxy">IntelReap's VPN detection panel</a> shows your connection type and ASN in real time.</p>
-
-      <h2><span class="section-num">06</span> VPN Passthrough Protocol Comparison</h2>
-      <div class="ir-table-wrap" role="region" aria-label="VPN passthrough protocol comparison table" tabindex="0">
-        <table class="ir-table">
-          <caption>IPsec, PPTP, and L2TP passthrough compared across NAT problem, NAT-T support, security, and 2026 relevance</caption>
-          <thead>
-            <tr>
-              <th scope="col">Protocol</th>
-              <th scope="col">Why NAT Has a Problem</th>
-              <th scope="col">Modern NAT-T Available?</th>
-              <th scope="col">Security</th>
-              <th scope="col">Still Relevant in 2026?</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>IPsec</strong></td>
-              <td>ESP uses IP protocol 50 — no port number for NAT to track</td>
-              <td class="ir-check">&#10003; Yes — UDP 4500 encapsulation via RFC 3947</td>
-              <td class="ir-check">Strong — AES-256, SHA-2</td>
-              <td class="ir-neutral">Passthrough mostly replaced by NAT-T</td>
-            </tr>
-            <tr>
-              <td><strong>PPTP</strong></td>
-              <td>GRE uses IP protocol 47 — no port number for NAT to track</td>
-              <td class="ir-cross">&#10007; No — no modern traversal solution</td>
-              <td class="ir-cross">Weak — MS-CHAPv2 broken, deprecated</td>
-              <td class="ir-cross">Avoid — protocol should be retired</td>
-            </tr>
-            <tr>
-              <td><strong>L2TP/IPsec</strong></td>
-              <td>IPsec component has ESP issue; L2TP itself is UDP 1701</td>
-              <td class="ir-check">&#10003; Yes — IPsec component uses NAT-T</td>
-              <td class="ir-neutral">Adequate — depends on IPsec config</td>
-              <td class="ir-neutral">Rarely needed — legacy corporate VPNs</td>
-            </tr>
-            <tr>
-              <td><strong>OpenVPN</strong></td>
-              <td>No NAT issue — uses standard UDP or TCP with port numbers</td>
-              <td class="ir-neutral">N/A — no passthrough needed</td>
-              <td class="ir-check">Strong — TLS, AES-256-GCM</td>
-              <td class="ir-check">No passthrough needed</td>
-            </tr>
-            <tr>
-              <td><strong>WireGuard</strong></td>
-              <td>No NAT issue — uses UDP with port numbers</td>
-              <td class="ir-neutral">N/A — no passthrough needed</td>
-              <td class="ir-check">Strong — ChaCha20, Poly1305</td>
-              <td class="ir-check">No passthrough needed</td>
-            </tr>
-            <tr>
-              <td><strong>IKEv2</strong></td>
-              <td>ESP issue resolved by built-in NAT-T on both client and server</td>
-              <td class="ir-check">&#10003; Yes — built into the protocol</td>
-              <td class="ir-check">Strong — AES-256, SHA-2</td>
-              <td class="ir-check">No passthrough needed</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2><span class="section-num">07</span> Troubleshooting VPN Connection Failures — Where Passthrough Fits</h2>
-      <p>VPN connection failures have many causes. Passthrough is one of the less common ones, but it is worth including in a systematic diagnosis. Work through this order before changing router settings.</p>
-      <p>First, confirm the VPN server is reachable and accepting connections — try connecting from a different network (a mobile hotspot) to isolate whether the problem is network-specific or universal. <a href="/intelligence/network-identity">Checking your public IP and ISP details from each network</a> tells you immediately whether the routing environment is different, which helps confirm whether the router is the variable. If it connects on the hotspot but fails on your home network, the issue is something between your router and the VPN server. Second, check your router's firewall rules — some routers block outbound UDP 500, UDP 4500, or specific IP protocols by default. Third, if the VPN client gives a specific error code, look that up in the VPN provider's documentation before touching router settings. Only after ruling out these causes does the passthrough setting become relevant to investigate.</p>
-      <p>The VPN passthrough setting becoming the actual cause of a failure typically presents as: connection attempts time out without any error from the VPN server, the VPN client connects but immediately disconnects, or the connection appears to establish but no traffic flows. These symptoms are consistent with NAT mangling the packets rather than a server-side rejection. Your security posture also has independent privacy considerations even when the VPN connects successfully — <a href="/learn/webrtc-leak-test-and-shield">WebRTC leaks can expose your real IP even through an active VPN tunnel</a>, which is worth checking alongside any VPN troubleshooting.</p>
-
-      <!-- CTA 2 -->
-      <div class="ir-cta-block">
-        <span class="ir-cta-eyebrow">Security Intelligence</span>
-        <h3>Check Your Full Security and Privacy Posture</h3>
-        <p>IntelReap's Security panel analyses your connection for VPN leaks, WebRTC exposure, DNS leak risks, and overall security posture — giving you a complete picture of what your VPN is and is not protecting.</p>
-        <div class="ir-btn-row">
-          <a href="/intelligence/security" class="ir-btn-secondary">Check My Security Score &#8594;</a>
-        </div>
-      </div>
-
-      <!-- LOGIC + METHODOLOGY -->
-      <!-- FAQ -->
+<nav class="ir-toc" aria-label="Table of contents"><div class="ir-toc-label">On this page</div><ol><li><a href="#what">What VPN Passthrough Is and Why Routers Have It</a></li><li><a href="#nat">Why NAT Breaks Some VPN Protocols</a></li><li><a href="#vs">VPN Passthrough vs a VPN Router</a></li><li><a href="#protocols">Which VPN Protocols Need Passthrough</a></li><li><a href="#security">Should You Still Use PPTP or L2TP?</a></li><li><a href="#enable">How to Turn It On and Where to Find It</a></li><li><a href="#trouble">Troubleshooting a VPN That Will Not Connect</a></li><li><a href="#faq-heading-main">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<h2 id="what"><span class="section-num">01</span> What VPN Passthrough Is and Why Routers Have It</h2>
+<div class="ir-tool" id="ir-tool"><style>.ir-pt-h{margin:.2rem 0 .3rem;font-weight:700}.ir-pt-p{margin:.2rem 0 .7rem;font-size:.9rem;opacity:.9}.ir-pt-sel label{display:block;font-size:.85rem;opacity:.85;margin-bottom:.25rem}.ir-pt-sel select{width:100%;box-sizing:border-box;font:inherit;padding:.55rem .6rem;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit}.ir-pt-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin-top:.9rem}.ir-pt-out div{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;padding:.6rem .8rem}.ir-pt-out b{display:block;font-size:.8rem;opacity:.7;font-weight:600;margin-bottom:.2rem}.ir-pt-out span{font-size:.95rem}.ir-pt-msg{margin:.7rem 0 .2rem;font-size:.9rem}.ir-pt-src{margin:.4rem 0 0;font-size:.78rem;opacity:.7}</style>
+<p class="ir-pt-h">VPN protocol and NAT checker</p>
+<p class="ir-pt-p">Pick the protocol your VPN uses to see what traffic it sends and whether a router's passthrough setting matters for it. It is a lookup of sourced facts: nothing is measured, sent or stored. Your VPN app's settings or your administrator will say which protocol you use.</p>
+<div class="ir-pt-sel"><label for="ir-pt-sel">VPN protocol</label><select id="ir-pt-sel"><option value="">Choose a protocol</option><option value="ikev2">IKEv2/IPsec with NAT traversal</option><option value="ipsec">IPsec without NAT traversal</option><option value="l2tp">L2TP/IPsec</option><option value="pptp">PPTP</option><option value="ovudp">OpenVPN over UDP</option><option value="ovtcp">OpenVPN over TCP</option><option value="wg">WireGuard</option><option value="sstp">SSTP</option></select></div>
+<div class="ir-pt-out" id="ir-pt-out" aria-live="polite"></div>
+<p class="ir-pt-msg" id="ir-pt-msg" aria-live="polite">Choose a protocol above to see the result.</p>
+<p class="ir-pt-src" id="ir-pt-src"></p>
+<p class="ir-tool-note">Real networks and devices vary: a router may handle some of these automatically, and a firewall can still block traffic that passthrough allows. Passthrough never encrypts anything.</p></div>
+<div class="ir-cta-block"><span class="ir-cta-eyebrow">VPN & Proxy panel</span><h3>See how your own connection is classified</h3><p>The <a href="/intelligence/vpn-proxy">VPN &amp; Proxy panel</a> checks live whether your connection looks like a VPN, a proxy or a Tor exit, and whether it routes through a data centre, and explains each reading.</p><div class="ir-btn-row"><a href="/intelligence/vpn-proxy" class="ir-btn-primary">Analyse My VPN Connection</a></div></div>
+<p>VPN passthrough is a router setting that lets a VPN connection started by a device behind the router reach its VPN server. The tunnel is built by the VPN software on your laptop or phone, and the router's job is to stay out of the way. Cisco describes it as the feature that allows PPTP and IPsec VPN traffic started by a VPN client to pass through to the internet and reach the remote VPN gateway, and says it is commonly found on home routers that support NAT.</p><p>Passthrough does not create a VPN and does not encrypt anything. A router that runs its own VPN client or server is a different thing, covered in section 03. On Cisco's small-business routers no ports need opening to enable passthrough, and it works once it is switched on. On some routers it is already on: Cisco's RV34x guide notes that the IPsec and L2TP boxes are ticked by default. Section 04 shows which protocols it matters for, and the checker above answers it for yours.</p>
+<h2 id="nat"><span class="section-num">02</span> Why NAT Breaks Some VPN Protocols</h2>
+<p>Network address translation lets many devices share one public IP address. The router tracks which device started each connection by IP address and port, and uses that record to send replies to the right device. Two protocols that VPNs rely on carry no port numbers. IANA lists GRE as IP protocol 47, and PPTP uses an enhanced form of GRE for its data. IANA lists ESP as IP protocol 50, and IPsec uses it to carry encrypted traffic.</p><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 176" role="img" aria-label="A NAT router matches replies by port number, which TCP and UDP carry and GRE and ESP do not, so those need passthrough or NAT traversal" xmlns="http://www.w3.org/2000/svg"><title>A NAT router matches replies by port number, which TCP and UDP carry and GRE and ESP do not, so those need passthrough or NAT traversal</title><defs><marker id="ah11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="8" y="40" width="120" height="56" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="68.0" y="64.4" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Your device</text><text x="68.0" y="80.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">VPN client</text><rect x="260" y="40" width="120" height="56" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="320.0" y="64.4" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Router</text><text x="320.0" y="80.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">NAT</text><rect x="512" y="40" width="120" height="56" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="572.0" y="72.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">VPN server</text><line x1="128" y1="56" x2="260" y2="56" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah11)"/><line x1="380" y1="56" x2="512" y2="56" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah11)"/><line x1="128" y1="82" x2="260" y2="82" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah11)"/><line x1="380" y1="82" x2="512" y2="82" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah11)"/><text x="194" y="46" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.9">TCP or UDP</text><text x="446" y="46" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.9">port numbers</text><text x="194" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="0.9">GRE or ESP</text><text x="446" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="0.9">no port numbers</text><text x="320" y="138" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">With ports, NAT can match each reply to the right device.</text><text x="320" y="158" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">Without ports it needs passthrough, or the VPN wraps ESP in UDP (NAT traversal).</text></svg><svg class="d-m" viewBox="0 0 360 290" role="img" aria-label="A NAT router matches replies by port number, which TCP and UDP carry and GRE and ESP do not, so those need passthrough or NAT traversal" xmlns="http://www.w3.org/2000/svg"><title>A NAT router matches replies by port number, which TCP and UDP carry and GRE and ESP do not, so those need passthrough or NAT traversal</title><defs><marker id="mah15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="60" y="8" width="240" height="48" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="28.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Your device</text><text x="180.0" y="44.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">VPN client</text><line x1="180" y1="56" x2="180" y2="80" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah15)"/><text x="190" y="72" text-anchor="start" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.9">TCP or UDP: ports</text><rect x="60" y="80" width="240" height="48" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="108.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Router (NAT)</text><line x1="180" y1="128" x2="180" y2="152" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah15)"/><text x="190" y="144" text-anchor="start" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="0.9">GRE or ESP: no ports</text><rect x="60" y="152" width="240" height="48" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="180.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">VPN server</text><text x="180" y="230.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.85">With ports, NAT matches each reply.</text><text x="180" y="246.2" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.85">Without ports it needs passthrough,</text><text x="180" y="262.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.85">or the VPN wraps ESP in UDP.</text></svg></figure><p>There are two fixes. One is passthrough support in the router. The other is NAT traversal in the VPN itself. NIST describes it for IPsec: when NAT is detected, the key exchange moves to UDP port 4500 and the ESP traffic is wrapped in UDP, so the router sees ordinary UDP. OpenVPN's guidance is that most modern IPsec and IKEv2 clients work without passthrough for this reason.</p>
+<h2 id="vs"><span class="section-num">03</span> VPN Passthrough vs a VPN Router</h2>
+<p>People often confuse the two. A VPN router runs a VPN client or server itself and encrypts the traffic of every device behind it, while passthrough only lets another device's VPN traffic get through.</p><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 210" role="img" aria-label="With passthrough the VPN tunnel starts on your device and the router only lets it through; with a VPN router the tunnel starts on the router" xmlns="http://www.w3.org/2000/svg"><title>With passthrough the VPN tunnel starts on your device and the router only lets it through; with a VPN router the tunnel starts on the router</title><defs><marker id="ah12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><text x="8" y="16" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">VPN passthrough: the tunnel starts on the device</text><rect x="8" y="26" width="196" height="44" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="106.0" y="52.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Laptop (VPN client)</text><line x1="204" y1="48" x2="220" y2="48" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah12)"/><rect x="220" y="26" width="196" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="318.0" y="52.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Router (lets it through)</text><line x1="416" y1="48" x2="432" y2="48" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah12)"/><rect x="432" y="26" width="196" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="530.0" y="52.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">VPN server</text><text x="8" y="108" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">VPN router: the tunnel starts on the router</text><rect x="8" y="118" width="196" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="106.0" y="144.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Laptop (no VPN app)</text><line x1="204" y1="140" x2="220" y2="140" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah12)"/><rect x="220" y="118" width="196" height="44" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="318.0" y="144.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Router (VPN client)</text><line x1="416" y1="140" x2="432" y2="140" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah12)"/><rect x="432" y="118" width="196" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="530.0" y="144.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">VPN server</text><text x="320" y="196" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">Passthrough encrypts nothing; a VPN router encrypts for every device behind it.</text></svg><svg class="d-m" viewBox="0 0 360 420" role="img" aria-label="With passthrough the VPN tunnel starts on your device and the router only lets it through; with a VPN router the tunnel starts on the router" xmlns="http://www.w3.org/2000/svg"><title>With passthrough the VPN tunnel starts on your device and the router only lets it through; with a VPN router the tunnel starts on the router</title><defs><marker id="mah16" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><text x="14" y="18" text-anchor="start" font-size="13" font-weight="700" fill="currentColor" fill-opacity="0.9">VPN passthrough</text><rect x="60" y="28" width="240" height="40" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="52.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Laptop (VPN client)</text><line x1="180" y1="68" x2="180" y2="80" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah16)"/><rect x="60" y="84" width="240" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="108.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Router (lets it through)</text><line x1="180" y1="124" x2="180" y2="136" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah16)"/><rect x="60" y="140" width="240" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="164.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">VPN server</text><text x="14" y="202" text-anchor="start" font-size="13" font-weight="700" fill="currentColor" fill-opacity="0.9">VPN router</text><rect x="60" y="212" width="240" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="236.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Laptop (no VPN app)</text><line x1="180" y1="252" x2="180" y2="264" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah16)"/><rect x="60" y="268" width="240" height="40" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="292.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Router (VPN client)</text><line x1="180" y1="308" x2="180" y2="320" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah16)"/><rect x="60" y="324" width="240" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="348.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">VPN server</text><text x="180" y="390.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.85">Passthrough encrypts nothing. A VPN</text><text x="180" y="406.2" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.85">router encrypts for every device.</text></svg></figure><div class="ir-table-wrap" role="region" aria-label="VPN passthrough compared with a VPN router" tabindex="0"><table class="ir-table"><caption>VPN passthrough compared with a VPN router</caption><thead><tr><th scope="col">Feature</th><th scope="col">VPN passthrough</th><th scope="col">VPN router</th></tr></thead><tbody><tr><td><strong>Where the tunnel starts</strong></td><td>On your device</td><td>On the router</td></tr><tr><td><strong>Encrypts traffic</strong></td><td>No</td><td>Yes, for the devices behind it</td></tr><tr><td><strong>What you set up</strong></td><td>A router setting that allows the protocol</td><td>A VPN client or server on the router</td></tr><tr><td><strong>When it matters</strong></td><td>A device behind NAT uses PPTP, L2TP or IPsec without NAT traversal</td><td>You want every device to use the VPN</td></tr></tbody></table></div><p>At the other end of a passthrough connection is a VPN gateway, which an organisation may call a concentrator. <a href="/learn/what-is-a-vpn-concentrator">What Is a VPN Concentrator?</a> explains what that server does.</p>
+<h2 id="protocols"><span class="section-num">04</span> Which VPN Protocols Need Passthrough</h2>
+<p>The diagram gives the short answer, and the table gives what each protocol sends. The checker at the top of the page shows the same facts for the protocol you pick.</p><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 244" role="img" aria-label="Which protocol you use decides the answer: PPTP needs passthrough, IPsec and L2TP need it only without NAT traversal, and OpenVPN, WireGuard and SSTP never do" xmlns="http://www.w3.org/2000/svg"><title>Which protocol you use decides the answer: PPTP needs passthrough, IPsec and L2TP need it only without NAT traversal, and OpenVPN, WireGuard and SSTP never do</title><defs><marker id="ah13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="190" y="8" width="260" height="40" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="320.0" y="32.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Which protocol does your VPN use?</text><line x1="320" y1="48" x2="103" y2="84" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah13)"/><rect x="8" y="84" width="190" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="103.0" y="108.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">PPTP</text><line x1="103" y1="124" x2="103" y2="148" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah13)"/><rect x="8" y="148" width="190" height="56" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="103.0" y="172.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">Passthrough needed</text><text x="103.0" y="187.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.8">GRE has no ports</text><line x1="320" y1="48" x2="314" y2="84" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah13)"/><rect x="219" y="84" width="190" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="314.0" y="108.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">IPsec or L2TP/IPsec</text><line x1="314" y1="124" x2="314" y2="148" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah13)"/><rect x="219" y="148" width="190" height="56" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="314.0" y="172.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">Needed only without</text><text x="314.0" y="187.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.8">NAT traversal</text><line x1="320" y1="48" x2="525" y2="84" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah13)"/><rect x="430" y="84" width="190" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="525.0" y="108.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">OpenVPN, WireGuard, SSTP</text><line x1="525" y1="124" x2="525" y2="148" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah13)"/><rect x="430" y="148" width="190" height="56" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="525.0" y="172.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">Not needed</text><text x="525.0" y="187.5" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.8">ordinary UDP or TCP</text><text x="320" y="230" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">Check the protocol first; the router setting only matters for the first two.</text></svg><svg class="d-m" viewBox="0 0 360 500" role="img" aria-label="Which protocol you use decides the answer: PPTP needs passthrough, IPsec and L2TP need it only without NAT traversal, and OpenVPN, WireGuard and SSTP never do" xmlns="http://www.w3.org/2000/svg"><title>Which protocol you use decides the answer: PPTP needs passthrough, IPsec and L2TP need it only without NAT traversal, and OpenVPN, WireGuard and SSTP never do</title><defs><marker id="mah17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="40" y="8" width="280" height="40" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="32.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Which protocol does your VPN use?</text><line x1="180" y1="50" x2="180" y2="64" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah17)"/><rect x="40" y="64" width="280" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="88.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">PPTP</text><line x1="180" y1="104" x2="180" y2="118" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah17)"/><rect x="40" y="118" width="280" height="56" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="142.4" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Passthrough needed</text><text x="180.0" y="158.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">GRE has no ports</text><rect x="40" y="190" width="280" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="214.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">IPsec or L2TP/IPsec</text><line x1="180" y1="230" x2="180" y2="244" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah17)"/><rect x="40" y="244" width="280" height="56" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="268.4" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Needed only without</text><text x="180.0" y="284.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">NAT traversal</text><rect x="40" y="322" width="280" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="346.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">OpenVPN, WireGuard, SSTP</text><line x1="180" y1="362" x2="180" y2="376" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah17)"/><rect x="40" y="376" width="280" height="56" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="400.4" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Not needed</text><text x="180.0" y="416.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">ordinary UDP or TCP</text><text x="180" y="468.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.85">The router setting only matters</text><text x="180" y="484.2" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.85">for the first two.</text></svg></figure><div class="ir-table-wrap" role="region" aria-label="VPN protocols and passthrough" tabindex="0"><table class="ir-table"><caption>VPN protocols and passthrough</caption><thead><tr><th scope="col">Protocol</th><th scope="col">What it sends</th><th scope="col">Passthrough needed?</th></tr></thead><tbody><tr><td><strong>IKEv2/IPsec with NAT traversal</strong></td><td>UDP 500, then UDP 4500 with ESP inside</td><td>Usually not</td></tr><tr><td><strong>IPsec without NAT traversal</strong></td><td>UDP 500, then ESP (IP protocol 50)</td><td>Yes</td></tr><tr><td><strong>L2TP/IPsec</strong></td><td>UDP 1701 protected by IPsec, IKE on UDP 500 and 4500</td><td>Same as IPsec</td></tr><tr><td><strong>PPTP</strong></td><td>TCP 1723, then GRE (IP protocol 47)</td><td>Yes</td></tr><tr><td><strong>OpenVPN</strong></td><td>UDP 1194 by default, or TCP, commonly port 443</td><td>No</td></tr><tr><td><strong>WireGuard</strong></td><td>UDP only, port 51820 is the usual default</td><td>No</td></tr><tr><td><strong>SSTP</strong></td><td>HTTPS over TCP 443</td><td>No</td></tr></tbody></table></div><p>OpenVPN, WireGuard and SSTP run over ordinary UDP or TCP, so passthrough does not apply to them. OpenVPN's own comparison adds that WireGuard is UDP-only by design, so on a network that blocks UDP it has no TCP fallback.</p>
+<h2 id="security"><span class="section-num">05</span> Should You Still Use PPTP or L2TP?</h2>
+<p>Microsoft's training material says not to use PPTP because of security vulnerabilities, and to use IKEv2 wherever possible. In 2024 Microsoft deprecated both L2TP and PPTP in Windows Server routing and remote access. Windows Server 2025 is the last long-term release to include them there, and they stay supported for its lifecycle, which ends in October 2035.</p><p>RFC 3193 explains why L2TP is paired with IPsec. L2TP defines no tunnel protection of its own, and the RFC calls PPP encryption a weak security solution. If an old VPN is the only reason you want PPTP passthrough, moving to IKEv2 or SSTP, which Microsoft recommends, is the better fix.</p>
+<h2 id="enable"><span class="section-num">06</span> How to Turn It On and Where to Find It</h2>
+<p>Open your router's admin page. If you do not know its address, <a href="/learn/find-router-ip-address">How to Find Your Router's IP Address on Any Device</a> shows how to look it up. Names and places differ by maker. On ASUS routers the setting is called NAT Passthrough and sits under WAN. On Cisco small-business routers it is VPN, then VPN Passthrough. TP-Link says all of its routers support passthrough for PPTP, L2TP and IPsec (ESP).</p><p>Tick the protocol you actually use and apply the change. If you cannot find the setting, look for the words passthrough or NAT Passthrough, or for the protocol names, under the WAN, VPN or firewall menus.</p>
+<h2 id="trouble"><span class="section-num">07</span> Troubleshooting a VPN That Will Not Connect</h2>
+<p>Work down this order, because each step rules out one cause.</p><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 162" role="img" aria-label="When a VPN will not connect from home, test another network first, then the protocol, NAT traversal and passthrough, double NAT, and last the firewall" xmlns="http://www.w3.org/2000/svg"><title>When a VPN will not connect from home, test another network first, then the protocol, NAT traversal and passthrough, double NAT, and last the firewall</title><defs><marker id="ah14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="8" y="10" width="112" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="64.0" y="36.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">1 Other network</text><line x1="120" y1="32" x2="134" y2="32" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah14)"/><text x="64" y="80.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">Works on a hotspot:</text><text x="64" y="94.3" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">home network</text><rect x="134" y="10" width="112" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="190.0" y="36.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">2 Protocol</text><line x1="246" y1="32" x2="260" y2="32" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah14)"/><text x="190" y="80.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">PPTP, L2TP or</text><text x="190" y="94.3" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">IPsec without NAT-T?</text><rect x="260" y="10" width="112" height="44" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="316.0" y="36.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">3 Passthrough</text><line x1="372" y1="32" x2="386" y2="32" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah14)"/><text x="316" y="80.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">Toggle the</text><text x="316" y="94.3" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">matching setting</text><rect x="386" y="10" width="112" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="442.0" y="36.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">4 Double NAT</text><line x1="498" y1="32" x2="512" y2="32" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah14)"/><text x="442" y="80.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">Modem and router</text><text x="442" y="94.3" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">both doing NAT?</text><rect x="512" y="10" width="112" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="568.0" y="36.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">5 Firewall</text><text x="568" y="80.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">TCP 1723 and GRE</text><text x="568" y="94.3" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">for PPTP</text><text x="320" y="148" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">Work down the list: each step rules out one cause before you change the next setting.</text></svg><svg class="d-m" viewBox="0 0 360 444" role="img" aria-label="When a VPN will not connect from home, test another network first, then the protocol, NAT traversal and passthrough, double NAT, and last the firewall" xmlns="http://www.w3.org/2000/svg"><title>When a VPN will not connect from home, test another network first, then the protocol, NAT traversal and passthrough, double NAT, and last the firewall</title><defs><marker id="mah18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="20" y="8" width="320" height="62" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="35.1" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="1">1 Other network</text><text x="180.0" y="52.0" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.8">Works on a hotspot: home network</text><line x1="180" y1="70" x2="180" y2="86" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah18)"/><rect x="20" y="90" width="320" height="62" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="117.1" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="1">2 Protocol</text><text x="180.0" y="134.0" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.8">PPTP, L2TP or IPsec without NAT-T?</text><line x1="180" y1="152" x2="180" y2="168" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah18)"/><rect x="20" y="172" width="320" height="62" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="199.1" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="1">3 Passthrough</text><text x="180.0" y="216.0" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.8">Toggle the matching setting</text><line x1="180" y1="234" x2="180" y2="250" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah18)"/><rect x="20" y="254" width="320" height="62" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="281.1" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="1">4 Double NAT</text><text x="180.0" y="298.0" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.8">Modem and router both doing NAT?</text><line x1="180" y1="316" x2="180" y2="332" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah18)"/><rect x="20" y="336" width="320" height="62" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="363.1" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="1">5 Firewall</text><text x="180.0" y="380.0" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.8">TCP 1723 and GRE for PPTP</text><text x="180" y="424.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.85">Each step rules out one cause.</text></svg></figure><ol><li><strong>Try another network.</strong> If the VPN works on a phone hotspot, the problem is your home network, not the VPN.</li><li><strong>Check the protocol.</strong> Only PPTP, L2TP and IPsec without NAT traversal depend on passthrough.</li><li><strong>Toggle passthrough.</strong> Turn on the matching setting, and update the router firmware. OpenVPN also suggests trying any SIP or IPsec ALG settings if passthrough does not help.</li><li><strong>Look for double NAT.</strong> If your ISP's modem is also a router and you added your own router behind it, traffic passes through NAT twice. Put the ISP device in bridge mode, or check the settings on both devices.</li><li><strong>Check the firewall.</strong> PPTP needs TCP port 1723 and GRE to reach the server, and IPsec needs UDP ports 500 and 4500.</li></ol><p>To confirm what the internet sees once the VPN connects, the <a href="/intelligence/vpn-proxy">VPN &amp; Proxy panel</a> shows how your connection is classified.</p><p>A connected VPN can still leak your real address through the browser, which the <a href="/learn/webrtc-leak-test-and-shield">WebRTC leak test</a> checks.</p>
+<!-- FAQ -->
     <section aria-labelledby="faq-heading-main">
       <div class="ir-faq-outer">
         <h2 class="ir-faq-heading" id="faq-heading-main">Frequently Asked Questions</h2>
-        <p class="ir-faq-sub">Twelve questions on VPN passthrough — what it is, when you need it, how to enable it, and how each protocol variant differs.</p>
-        <div class="ndic-faq-list">
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a1"><span>What is VPN passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a1"><div class="ndic-faq-answer-inner">VPN passthrough is a router feature that allows VPN client connections from devices on your local network to pass through NAT to an external VPN server. The router does not create a VPN or encrypt anything — it simply handles specific VPN protocol packet types (GRE, ESP) that standard NAT would otherwise drop or mangle. The three types are IPsec passthrough, PPTP passthrough, and L2TP passthrough.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a2"><span>What is VPN passthrough on a router?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a2"><div class="ndic-faq-answer-inner">It is a setting in the router's admin panel — found under Advanced, Security, or VPN sections — that enables specific VPN protocols to traverse NAT without interference. When enabled, the router correctly forwards GRE packets (PPTP), ESP packets (IPsec), and the associated key exchange traffic through to external VPN servers. It is a receive-side configuration: the router is not creating the VPN, it is allowing client-initiated VPN traffic to flow through it unimpeded.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a3"><span>What is the difference between VPN passthrough and a VPN router?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a3"><div class="ndic-faq-answer-inner">VPN passthrough allows devices behind the router to connect to an external VPN server through the router's NAT — the router itself is passive and uninvolved in the VPN. A VPN router runs the VPN client on the router hardware, creating an encrypted tunnel for all devices on the network without individual setup. Passthrough is about letting traffic through; a VPN router is about creating the tunnel itself. They are completely different functions.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a4"><span>Do I need VPN passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a4"><div class="ndic-faq-answer-inner">Probably not if you use a modern consumer VPN service. WireGuard, OpenVPN, and IKEv2 all traverse NAT natively without requiring passthrough settings. VPN passthrough is relevant when connecting to corporate VPNs using older IPsec configurations without NAT-T, or PPTP/L2TP-based connections. If your VPN fails to connect, checking passthrough is a valid diagnostic step — but it is rarely the actual cause.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a5"><span>How do I enable VPN passthrough on my router?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a5"><div class="ndic-faq-answer-inner">Log into your router admin panel at 192.168.1.1 or 192.168.0.1. Navigate to Advanced, Security, or VPN settings. Find VPN Passthrough and enable the toggles for IPsec, PPTP, and L2TP as needed. On ASUS: Advanced Settings &#8594; VPN. On TP-Link: Advanced &#8594; VPN Passthrough. On Netgear: Advanced &#8594; Advanced Setup &#8594; WAN Setup. If you cannot find the section, passthrough is likely enabled by default on your router.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a6"><span>What is IPsec passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a6"><div class="ndic-faq-answer-inner">IPsec passthrough enables the router's NAT to correctly handle ESP packets (IP protocol 50) and IKE key exchange (UDP 500) from IPsec VPN clients on the local network. ESP carries no port number, making standard NAT tracking impossible. Passthrough adds special ESP handling. Modern IPsec uses NAT-T (RFC 3947), which wraps ESP inside UDP 4500 — eliminating the need for passthrough entirely on both sides of the connection.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a7"><span>What is PPTP passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a7"><div class="ndic-faq-answer-inner">PPTP passthrough enables GRE packets (IP protocol 47), which PPTP uses for its data tunnel, to traverse NAT correctly. GRE has no port number, causing standard NAT to drop or mangle PPTP sessions. A critical note: PPTP itself is cryptographically broken — MS-CHAPv2, its primary authentication method, has been compromised. PPTP passthrough is relevant only for legacy networks where PPTP cannot yet be replaced with a modern protocol.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a8"><span>What is L2TP passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a8"><div class="ndic-faq-answer-inner">L2TP passthrough enables L2TP/IPsec VPN traffic — UDP 1701 for L2TP and UDP 500/4500 for the IPsec component — to traverse NAT from a client device to an L2TP/IPsec server. L2TP uses UDP, so the NAT issue is less severe than with PPTP or pure IPsec. Some routers still require the setting to be explicitly enabled for reliable L2TP/IPsec operation. L2TP itself provides no encryption — it must always be paired with IPsec.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a9"><span>Does VPN passthrough affect performance?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a9"><div class="ndic-faq-answer-inner">No meaningful impact. VPN passthrough is a routing configuration change — it tells the NAT engine how to handle specific packet types. It adds no processing overhead and does not throttle connections. The VPN encryption and decryption still happen on the client device and the VPN server, not on the router. The router's role is simply to forward packets correctly rather than drop them.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a10"><span>Why do modern VPNs not need passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a10"><div class="ndic-faq-answer-inner">Modern VPN protocols solve NAT traversal at the protocol level. WireGuard is UDP-based and traverses NAT natively. OpenVPN uses standard TCP or UDP ports. IKEv2 includes NAT-T by default, wrapping IPsec inside UDP 4500. SSL/TLS VPNs run on port 443 and traverse NAT identically to normal HTTPS. VPN passthrough was a workaround for protocol limitations that modern protocols have eliminated by design.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a11"><span>Can I have multiple VPN passthroughs active simultaneously?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a11"><div class="ndic-faq-answer-inner">Yes — IPsec, PPTP, and L2TP passthrough can all be enabled simultaneously without conflict. A limitation exists on older routers when multiple local devices simultaneously use the same passthrough protocol to different servers: since GRE and ESP carry no port numbers, the router may struggle to track multiple parallel sessions. This is another reason modern NAT-T-based protocols are preferred — they use UDP port numbers that enable proper multi-session tracking.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a12"><span>Is VPN passthrough a security risk?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a12"><div class="ndic-faq-answer-inner">Enabling VPN passthrough is not inherently a security risk. It allows specific VPN traffic to pass through NAT, but the VPN protocols remain encrypted end-to-end — the router does not decrypt or inspect the traffic. The security considerations are those of the underlying protocol: PPTP has documented cryptographic weaknesses and should be avoided; IPsec and L2TP/IPsec are substantially more secure when properly configured with strong cipher suites.</div></div>
-          </div>
-
-        </div>
+        <p class="ir-faq-sub">Thirteen questions about VPN passthrough, answered plainly.</p>
+        <div class="ndic-faq-list"><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a1"><span>What is VPN passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a1"><div class="ndic-faq-answer-inner">It is a router setting that lets a VPN connection started by a device behind the router reach its VPN server. The router does not create or encrypt the VPN. It only stops NAT from getting in the way of PPTP, L2TP or IPsec traffic.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a2"><span>Is VPN passthrough the same as a VPN router?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a2"><div class="ndic-faq-answer-inner">No. A VPN router runs a VPN client or server and encrypts traffic for every device behind it. Passthrough only lets a device's own VPN traffic get through the router.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a3"><span>Do I need VPN passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a3"><div class="ndic-faq-answer-inner">Only if your VPN uses PPTP, L2TP or IPsec without NAT traversal. OpenVPN, WireGuard and most modern IPsec and IKEv2 clients work without it. The checker on this page shows the answer for each protocol.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a4"><span>Should PPTP passthrough be on or off?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a4"><div class="ndic-faq-answer-inner">Turn it on only if you still use PPTP. Microsoft's guidance is not to use PPTP because of security vulnerabilities, so moving to IKEv2 is the better fix when you can.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a5"><span>What is IPsec passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a5"><div class="ndic-faq-answer-inner">It lets IPsec traffic, which uses ESP, an IP protocol with no port numbers, get through NAT. It matters when the VPN does not use NAT traversal, which wraps ESP in UDP port 4500.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a6"><span>What is L2TP passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a6"><div class="ndic-faq-answer-inner">L2TP is normally protected by IPsec, so it has the same NAT issue and the same fixes. NAT traversal handles it on modern systems, and passthrough on older ones.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a7"><span>What ports does VPN passthrough use?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a7"><div class="ndic-faq-answer-inner">Passthrough itself has no ports to open. Cisco says none need opening to enable it. The protocols use these: PPTP uses TCP 1723 and GRE, IPsec uses UDP 500 and 4500, and L2TP uses UDP 1701 inside IPsec.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a8"><span>What is NAT traversal?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a8"><div class="ndic-faq-answer-inner">For IPsec, it means the key exchange moves to UDP port 4500 when NAT is detected, and the encrypted ESP traffic is wrapped in UDP so the router treats it as ordinary UDP.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a9"><span>Does OpenVPN or WireGuard need VPN passthrough?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a9"><div class="ndic-faq-answer-inner">No. OpenVPN runs over UDP, with 1194 as the usual default, or over TCP. WireGuard runs over UDP only. Both are ordinary traffic to a NAT router.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a10"><span>Why will my VPN not connect at home?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a10"><div class="ndic-faq-answer-inner">Common causes are a protocol that needs passthrough, double NAT from an ISP modem that is also a router, and a firewall blocking the needed ports. Try another network first to see whether the problem is at home.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a11"><span>Where is the VPN passthrough setting on my router?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a11"><div class="ndic-faq-answer-inner">It varies. On ASUS routers it is NAT Passthrough under WAN. On Cisco small-business routers it is VPN, then VPN Passthrough. Search the admin menus for the word passthrough if yours differs.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a12"><span>Does VPN passthrough slow down my internet?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a12"><div class="ndic-faq-answer-inner">OpenVPN's guidance says no. Passthrough only allows VPN traffic from other devices through the router, and it does not encrypt or process the traffic.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a13"><span>Is PPTP still safe to use?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a13"><div class="ndic-faq-answer-inner">Microsoft advises against it because of security vulnerabilities, and deprecated PPTP and L2TP in Windows Server routing and remote access in 2024. IKEv2 and SSTP are the protocols it recommends instead.</div></div></div></div>
       </div>
     </section>
 <section class="ir-related" id="related" aria-labelledby="related-heading"><div class="ir-faq-outer"><h2 class="ir-faq-heading" id="related-heading">You Can Also Read</h2><div class="hub-grid"><a class="hub-card" href="/learn/what-is-a-vpn-concentrator"><span class="hub-card-kicker">Article</span><span class="hub-card-title">What Is a VPN Concentrator?</span><span class="hub-card-desc">The device at the other end of a VPN</span></a><a class="hub-card" href="/learn/find-router-ip-address"><span class="hub-card-kicker">Article</span><span class="hub-card-title">How to Find Your Router&#x27;s IP Address on Any Device</span><span class="hub-card-desc">Where to find the router setting</span></a><a class="hub-card" href="/learn/how-to-protect-your-privacy-online"><span class="hub-card-kicker">Article</span><span class="hub-card-title">How to Protect Your Privacy Online</span><span class="hub-card-desc">What a VPN protects</span></a></div></div></section>
-<div class="ir-logic-grid">
-        <div class="ir-logic-card">
-          <span class="ir-logic-eyebrow" data-i18n="logic.label">Logic</span>
-          <p>VPN passthrough is a solution to a problem that modern protocols have solved architecturally. Understanding why it existed makes it obvious why most users will never need to touch it.</p>
-        </div>
-        <div class="ir-logic-card">
-          <span class="ir-logic-eyebrow" data-i18n="methodology.label">Methodology</span>
-          <p>This guide draws on IETF IPsec, PPTP, and L2TP specifications, RFC 3947 NAT-T documentation, router manufacturer documentation for ASUS, TP-Link, Netgear, and Linksys, and live VPN protocol testing across NAT environments.</p>
-        </div>
-      </div>
-
-      <!-- CITATIONS -->
-      <section class="ndic-citation-section" aria-labelledby="citation-heading">
+<div class="ir-logic-grid"><div class="ir-logic-card"><span class="ir-logic-eyebrow">Logic</span><p>Explain the one mechanism, NAT tracking by port, that makes some protocols fail; show which protocols are affected; separate passthrough from a VPN router; and end with a fixed order of checks so the reader changes one thing at a time.</p></div><div class="ir-logic-card"><span class="ir-logic-eyebrow">Methodology</span><p>The protocol checker is a lookup of facts taken from the sources below. It measures nothing, sends nothing and stores nothing. We opened the NIST guide and read it to section 3, and we read the other sources from the page text returned by search, not by fetching each one. The previous version of this page gave router menu paths for TP-Link and Netgear and a protocol-strength column that we could not source, so they were removed, and the ASUS path was corrected to WAN, NAT Passthrough. It also said Microsoft deprecated only PPTP, which Microsoft's own page corrects to both PPTP and L2TP. OpenVPN is a VPN vendor, so we used its pages only for facts that other sources also show. Our own reasoning, not sourced, covers the hotspot test in step 1, the order of the checks, and the advice to move to IKEv2. We did not test any router.</p></div></div>
+<!-- CITATIONS -->
+      <section class="ndic-citation-section" id="sources" aria-labelledby="citation-heading">
         <div class="ndic-citation-label" id="citation-heading">Sources &amp; References</div>
-        <div class="ndic-citation-list">
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">01</span>
-            <span class="ndic-citation-link"><a href="https://www.rfc-editor.org/rfc/rfc3947" target="_blank" rel="noopener noreferrer">RFC 3947 — Negotiation of NAT-Traversal in the IKE Protocol</a></span>
-          </div>
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">02</span>
-            <span class="ndic-citation-link"><a href="https://www.rfc-editor.org/rfc/rfc2637" target="_blank" rel="noopener noreferrer">RFC 2637 — Point-to-Point Tunneling Protocol (PPTP)</a></span>
-          </div>
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">03</span>
-            <span class="ndic-citation-link"><a href="https://www.rfc-editor.org/rfc/rfc3193" target="_blank" rel="noopener noreferrer">RFC 3193 — Securing L2TP using IPsec</a></span>
-          </div>
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">04</span>
-            <span class="ndic-citation-link"><a href="https://www.rfc-editor.org/rfc/rfc4301" target="_blank" rel="noopener noreferrer">RFC 4301 — Security Architecture for the Internet Protocol (IPsec)</a></span>
-          </div>
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">05</span>
-            <span class="ndic-citation-link"><a href="https://www.wireguard.com/papers/wireguard.pdf" target="_blank" rel="noopener noreferrer">WireGuard — Technical Whitepaper: Simple and Fast VPN Tunnelling</a></span>
-          </div>
-        </div>
+        <div class="ndic-citation-list"><div class="ndic-citation-item"><span class="ndic-citation-num">01</span><span class="ndic-citation-link"><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf" target="_blank" rel="noopener noreferrer">NIST SP 800-77 Revision 1: Guide to IPsec VPNs</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">02</span><span class="ndic-citation-link"><a href="https://www.iana.org/assignments/protocol-numbers" target="_blank" rel="noopener noreferrer">IANA: Assigned Internet Protocol Numbers</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">03</span><span class="ndic-citation-link"><a href="https://www.rfc-editor.org/info/rfc2637" target="_blank" rel="noopener noreferrer">RFC 2637: Point-to-Point Tunneling Protocol (PPTP)</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">04</span><span class="ndic-citation-link"><a href="https://technet.microsoft.com/en-us/library/cc958045" target="_blank" rel="noopener noreferrer">Microsoft TechNet: Point-to-Point Tunneling Protocol</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">05</span><span class="ndic-citation-link"><a href="https://www.rfc-editor.org/rfc/rfc3193.html" target="_blank" rel="noopener noreferrer">RFC 3193: Securing L2TP using IPsec</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">06</span><span class="ndic-citation-link"><a href="https://learn.microsoft.com/en-us/training/modules/implement-remote-access/3-set-up-vpns" target="_blank" rel="noopener noreferrer">Microsoft Learn: Select and set up VPNs</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">07</span><span class="ndic-citation-link"><a href="https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/10/l2tp-pptp-removal-article" target="_blank" rel="noopener noreferrer">Microsoft Support: L2TP and PPTP removal</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">08</span><span class="ndic-citation-link"><a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ff687723(v=ws.10)" target="_blank" rel="noopener noreferrer">Microsoft Learn: VPN tunneling protocols (Windows Server 2008 R2)</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">09</span><span class="ndic-citation-link"><a href="https://openvpn.net/openvpn-vs-wireguard/" target="_blank" rel="noopener noreferrer">OpenVPN: OpenVPN vs WireGuard</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">10</span><span class="ndic-citation-link"><a href="https://blog.openvpn.net/what-is-vpn-passthrough-how-it-works-and-when-you-need-it" target="_blank" rel="noopener noreferrer">OpenVPN blog: What is VPN passthrough</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">11</span><span class="ndic-citation-link"><a href="https://www.gnu.org/software/guix/manual/devel/en/html_node/VPN-Services.html" target="_blank" rel="noopener noreferrer">GNU Guix manual: VPN services</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">12</span><span class="ndic-citation-link"><a href="https://www.cisco.com/c/en/us/support/docs/smb/routers/cisco-rv-series-small-business-routers/smb5528-enable-virtual-private-network-vpn-passthrough-on-the-rv34x.html" target="_blank" rel="noopener noreferrer">Cisco: Enable VPN passthrough on the RV34x</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">13</span><span class="ndic-citation-link"><a href="https://www.cisco.com/c/en/us/support/docs/smb/routers/cisco-rv-series-small-business-routers/smb3791-vpn-passthrough-configuration-on-rv215w.html" target="_blank" rel="noopener noreferrer">Cisco: VPN passthrough configuration on the RV215W</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">14</span><span class="ndic-citation-link"><a href="https://www.asus.com/us/support/faq/1011727/" target="_blank" rel="noopener noreferrer">ASUS: WAN, NAT Passthrough introduction</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">15</span><span class="ndic-citation-link"><a href="https://www.tp-link.com/hk/support/faq/558" target="_blank" rel="noopener noreferrer">TP-Link: VPN passthrough support FAQ</a></span></div></div>
       </section>
 
       <div id="dynamic-internal-links"></div>
@@ -633,8 +550,8 @@
     <section aria-labelledby="contact-heading">
       <div class="ir-contact-outer">
         <div class="ir-contact-header">
-          <h2 class="ir-contact-title" id="contact-heading">VPN Connection Still Not Working?</h2>
-          <p class="ir-contact-sub">Describe your router model, VPN protocol, and what happens when you try to connect — we will help identify the cause. We respond within two business days.</p>
+          <h2 class="ir-contact-title" id="contact-heading">Can't Find the IP Address You Need?</h2>
+          <p class="ir-contact-sub">Describe your device and situation — we will point you to the right method. We respond within two business days.</p>
         </div>
         <div class="ir-form-wrap">
           <form name="Request And Contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleContactForm(event)" aria-label="Contact and request form">
@@ -643,7 +560,7 @@
               <p class="form-hidden" aria-hidden="true"><label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
               <div class="form-group"><label for="cf-name" data-i18n="contact.name_label">Name</label><input type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name" data-i18n-placeholder="contact.name_placeholder"></div>
               <div class="form-group"><label for="cf-email" data-i18n="contact.email_label">Email</label><input type="email" id="cf-email" name="email" placeholder="Enter your email address" required autocomplete="email" data-i18n-placeholder="contact.email_placeholder"></div>
-              <div class="form-group"><label for="cf-message">Describe your VPN connection issue</label><textarea id="cf-message" name="message" placeholder="Router model? VPN protocol? What error or behaviour are you seeing?" required></textarea></div>
+              <div class="form-group"><label for="cf-message">Describe your device and situation</label><textarea id="cf-message" name="message" placeholder="What device are you trying to find the IP of? What have you already tried?" required></textarea></div>
               <button type="submit" class="form-submit" data-i18n="contact.submit">Send Message</button>
             </div>
           </form>
@@ -740,18 +657,34 @@
   <script>
   (function(){'use strict';
     document.querySelectorAll('.ndic-faq-question').forEach(function(btn){btn.addEventListener('click',function(){const item=btn.closest('.ndic-faq-item'),wasOpen=item.classList.contains('ndic-faq-item--open');document.querySelectorAll('.ndic-faq-item--open').forEach(function(i){i.classList.remove('ndic-faq-item--open');i.querySelector('.ndic-faq-question').setAttribute('aria-expanded','false');});if(!wasOpen){item.classList.add('ndic-faq-item--open');btn.setAttribute('aria-expanded','true');}});});
-    const bar=document.getElementById('scroll-progress-bar');if(bar){window.addEventListener('scroll',function(){const s=window.scrollY||document.documentElement.scrollTop,h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(h>0?(s/h)*100:0).toFixed(2)+'%';},{passive:true});}
-        (()=>{const m=new Date().getMonth(),banners=['\u2744\ufe0f Winter Edition','\u2744\ufe0f Winter Edition','\ud83c\udf38 Spring Edition','\ud83c\udf38 Spring Edition','\ud83c\udf38 Spring Edition','\u2600\ufe0f Summer Edition','\u2600\ufe0f Summer Edition','\u2600\ufe0f Summer Edition','\ud83c\udf42 Fall Edition','\ud83c\udf42 Fall Edition','\ud83c\udf42 Fall Edition','\u2744\ufe0f Winter Edition'],labels=['Winter Guide','Winter Guide','Spring Guide','Spring Guide','Spring Guide','Summer Guide','Summer Guide','Summer Guide','Fall Guide','Fall Guide','Fall Guide','Winter Guide'];const el=document.getElementById('seasonal-banner');if(el){el.textContent=banners[m];el.style.cssText='text-align:center;padding:0.375rem 1rem;font-size:0.8125rem;font-family:var(--font-body,"Be Vietnam Pro",sans-serif);letter-spacing:0.03em;opacity:0.7;';}const lbl=document.getElementById('seasonal-label');if(lbl)lbl.textContent=labels[m];})();
-    (()=>{const v=['Check My VPN Status','Test My VPN Connection','Verify My VPN Activity','Analyse My VPN Route','Inspect My Connection','Scan My VPN Detection'];document.querySelectorAll('.cta-rotate').forEach(el=>{el.textContent=v[Math.floor(Math.random()*v.length)];});})();
-    (()=>{const rawUrl=window.location.href,encUrl=encodeURIComponent(rawUrl),encTitle=encodeURIComponent(document.title);const platforms=[{n:'WhatsApp',u:`https://api.whatsapp.com/send?text=${encTitle}%20${encUrl}`},{n:'Facebook',u:`https://www.facebook.com/sharer/sharer.php?u=${encUrl}`},{n:'Twitter/X',u:`https://twitter.com/intent/tweet?text=${encTitle}&url=${encUrl}`},{n:'LinkedIn',u:`https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`},{n:'Reddit',u:`https://www.reddit.com/submit?url=${encUrl}&title=${encTitle}`},{n:'Quora',u:`https://www.quora.com/search?q=${encTitle}`},{n:'Medium',u:`https://medium.com/new-story?url=${encUrl}`},{n:'Telegram',u:`https://t.me/share/url?url=${encUrl}&text=${encTitle}`},{n:'Pinterest',u:`https://pinterest.com/pin/create/button/?url=${encUrl}&description=${encTitle}`},{n:'Discord',u:'https://discord.com/channels/@me'},{n:'Snapchat',u:`https://www.snapchat.com/share?url=${encUrl}`},{n:'Vimeo',u:'https://vimeo.com'},{n:'TikTok',u:'https://www.tiktok.com'},{n:'Instagram',u:'https://www.instagram.com'},{n:'Email',u:`mailto:?subject=${encTitle}&body=${encUrl}`},{n:'Copy Link',u:null}];
+    const bar=document.getElementById('scroll-progress-bar');if(bar){window.addEventListener('scroll',function(){const s=window.scrollY||document.documentElement.scrollTop;const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(h>0?(s/h)*100:0).toFixed(2)+'%';},{passive:true});}
+    document.querySelectorAll('[data-year]').forEach(el=>{el.textContent=new Date().getFullYear().toString();});
+            (()=>{const m=new Date().getMonth();const banners=['\u2744\ufe0f Winter Edition','\u2744\ufe0f Winter Edition','\ud83c\udf38 Spring Edition','\ud83c\udf38 Spring Edition','\ud83c\udf38 Spring Edition','\u2600\ufe0f Summer Edition','\u2600\ufe0f Summer Edition','\u2600\ufe0f Summer Edition','\ud83c\udf42 Fall Edition','\ud83c\udf42 Fall Edition','\ud83c\udf42 Fall Edition','\u2744\ufe0f Winter Edition'];const labels=['Winter Guide','Winter Guide','Spring Guide','Spring Guide','Spring Guide','Summer Guide','Summer Guide','Summer Guide','Fall Guide','Fall Guide','Fall Guide','Winter Guide'];const el=document.getElementById('seasonal-banner');if(el){el.textContent=banners[m];el.style.cssText='text-align:center;padding:0.375rem 1rem;font-size:0.8125rem;font-family:var(--font-body,"Be Vietnam Pro",sans-serif);letter-spacing:0.03em;opacity:0.7;';}const lbl=document.getElementById('seasonal-label');if(lbl)lbl.textContent=labels[m];})();
+    (()=>{const v=['Reveal My Network Identity','See My Public IP Now','Check My Network Details','Inspect My IP Address','View My Network Identity','Scan My Network Now'];document.querySelectorAll('.cta-rotate').forEach(el=>{el.textContent=v[Math.floor(Math.random()*v.length)];});})();
+    (()=>{const rawUrl=window.location.href,encUrl=encodeURIComponent(rawUrl),encTitle=encodeURIComponent(document.title);const platforms=[{n:'WhatsApp',u:`https://api.whatsapp.com/send?text=${encTitle}%20${encUrl}`},{n:'Facebook',u:`https://www.facebook.com/sharer/sharer.php?u=${encUrl}`},{n:'Twitter/X',u:`https://twitter.com/intent/tweet?text=${encTitle}&url=${encUrl}`},{n:'LinkedIn',u:`https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`},{n:'Reddit',u:`https://www.reddit.com/submit?url=${encUrl}&title=${encTitle}`},{n:'Quora',u:`https://www.quora.com/search?q=${encTitle}`},{n:'Medium',u:`https://medium.com/new-story?url=${encUrl}`},{n:'Telegram',u:`https://t.me/share/url?url=${encUrl}&text=${encTitle}`},{n:'Pinterest',u:`https://pinterest.com/pin/create/button/?url=${encUrl}&description=${encTitle}`},{n:'Discord',u:'https://discord.com/channels/@me'},{n:'Snapchat',u:`https://www.snapchat.com/share?url=${encUrl}`},{n:'Vimeo',u:'https://vimeo.com'},{n:'TikTok',u:'https://www.tiktok.com'},{n:'Instagram',u:'https://www.instagram.com'},{n:'Email',u:`mailto:?subject=${encTitle}&body=I%20thought%20you%20might%20find%20this%20useful%3A%20${encUrl}`},{n:'Copy Link',u:null}];
     const container=document.getElementById('share-pills-container');if(!container)return;
     platforms.forEach(p=>{let el;if(p.u===null){el=document.createElement('button');el.type='button';el.textContent='Copy Link';el.setAttribute('aria-label','Copy page URL to clipboard');el.addEventListener('click',()=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(rawUrl).then(()=>{el.textContent='\u2713 Copied!';setTimeout(()=>{el.textContent='Copy Link';},2400);showToast('Link copied to clipboard');}).catch(()=>legacyCopy(rawUrl,el));}else legacyCopy(rawUrl,el);});}else{el=document.createElement('a');el.href=p.u;el.target='_blank';el.rel='noopener noreferrer';el.textContent=p.n;el.setAttribute('aria-label',`Share on ${p.n}`);}el.className='ir-share-pill';container.appendChild(el);});})();
-    function legacyCopy(text,btn){const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;top:-9999px;left:-9999px;opacity:0;pointer-events:none';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');if(btn){btn.textContent='\u2713 Copied!';setTimeout(()=>{btn.textContent='Copy Link';},2400);}showToast('Link copied to clipboard');}catch(e){showToast('Copy failed \u2014 please copy the URL manually');}document.body.removeChild(ta);}
+    function legacyCopy(text,btn){const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;top:-9999px;left:-9999px;opacity:0;pointer-events:none';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');if(btn){btn.textContent='\u2713 Copied!';setTimeout(()=>{btn.textContent='Copy Link';},2400);}showToast('Link copied to clipboard');}catch(e){showToast('Copy failed — please copy the URL manually');}document.body.removeChild(ta);}
     function showToast(msg){const tc=document.getElementById('toast-container');if(!tc)return;const t=document.createElement('div');t.textContent=msg;t.style.cssText='display:inline-block;background:var(--color-accent-primary);color:#fff;font-family:var(--font-body,"Be Vietnam Pro",sans-serif);font-size:0.875rem;font-weight:500;padding:0.625rem 1.125rem;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,0.2);margin-bottom:0.5rem;opacity:0;transition:opacity 0.25s ease;pointer-events:none;';tc.appendChild(t);requestAnimationFrame(()=>requestAnimationFrame(()=>{t.style.opacity='1';}));setTimeout(()=>{t.style.opacity='0';setTimeout(()=>{if(t.parentNode)t.parentNode.removeChild(t);},350);},2700);}
   }());
   </script>
+
   <script>
-    function handleContactForm(e){e.preventDefault();const myForm=e.target,formData=new FormData(myForm);fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(formData).toString()}).then(()=>{alert("Thank you! Your request has been transmitted.");myForm.reset();}).catch((error)=>{alert("Oops! There was a problem submitting your form.");console.error("Form submission error:",error);});}
+    function handleContactForm(e){e.preventDefault();const myForm=e.target;const formData=new FormData(myForm);fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(formData).toString()}).then(()=>{alert("Thank you! Your request has been transmitted.");myForm.reset();}).catch((error)=>{alert("Oops! There was a problem submitting your form.");console.error("Form submission error:",error);});}
   </script>
+<script>(function(){var sel=document.getElementById('ir-pt-sel'),out=document.getElementById('ir-pt-out'),msg=document.getElementById('ir-pt-msg'),src=document.getElementById('ir-pt-src');if(!sel||!out||!msg||!src)return;
+var D={
+ikev2:{u:'IKE on UDP port 500; UDP port 4500 once NAT is detected. The encrypted ESP traffic rides inside UDP.',n:'Usually not needed. NAT traversal puts ESP inside UDP, so the router sees ordinary UDP.',c:'If it still fails, check for double NAT and that UDP 500 and 4500 are not blocked.',s:'NIST SP 800-77 Rev. 1; IANA protocol numbers'},
+ipsec:{u:'IKE on UDP port 500, then ESP, which is IP protocol 50 and has no port numbers.',n:'Yes. This is the case IPsec passthrough exists for.',c:'Turn on the IPsec passthrough setting. If your VPN offers NAT traversal, turning that on is the alternative.',s:'IANA protocol numbers; Cisco RV34x passthrough guide'},
+l2tp:{u:'L2TP on UDP port 1701, protected by IPsec ESP, with IKE on UDP 500 and 4500.',n:'Same as IPsec: needed only when NAT traversal is not in use.',c:'Check the L2TP and IPsec passthrough settings. Microsoft has deprecated L2TP in Windows Server routing and remote access.',s:'RFC 3193; Microsoft support, L2TP and PPTP removal; OpenVPN blog'},
+pptp:{u:'A TCP control connection on port 1723, plus GRE, which is IP protocol 47 and has no port numbers.',n:'Yes. PPTP passthrough is the setting that lets GRE through NAT.',c:'Turn on PPTP passthrough, and make sure TCP 1723 and GRE are not blocked. Microsoft advises against using PPTP because of security vulnerabilities.',s:'RFC 2637; Microsoft TechNet, PPTP; Microsoft Learn, set up VPNs'},
+ovudp:{u:'UDP, with port 1194 as the usual default.',n:'No. It is ordinary UDP, so passthrough is not involved.',c:'If it fails, check the port and whether the network blocks UDP.',s:'OpenVPN, OpenVPN vs WireGuard; GNU Guix manual'},
+ovtcp:{u:'TCP, commonly on port 443.',n:'No. It is ordinary TCP, so passthrough is not involved.',c:'This is the usual fallback on networks that block UDP.',s:'OpenVPN, OpenVPN vs WireGuard'},
+wg:{u:'UDP only. Port 51820 is the usual default, but the port is configurable.',n:'No. It is ordinary UDP, so passthrough is not involved.',c:'If it fails on a network that blocks UDP, WireGuard has no TCP mode to fall back on.',s:'OpenVPN, OpenVPN vs WireGuard; GNU Guix manual'},
+sstp:{u:'HTTPS over TCP port 443.',n:'No. It looks like ordinary web traffic, so passthrough is not involved.',c:'Microsoft designed it to pass through firewalls and web proxies that can block other VPN protocols.',s:'Microsoft Learn, VPN tunneling protocols'}};
+function card(k,v){var d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=k;s.textContent=v;d.appendChild(b);d.appendChild(s);out.appendChild(d)}
+function show(){out.textContent='';var d=D[sel.value];if(!d){msg.textContent='Choose a protocol above to see the result.';src.textContent='';return}
+card('What it sends',d.u);card('Does a router need passthrough?',d.n);card('What to check next',d.c);msg.textContent='';src.textContent='Sources: '+d.s+'.'}
+sel.addEventListener('change',show)})();</script>
 </body>
 </html>
