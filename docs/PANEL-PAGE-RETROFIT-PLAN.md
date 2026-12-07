@@ -1,0 +1,116 @@
+# Panel page retrofit plan (the 13 deep-dive pages)
+
+Status: DRAFT for owner approval. Written 2026-12-07 from the repo, the saved outlines for pages 1 to 3 and the Nov to Dec 2026 work log.
+Companion to `docs/BLUEPRINT.md` (page roles), `docs/DECISIONS.md` (4, 11, 14, 16, 31, 32) and `docs/QUALITY-QUEUE.md` section 2 (standard).
+
+## 1. What these pages are
+
+The 13 pages under `/intelligence/` each hold one live panel (a canvas) and the text around it. They stay **tool-pointer pages**, not articles (DECISIONS 4). The retrofit improves only the **explanation sections around the panel**, so they are accurate, robust and clean. It never changes the panel.
+
+The same panel markup, ids and script also sit on the homepage, so any change to a panel row appears in both places. This plan therefore changes no panel row.
+
+## 2. Hard rules (the owner's, plus what the code requires)
+
+1. **285 data points stay.** The homepage states 285 data points. No row is removed, merged or added without changing that number everywhere, and only on the owner's word.
+2. **Labels stay.** Every row label and canvas header is translated into 24 languages through keys (`canvasN.params.*` in `assets/js/i18n/translations/`). A label is never renamed, and its row never removed, to make text easier to write. If a row does not deliver what its label says, the **data behind it is fixed** and the label is kept.
+3. **Values.** Values such as PASS or FAIL are translated through `assets/js/i18n/value-translator.js` (English text to key). A value the translator does not know shows in English. A data fix reuses an existing translated value wherever one fits; a genuinely new value is added to the translator and all 24 languages in the same change, or the owner accepts it in English.
+4. **Page text is English only today.** Checked 2026-12-07: the explanation entries and FAQ answers on the panel pages carry no translation keys (FAQ blocks: 0 of 7 and 0 of 4 on pages 1 and 3). Rewriting them cannot break a translation. Translating them is a separate decision for the owner.
+5. **No provider or third-party service names in visible text** (owner, Nov 14). Required credits stay: the MaxMind sentence on About, Methodology and Privacy, and the OpenStreetMap credit on the map.
+6. **Dates.** Do not change a page's modified date or any `lastmod` on a retrofit commit unless the owner says so. Conflict to resolve: DECISIONS 31 says real content rewrites set the real day. The owner's standing instruction (Nov 14) is not to bump dates. Until the owner decides, do not bump.
+7. **No frequent backend calls.** The Worker's free plan has a daily request limit. Nothing in this plan adds a timer or a per-visit request.
+8. **Nothing is pushed to `main` without the owner's approval of the exact change.** Work goes on a review branch, with a rollback tag before each merge and a live check of `ads.txt` and the AdSense meta tag after it (HANDOFF AdSense rules).
+9. **Show first, build second.** For each page: audit, outline for approval, build, test, show, merge on the owner's word. One page at a time.
+
+## 3. The page template (from pages 1 and 2)
+
+| # | Block | Rule |
+|---|---|---|
+| 1 | Hero eyebrow | "Deep dive · Panel N of 13"; title unchanged |
+| 2 | At a glance | One short paragraph under the hero (about 55 words): what the panel measures and the main limit. Plain claim, no hedging stack |
+| 3 | Understanding Every Signal | One entry per row or row group. **Every row label appears by name** (coverage test). Each entry says how the value is produced: measured in the browser, looked up, classified, or derived. Conditional rows are explained too |
+| 4 | Short subsections (1 to 3) | Only what the reader needs: why a value changes between visits, what the panel cannot tell you. Keep each under about 120 words |
+| 5 | Worked examples table | Only where a table teaches (points, ranges, typical results). Every number follows the real formula in the code |
+| 6 | FAQ | 4 existing questions corrected, 3 added (about 7). The FAQPage structured data matches the visible text exactly. Pages without FAQPage data (Device, Graphics, Security, Capability) get it |
+| 7 | Related reading | 3 articles and 3 panels. About 5 body links on the page in total |
+| 8 | Sources | Rewritten to be true, with no provider names; required credits stay |
+| 9 | Meta description | 155 characters or fewer, accurate |
+
+Not part of the template: new panel rows, renamed labels, new timers, new third-party calls, long article-style sections.
+
+## 4. Process for each page
+
+1. **Read structure.** The page, the shared panel script, the engine behind each row, and the backend code that produces the data.
+2. **Row ledger.** For every row: label key, what produces the value, and whether it is measured, looked up, classified, derived or constant. Mark every row whose label promises more than the data delivers.
+3. **Data fixes first, where the text would otherwise be false.** Fix the logic behind the row, keep the label and the row (rule 2). Test the fix against real backend code and realistic inputs. Record it in the backend `docs/HANDOFF.md` in the same commit.
+4. **Outline for approval.** One document per page: findings, what changes, draft text. Nothing is built until the owner approves it.
+5. **Build on a review branch.** Edit the page and, only if needed, the panel's explanation hooks. Panel labels and row ids are untouched.
+6. **Checks (all must pass).**
+   - Every panel row label is named in the page text (coverage test).
+   - FAQ structured data equals the visible FAQ.
+   - All links resolve; no duplicate ids; no console errors; the panel still fills with data.
+   - No provider names in visible text; no affiliate wording.
+   - `python3 scripts/content/verify_dates.py` shows 0 problems and no date file changed (rule 6).
+   - Real-browser render (Playwright Chromium at `/opt/pw-browsers`, Pixel 7 profile) at 320, 360, 412, 540 and 1024 px: no sideways scroll, nothing clipped. The homepage twin panel is checked too.
+   - Route automation (sitemap and `pages.json`) would commit nothing.
+7. **Merge on the owner's word.** Fetch `main`, tag `pre-release-<page>`, merge, push, then check `ads.txt` and the AdSense tag live.
+8. **Update the ledger** in section 6 and `docs/CONTENT-PLAN.md`.
+
+## 5. Data fixes that belong to pages (all label-preserving)
+
+| Fix | Panel / page | Row and label | Note |
+|---|---|---|---|
+| Language Match: accept a country in the exact-match list or the base-language list | 3 | Language Match | `en-US` in Nigeria, Ghana, Kenya, India and South Africa is wrongly a mismatch; adds 10 risk points and a flag |
+| Tor check: replace the "tor" substring with an exit-relay list | 3 | TOR Exit Node Detected | 986 of 74,405 network owner names contain "tor"; a match adds 90 points. List fetched by a GitHub Actions run, checked into a data file, not looked up per visit |
+| Reverse DNS | 3 | Reverse DNS Match | Currently the fixed text "Not Checked". Needs a definition of the three outcomes and, for "no record", an existing or new translated value (rule 3) |
+| Fraud and Abuse | 3 | Fraud Score, Abuse Score | Derived from the risk total (abuse is 70% of it). Owner decides: keep derived and say so, or find a real source (paid sources are declined) |
+| BGP Route Status, Announcement Status, Upstream, Peering | 1 | same labels | "active" and "announced" are constants; the panel score adds a fixed 10 for "active", so a real value lowers every Network score a little. Show the owner the before and after first |
+| IPv6 Leak Detected | 13 | IPv6 Leak Detected | Shows "Yes" for any IPv6 connection. Fix the logic (only meaningful with a VPN or proxy); keep the label |
+| Data Source | 2 | Data Source | Says "Local database" even when the place came from the network edge. Use the `locationSource` field |
+
+Already done and merged (2026-11 to 12): real Address Block (page 1), the WebRTC Match comparison (page 3), Cloudflare city fallback (page 2), map zoom to the accuracy circle, identity sentence rebuilt after the other address, Live Network redraw, GPU name, "Android 14 14", route diagram labels, "Route Health" label.
+
+## 6. Status of the 13 pages
+
+| # | Page | State | Next |
+|---|---|---|---|
+| 1 | `network-route` | Retrofitted and merged 2026-11-21 (`c1c2a38`, `6929721`); labels restored 2026-12-01, nine sentences restored 2026-12-02 | Text refresh after the BGP fix; Address Block is now real |
+| 2 | `network-identity` | Retrofitted and merged 2026-11-23 (`cb0e451`); labels and VPN panel restored | Text refresh: location order, Other Address rows, Data Source |
+| 3 | `vpn-proxy` | Outline written 2026-11-25, nothing built; the outline relies on relabelling and must be reissued | Data fixes in section 5, then outline, then build |
+| 4 | `live-network` | Not started | Audit |
+| 5 | `device` | Not started | Audit; add FAQPage data |
+| 6 | `graphics` | Not started | Audit; add FAQPage data |
+| 7 | `security` | Not started | Audit; add FAQPage data |
+| 8 | `capability` | Not started | Audit; add FAQPage data |
+| 9 | `performance` | Not started | Audit |
+| 10 | `rendering-speed` | Not started | Audit |
+| 11 | `scoreboard` | Not started | Audit |
+| 12 | `live-feed` | Not started | Audit |
+| 13 | `fingerprinting` | Not started | Audit |
+
+## 7. Known issues to confirm at each audit
+
+From the Nov 2026 diagnosis and later changes. Each is re-verified in the page's own audit before any text is written.
+
+- **1:** header 56 versus row "Route Health" 55 should be explained; BGP wording ("expected state"); Address Block now the real network block; upstream and peering are estimates.
+- **2:** entries should cover the Other Address rows, the location order (local database, then the network edge for the connecting address), and Data Source.
+- **3:** the page describes Tor and reverse DNS detection that does not exist; VPN detection matches only 15 named providers; Proxy is overstated; WebRTC Match is now a real comparison; the points table must match the engine.
+- **4:** says "updated continuously", but readings are every 3 seconds for the first 3 minutes, then every 10 minutes; "Connection Quality" is the tenth row.
+- **6, 5:** GPU name and Android version fixes are live; confirm the text matches.
+- **7:** the Security score is now scaled to 100 and HTTPS and secure context are separate checks; the WebRTC row checks only private LAN addresses.
+- **9, 10:** TTFB now counts only in Performance, and CLS now counts in Speed; check the text.
+- **11:** nine weighted parts; a measured zero now counts in the average.
+- **13:** "51 live signals" against 50 rows; the first visual is an IP map; the GPS comparison is a tap-only button; meta description is 248 characters.
+
+## 8. Order of work
+
+1. Page 3 data fixes (Language, Tor, reverse DNS, Fraud and Abuse decision), then page 3 outline, build and merge.
+2. BGP data fix (after the owner has seen the score change), then the page 1 text refresh. Page 2 text refresh with it.
+3. Pages 4 to 13 in number order, unless the owner picks another order.
+
+## 9. Owner decisions needed
+
+1. Dates on retrofit commits: do not bump (current instruction) or follow DECISIONS 31.
+2. Fraud and Abuse: derived and labelled as such, or replaced.
+3. Reverse DNS: is "no record" its own result?
+4. BGP: accept the small Network score drop for real data?
+5. Translate the panel pages' explanation text later, or keep English only?
