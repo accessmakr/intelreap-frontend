@@ -13,7 +13,7 @@ The same panel markup, ids and script also sit on the homepage, so any change to
 
 1. **285 data points stay.** The homepage states 285 data points. No row is removed, merged or added without changing that number everywhere, and only on the owner's word.
 2. **Labels stay.** Every row label and canvas header is translated into 24 languages through keys (`canvasN.params.*` in `assets/js/i18n/translations/`). A label is never renamed, and its row never removed, to make text easier to write. If a row does not deliver what its label says, the **data behind it is fixed** and the label is kept.
-3. **Values.** Values such as PASS or FAIL are translated through `assets/js/i18n/value-translator.js` (English text to key). A value the translator does not know shows in English. A data fix reuses an existing translated value wherever one fits; a genuinely new value is added to the translator and all 24 languages in the same change, or the owner accepts it in English.
+3. **Values.** Values such as PASS or FAIL are translated through `assets/js/i18n/value-translator.js` (English text to key). A value the translator does not know shows in English. A data fix reuses an existing translated value wherever one fits. A genuinely new value (for example reverse DNS "No record", or a real BGP status) is added to the translator **with all 24 translations in the same change**; there is no English-only fallback (owner, 2026-12-07).
 4. **Page text is English only today.** Checked 2026-12-07: the explanation entries and FAQ answers on the panel pages carry no translation keys (FAQ blocks: 0 of 7 and 0 of 4 on pages 1 and 3). Rewriting them cannot break a translation. Translating them is a separate decision for the owner.
 5. **No provider or third-party service names in visible text** (owner, Nov 14). Required credits stay: the MaxMind sentence on About, Methodology and Privacy, and the OpenStreetMap credit on the map.
 6. **Dates.** Do not change a page's modified date or any `lastmod` on a retrofit commit unless the owner says so. Conflict to resolve: DECISIONS 31 says real content rewrites set the real day. The owner's standing instruction (Nov 14) is not to bump dates. Until the owner decides, do not bump.
@@ -62,7 +62,7 @@ Not part of the template: new panel rows, renamed labels, new timers, new third-
 | Language Match: accept a country in the exact-match list or the base-language list | 3 | Language Match | `en-US` in Nigeria, Ghana, Kenya, India and South Africa is wrongly a mismatch; adds 10 risk points and a flag |
 | Tor check: replace the "tor" substring with an exit-relay list | 3 | TOR Exit Node Detected | 986 of 74,405 network owner names contain "tor"; a match adds 90 points. List fetched by a GitHub Actions run, checked into a data file, not looked up per visit |
 | Reverse DNS | 3 | Reverse DNS Match | Currently the fixed text "Not Checked". Needs a definition of the three outcomes and, for "no record", an existing or new translated value (rule 3) |
-| Fraud and Abuse | 3 | Fraud Score, Abuse Score | Derived from the risk total (abuse is 70% of it). Owner decides: keep derived and say so, or find a real source (paid sources are declined) |
+| Fraud and Abuse | 3 | Fraud Score, Abuse Score | **Both rows stay** (owner, 2026-12-07); neither is relabelled or removed. They are derived from the risk total (abuse is 70% of it). Keep them derived and say so plainly on the page, unless a free real source is found; paid sources are declined |
 | BGP Route Status, Announcement Status, Upstream, Peering | 1 | same labels | "active" and "announced" are constants; the panel score adds a fixed 10 for "active", so a real value lowers every Network score a little. Show the owner the before and after first |
 | IPv6 Leak Detected | 13 | IPv6 Leak Detected | Shows "Yes" for any IPv6 connection. Fix the logic (only meaningful with a VPN or proxy); keep the label |
 | Data Source | 2 | Data Source | Says "Local database" even when the place came from the network edge. Use the `locationSource` field |
@@ -110,7 +110,7 @@ From the Nov 2026 diagnosis and later changes. Each is re-verified in the page's
 ## 9. Owner decisions needed
 
 1. Dates on retrofit commits: do not bump (current instruction) or follow DECISIONS 31.
-2. Fraud and Abuse: derived and labelled as such, or replaced.
-3. Reverse DNS: is "no record" its own result?
+2. Fraud and Abuse: both rows stay. Open only whether a free real source exists; otherwise they stay derived and the page says so.
+3. Reverse DNS: is "no record" its own result? If yes, it needs 24 translations in the same change.
 4. BGP: accept the small Network score drop for real data?
 5. Translate the panel pages' explanation text later, or keep English only?
