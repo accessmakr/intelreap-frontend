@@ -10,36 +10,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
   <title>What Is Device Fingerprinting? How to Block It — IntelReap</title>
-  <meta name="description" content="Device fingerprinting identifies you without cookies by combining browser, hardware, and network signals. Learn how it works, who uses it, and how to reduce your fingerprint exposure.">
-  <meta name="keywords" content="what is device fingerprinting, what is a device fingerprint, device fingerprinting solutions, best providers for device fingerprinting and behavioral analytics, how does device fingerprinting work, how to block device fingerprinting, how to prevent device fingerprinting, how to change device fingerprint, what is my device fingerprint, device fingerprinting explained">
+  <meta name="description" content="What device fingerprinting is, which signals it reads, how unique a fingerprint really is, and how to reduce it, with a checker for your own browser.">
+  <meta name="keywords" content="device fingerprinting, what is device fingerprinting, device fingerprint, prevent device fingerprinting, device finger printing, how does device fingerprinting work, block fingerprinting, how to avoid device fingerprinting, firefox prevent fingerprinting, device fingerprint example">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="author" content="IntelReap">
-
   <link rel="canonical" href="https://intelreap.com/learn/what-is-device-fingerprinting">
   <link rel="alternate" hreflang="en"        href="https://intelreap.com/learn/what-is-device-fingerprinting">
   <link rel="alternate" hreflang="x-default" href="https://intelreap.com/learn/what-is-device-fingerprinting">
-
   <meta property="og:type"         content="article">
   <meta property="og:title"        content="What Is Device Fingerprinting? How to Block It — IntelReap">
-  <meta property="og:description"  content="Device fingerprinting tracks you without cookies by combining dozens of browser and hardware signals into a unique identifier. Learn how it works, who uses it, and how to reduce your exposure.">
+  <meta property="og:description"  content="What device fingerprinting is, which signals it reads, how unique a fingerprint really is, and how to reduce it, with a checker for your own browser.">
   <meta property="og:url"          content="https://intelreap.com/learn/what-is-device-fingerprinting">
   <meta property="og:site_name"    content="IntelReap">
-  <meta property="og:image"        content="https://intelreap.com/assets/images/og-image.png">
+  <meta property="og:image"        content="https://intelreap.com/assets/images/og/what-is-device-fingerprinting.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Card titled What Is Device Fingerprinting? from IntelReap">
   <meta property="article:published_time" content="2026-06-29T00:00:00Z">
-<meta property="article:modified_time" content="2026-10-02T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-07T00:00:00Z">
 <meta property="og:locale"       content="en_US">
-
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="What Is Device Fingerprinting? How to Block It — IntelReap">
-  <meta name="twitter:description" content="No cookies needed. Device fingerprinting combines browser, hardware, and network signals to identify you uniquely. Full guide on how it works and how to reduce exposure.">
-  <meta name="twitter:image"       content="https://intelreap.com/assets/images/og-image.png">
+  <meta name="twitter:description" content="What device fingerprinting is, which signals it reads, how unique a fingerprint really is, and how to reduce it, with a checker for your own browser.">
+  <meta name="twitter:image"       content="https://intelreap.com/assets/images/og/what-is-device-fingerprinting.png">
   <meta name="twitter:site"        content="@intelreap">
-
-
   <link rel="manifest" href="../manifest.json">
   <meta name="theme-color" content="#0ea5e9">
   <meta name="mobile-web-app-capable" content="yes">
@@ -53,54 +49,53 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/icons/favicon-16.png">
   <link rel="shortcut icon" href="../assets/images/icons/favicon.ico">
   <link rel="sitemap" type="application/xml" href="../sitemap.xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="../assets/css/ndic-design-system.css">
   <link rel="stylesheet" href="../assets/css/ndic-animations.css">
   <link rel="stylesheet" href="../assets/css/ndic-rtl.css">
-
   <style>
     #scroll-progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--color-accent,var(--color-accent-primary)),var(--color-accent-primary));z-index:9999;transition:width 0.1s linear;pointer-events:none;}
     .ir-breadcrumb{max-width:760px;margin:0 auto;padding:1rem 1.5rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:0.375rem;font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.75rem;color:var(--color-text-tertiary,#475569);}
-    .ir-breadcrumb a{color:var(--color-accent,var(--color-accent-primary));text-decoration:none;}.ir-breadcrumb a:hover{text-decoration:underline;}.ir-breadcrumb-sep{opacity:0.4;}.ir-breadcrumb-current{color:var(--color-text-secondary,#94a3b8);font-weight:500;}
+    .ir-breadcrumb a{color:var(--color-accent,var(--color-accent-primary));text-decoration:none;}
+    .ir-breadcrumb a:hover{text-decoration:underline;}
+    .ir-breadcrumb-sep{opacity:0.4;}
+    .ir-breadcrumb-current{color:var(--color-text-secondary,#94a3b8);font-weight:500;}
     .ir-article{max-width:760px;margin:0 auto;padding:0 1.5rem 4rem;}
     .ir-article h2{font-family:var(--font-display,'Syne',sans-serif);font-size:1.1rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin:2.75rem 0 1rem;padding-bottom:0.6rem;border-bottom:1px solid var(--color-border,var(--color-border-primary));display:flex;align-items:center;gap:0.6rem;line-height:1.35;scroll-margin-top:5rem;}
     .ir-article h3{font-family:var(--font-display,'Syne',sans-serif);font-size:0.975rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin:1.75rem 0 0.6rem;line-height:1.4;}
     .ir-article p{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.9rem;line-height:1.85;color:var(--color-text-secondary,#94a3b8);margin-bottom:1rem;}
     .ir-article ul,.ir-article ol{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.9rem;line-height:1.8;color:var(--color-text-secondary,#94a3b8);margin:0.5rem 0 1.25rem 1.25rem;}
-    .ir-article li{margin-bottom:0.4rem;padding-left:0.25rem;}.ir-article li::marker{color:var(--color-accent,var(--color-accent-primary));}
-    .ir-article strong{font-weight:600;color:var(--color-text-primary,#e2e8f0);}.ir-article em{font-style:italic;}
-    .ir-article a{color:var(--color-accent,var(--color-accent-primary));text-decoration:underline;text-underline-offset:2px;}.ir-article a:hover{opacity:0.8;}
+    .ir-article li{margin-bottom:0.4rem;padding-left:0.25rem;}
+    .ir-article li::marker{color:var(--color-accent,var(--color-accent-primary));}
+    .ir-article strong{font-weight:600;color:var(--color-text-primary,#e2e8f0);}
+    .ir-article em{font-style:italic;}
+    .ir-article a{color:var(--color-accent,var(--color-accent-primary));text-decoration:underline;text-underline-offset:2px;}
+    .ir-article a:hover{opacity:0.8;}
     .ir-article code{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.8125rem;color:var(--color-accent,var(--color-accent-primary));background:color-mix(in srgb, var(--color-accent-primary) 8%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-primary) 15%, transparent);border-radius:4px;padding:0.1rem 0.4rem;white-space:nowrap;}
     .section-num{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.65rem;color:var(--color-accent,var(--color-accent-primary));font-weight:500;background:color-mix(in srgb, var(--color-accent-primary) 10%, transparent);padding:0.15rem 0.4rem;border-radius:3px;flex-shrink:0;}
     .ir-callout{background:color-mix(in srgb, var(--color-accent-primary) 5%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-primary) 15%, transparent);border-left:3px solid var(--color-accent,var(--color-accent-primary));border-radius:6px;padding:1.25rem 1.5rem;margin:1.5rem 0;}
     .ir-callout p{margin-bottom:0;color:var(--color-text-primary,#e2e8f0)!important;font-weight:500;}
-    /* Signal grid — fingerprint signals displayed as a visual list */
-    .ir-signal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.75rem;margin:1.25rem 0 1.75rem;}
-    .ir-signal-card{background:var(--color-bg-hover);border:1px solid var(--color-border,var(--color-border-primary));border-radius:6px;padding:0.875rem 1rem;}
-    .ir-signal-category{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.6rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent,var(--color-accent-primary));margin-bottom:0.5rem;display:block;}
-    .ir-signal-list{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.8125rem;line-height:1.75;color:var(--color-text-secondary,#94a3b8);}
+    .ir-browser-block{background:var(--color-bg-hover);border:1px solid var(--color-border,var(--color-border-primary));border-radius:8px;padding:1.5rem 1.5rem 1rem;margin:1.5rem 0;}
+    .ir-browser-label{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.65rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent,var(--color-accent-primary));margin-bottom:1rem;display:block;}
+    .ir-browser-steps{list-style:none;margin:0;padding:0;}
+    .ir-browser-step{display:flex;gap:0.875rem;margin-bottom:0.875rem;align-items:flex-start;}
+    .ir-browser-step-num{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:color-mix(in srgb, var(--color-accent-primary) 15%, transparent);color:var(--color-accent,var(--color-accent-primary));font-family:var(--font-mono,'JetBrains Mono',monospace);font-weight:700;font-size:0.7rem;display:flex;align-items:center;justify-content:center;margin-top:0.1rem;}
+    .ir-browser-step-text{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.9rem;line-height:1.75;color:var(--color-text-secondary,#94a3b8);}
     .ir-table-wrap{width:100%;overflow-x:auto;margin:1.25rem 0 2rem;border-radius:6px;border:1px solid var(--color-border,var(--color-border-primary));-webkit-overflow-scrolling:touch;}
     .ir-table{width:100%;min-width:500px;border-collapse:collapse;font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.875rem;}
     .ir-table caption{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.75rem;color:var(--color-text-tertiary,#475569);text-align:left;padding:0.5rem 1rem 0;caption-side:top;}
     .ir-table th{background:var(--color-bg-hover);color:var(--color-text-primary,#e2e8f0);font-family:var(--font-display,'Syne',sans-serif);font-weight:600;font-size:0.8rem;padding:0.75rem 1rem;text-align:left;border-bottom:1px solid var(--color-border,var(--color-border-primary));white-space:nowrap;}
     .ir-table td{padding:0.75rem 1rem;color:var(--color-text-secondary,#94a3b8);border-bottom:1px solid var(--color-border,var(--color-border-primary));vertical-align:middle;line-height:1.55;}
     .ir-table tr:last-child td{border-bottom:none;}
-    .ir-check{color:var(--color-success);font-weight:600;}.ir-cross{color:var(--color-danger);}.ir-neutral{color:var(--color-text-tertiary,#475569);}
+    .ir-check{color:var(--color-success);font-weight:600;}
+    .ir-cross{color:var(--color-danger);}
+    .ir-neutral{color:var(--color-text-tertiary,#475569);}
     .ir-cta-block{background:color-mix(in srgb, var(--color-accent-primary) 5%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-primary) 15%, transparent);border-radius:8px;padding:1.875rem 1.75rem;margin:2.5rem 0;text-align:center;}
     .ir-cta-eyebrow{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent,var(--color-accent-primary));margin-bottom:0.625rem;display:block;}
     .ir-cta-block h3{font-family:var(--font-display,'Syne',sans-serif);font-size:1.1rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin:0 0 0.5rem;line-height:1.3;}
     .ir-cta-block>p{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.875rem;line-height:1.7;color:var(--color-text-secondary,#94a3b8);margin:0 0 1.375rem;max-width:520px;margin-left:auto;margin-right:auto;}
-
-    /* ── ENTERPRISE CTA BUTTONS — !important overrides design system cascade ── */
-    .ir-btn-row{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;}
-    .ir-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.8125rem 1.75rem;background:var(--color-accent-primary) !important;color: var(--color-text-inverse) !important;border:2px solid var(--color-accent-primary) !important;border-radius:6px;font-family:var(--font-display,'Syne',sans-serif);font-size:0.8125rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none !important;cursor:pointer;transition:background 0.15s,transform 0.1s;white-space:nowrap;min-width:180px;}
-    .ir-btn-primary:hover{background:color-mix(in srgb, var(--color-accent-primary) 82%, var(--color-text-primary)) !important;border-color:color-mix(in srgb, var(--color-accent-primary) 82%, var(--color-text-primary)) !important;transform:translateY(-1px);}
-    .ir-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.8125rem 1.75rem;background: var(--color-bg-elevated) !important;color: var(--color-text-primary) !important;border:2px solid var(--color-border-secondary) !important;border-radius:6px;font-family:var(--font-display,'Syne',sans-serif);font-size:0.8125rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none !important;cursor:pointer;transition:background 0.15s,transform 0.1s;white-space:nowrap;min-width:180px;}
-    .ir-btn-secondary:hover{background: var(--color-bg-secondary) !important;border-color:var(--color-accent-primary) !important;transform:translateY(-1px);}
     .ir-logic-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0;}
     @media(max-width:560px){.ir-logic-grid{grid-template-columns:1fr;}}
     .ir-logic-card{background:var(--color-bg-hover);border:1px solid var(--color-border,var(--color-border-primary));border-radius:6px;padding:1.25rem 1.5rem;}
@@ -120,33 +115,66 @@
     .ir-contact-sub{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.8rem;color:var(--color-text-tertiary,#475569);line-height:1.6;}
     .ir-form-wrap{max-width:400px;margin:0 auto;}
     .ir-form-card{background:var(--color-bg-secondary);border:1px solid var(--color-border-primary);border-radius:12px;padding:2rem;}
-    .form-group{margin-bottom:1rem;}.form-group label{display:block;font-size:0.75rem;font-weight:500;color:var(--color-text-secondary,#94a3b8);margin-bottom:0.35rem;letter-spacing:0.03em;}
+    .form-group{margin-bottom:1rem;}
+    .form-group label{display:block;font-size:0.75rem;font-weight:500;color:var(--color-text-secondary,#94a3b8);margin-bottom:0.35rem;letter-spacing:0.03em;}
     .form-group input,.form-group textarea{width:100%;background:var(--color-bg-hover);border:1px solid var(--color-border-primary);border-radius:6px;padding:0.65rem 0.9rem;font-size:0.875rem;color:var(--color-text-primary,#e2e8f0);font-family:var(--font-body,'Be Vietnam Pro',sans-serif);transition:border-color 0.2s;box-sizing:border-box;}
     .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--color-accent,var(--color-accent-primary));}
-    .form-group textarea{resize:vertical;min-height:100px;}.form-hidden{display:none;}
+    .form-group textarea{resize:vertical;min-height:100px;}
+    .form-hidden{display:none;}
     .form-submit{width:100%;background:var(--color-accent,var(--color-accent-primary));color: var(--color-text-inverse);border:none;border-radius:6px;padding:0.75rem 1.5rem;font-size:0.875rem;font-weight:600;cursor:pointer;font-family:var(--font-display,'Syne',sans-serif);letter-spacing:0.03em;transition:opacity 0.2s;margin-top:0.5rem;}
     .form-submit:hover{opacity:0.9;}
     #dynamic-internal-links{margin:3rem 0;border-top:1px solid var(--color-border,var(--color-border-primary));padding-top:2rem;}
-    @media(max-width:640px){.ir-article h2{font-size:1rem;margin-top:2rem;}.ir-article h3{font-size:0.9375rem;}.ir-article p,.ir-article li{font-size:0.875rem;}.ir-cta-block{padding:1.5rem 1.25rem;}.ir-form-card{padding:1.5rem 1.125rem;}.ir-faq-outer,.ir-contact-outer,.ir-article{padding-left:1rem;padding-right:1rem;}.ir-signal-grid{grid-template-columns:1fr 1fr;}.ir-btn-primary,.ir-btn-secondary{min-width:0;width:100%;}}
+
+    /* ── ENTERPRISE CTA BUTTONS — !important overrides design system cascade ── */
+    .ir-btn-row{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;}
+    .ir-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.8125rem 1.75rem;background:var(--color-accent-primary) !important;color: var(--color-text-inverse) !important;border:2px solid var(--color-accent-primary) !important;border-radius:6px;font-family:var(--font-display,'Syne',sans-serif);font-size:0.8125rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none !important;cursor:pointer;transition:background 0.15s,transform 0.1s;white-space:nowrap;min-width:180px;}
+    .ir-btn-primary:hover{background:color-mix(in srgb, var(--color-accent-primary) 82%, var(--color-text-primary)) !important;border-color:color-mix(in srgb, var(--color-accent-primary) 82%, var(--color-text-primary)) !important;transform:translateY(-1px);}
+    .ir-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.8125rem 1.75rem;background: var(--color-bg-elevated) !important;color: var(--color-text-primary) !important;border:2px solid var(--color-border-secondary) !important;border-radius:6px;font-family:var(--font-display,'Syne',sans-serif);font-size:0.8125rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none !important;cursor:pointer;transition:background 0.15s,transform 0.1s;white-space:nowrap;min-width:180px;}
+    .ir-btn-secondary:hover{background: var(--color-bg-secondary) !important;border-color:var(--color-accent-primary) !important;transform:translateY(-1px);}
+
+    @media(max-width:640px){.ir-article h2{font-size:1rem;margin-top:2rem;}.ir-article h3{font-size:0.9375rem;}.ir-article p,.ir-article li{font-size:0.875rem;}.ir-cta-block{padding:1.5rem 1.25rem;}.ir-form-card{padding:1.5rem 1.125rem;}.ir-browser-block{padding:1.25rem 1rem 0.75rem;}.ir-faq-outer,.ir-contact-outer,.ir-article{padding-left:1rem;padding-right:1rem;}.ir-btn-primary,.ir-btn-secondary{min-width:0;width:100%;}}
   </style>
 
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://intelreap.com/learn/what-is-device-fingerprinting#webpage",
+      "url": "https://intelreap.com/learn/what-is-device-fingerprinting",
+      "name": "What Is Device Fingerprinting? How to Block It — IntelReap",
+      "description": "What device fingerprinting is, which signals it reads, how unique a fingerprint really is, and how to reduce it, with a checker for your own browser.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://intelreap.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://intelreap.com/assets/images/og/what-is-device-fingerprinting.png"
+      },
+      "datePublished": "2026-06-29",
+      "dateModified": "2026-12-07",
+      "breadcrumb": {
+        "@id": "https://intelreap.com/learn/what-is-device-fingerprinting#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://intelreap.com/learn/what-is-device-fingerprinting#article"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://intelreap.com/learn/what-is-device-fingerprinting#article",
-      "headline": "What Is Device Fingerprinting? How It Works, Who Uses It, and How to Block It",
-      "description": "Device fingerprinting identifies browsers and devices without cookies by combining dozens of signals — browser settings, hardware specs, fonts, canvas rendering, WebGL output — into a unique identifier. This guide explains how it works and how to reduce exposure.",
+      "headline": "What Is Device Fingerprinting? How It Works, How Unique It Is, and How to Reduce It",
+      "description": "What device fingerprinting is, which signals it reads, how unique a fingerprint really is, and how to reduce it, with a checker for your own browser.",
       "url": "https://intelreap.com/learn/what-is-device-fingerprinting",
       "image": {
         "@type": "ImageObject",
-        "url": "https://intelreap.com/assets/images/og-image.png",
+        "url": "https://intelreap.com/assets/images/og/what-is-device-fingerprinting.png",
         "width": 1200,
         "height": 630
       },
       "datePublished": "2026-06-29",
-      "dateModified": "2026-10-02",
+      "dateModified": "2026-12-07",
       "author": {
         "@type": "Organization",
         "@id": "https://intelreap.com/#organization"
@@ -159,9 +187,41 @@
         "@id": "https://intelreap.com/learn/what-is-device-fingerprinting"
       },
       "inLanguage": "en-US",
-      "keywords": "what is device fingerprinting, how does device fingerprinting work, device fingerprinting solutions, how to block device fingerprinting, how to prevent device fingerprinting, best providers for device fingerprinting",
-      "articleSection": "Privacy Guides",
-      "wordCount": 2900
+      "keywords": "device fingerprinting, what is device fingerprinting, device fingerprint, prevent device fingerprinting, device finger printing, how does device fingerprinting work, block fingerprinting, how to avoid device fingerprinting, firefox prevent fingerprinting, device fingerprint example",
+      "articleSection": "Network Guides",
+      "wordCount": 2380,
+      "isAccessibleForFree": true,
+      "about": {
+        "@type": "Thing",
+        "name": "Device fingerprinting"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Laperdrix, Bielova, Baudry and Avoine: Browser Fingerprinting, A Survey (ACM Transactions on the Web, 2020; arXiv version 2019)",
+          "url": "https://arxiv.org/abs/1905.01051"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Mozilla Support: Firefox's protection against fingerprinting",
+          "url": "https://support.mozilla.org/kb/firefox-protection-against-fingerprinting"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Mozilla: Firefox expands fingerprint protections",
+          "url": "https://www.firefox.com/blog/fingerprinting-protections/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Mozilla Security Blog: Open research, stronger privacy, making Firefox users harder to fingerprint",
+          "url": "https://blog.mozilla.org/security/2026/11/10/open-research-stronger-privacy-making-firefox-users-harder-to-fingerprint/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Firefox Source Docs: Enhanced Tracking Protection matrix",
+          "url": "https://firefox-source-docs.mozilla.org/toolkit/components/antitracking/anti-tracking/etp-matrix/"
+        }
+      ]
     },
     {
       "@type": "Organization",
@@ -206,7 +266,8 @@
           "name": "What Is Device Fingerprinting?",
           "item": "https://intelreap.com/learn/what-is-device-fingerprinting"
         }
-      ]
+      ],
+      "@id": "https://intelreap.com/learn/what-is-device-fingerprinting#breadcrumb"
     },
     {
       "@type": "FAQPage",
@@ -216,7 +277,15 @@
           "name": "What is device fingerprinting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Device fingerprinting is a tracking technique that identifies a browser or device by combining dozens of observable characteristics — browser version, operating system, screen resolution, installed fonts, Canvas rendering output, WebGL renderer, timezone, language settings, and hardware specifications — into a unique identifier without using cookies. Because this identifier is derived from device characteristics rather than stored data, it persists even when cookies are cleared, private browsing is used, or browser history is deleted."
+            "text": "It is a way to recognise a device by combining details a browser reveals to any page, such as screen size, time zone, graphics output and settings, into one identifier. It needs no cookie because nothing is stored in the browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is device fingerprinting the same as browser fingerprinting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The research survey uses the two terms interchangeably, and it covers what a web browser can read. Mobile apps can read more, with extra permissions, and are outside that definition."
           }
         },
         {
@@ -224,47 +293,47 @@
           "name": "How does device fingerprinting work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "When you visit a website that uses fingerprinting, JavaScript running in your browser collects dozens of signals: your user agent string, screen dimensions, colour depth, timezone, language, installed plugins, Canvas element rendering output, WebGL renderer and vendor string, audio context characteristics, and hardware concurrency (CPU thread count). These signals are combined and hashed into a single identifier string. Because the combination of all these signals is statistically near-unique, the site can recognise your device on future visits without storing anything on your device."
+            "text": "A script on the page reads device details from HTTP headers and JavaScript interfaces, combines them into one record, and hashes the record into a short ID. The server matches that ID or a close one on later visits."
           }
         },
         {
           "@type": "Question",
-          "name": "What is a device fingerprint?",
+          "name": "What does a device fingerprint include?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A device fingerprint is the unique identifier produced by combining multiple browser and hardware signals. It is not a file stored on your device — it is a value calculated from observable characteristics of your device and browser configuration. Two different browsers on the same device typically produce different fingerprints. The same browser on the same device typically produces the same fingerprint consistently across visits and across websites that use the same fingerprinting library."
+            "text": "Typical signals are the user agent, language, time zone, screen size and colour depth, platform, canvas and WebGL output, and sometimes audio output or detectable extensions. The checker on this page shows the ones your browser exposes."
           }
         },
         {
           "@type": "Question",
-          "name": "Who uses device fingerprinting?",
+          "name": "How unique is a device fingerprint?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Device fingerprinting is used across several industries. In fraud prevention and security, banks, payment processors, and e-commerce platforms use it to detect account takeover attempts and flag suspicious device changes. In advertising, ad networks use it to track users across sites for targeting and attribution after cookie deprecation. In bot detection and security, companies like Cloudflare, Akamai, and Imperva use it to distinguish human visitors from automated bots and scrapers."
+            "text": "Studies found between 18.5% and 94.2% of fingerprints unique, depending on who was measured. Earlier studies drew privacy-aware visitors, while a 2018 study on a mainstream commercial site found 33.6%."
           }
         },
         {
           "@type": "Question",
-          "name": "Is device fingerprinting legal?",
+          "name": "Does clearing cookies stop device fingerprinting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The legal status of device fingerprinting depends on jurisdiction and use case. Under GDPR in the EU and UK, device fingerprinting is considered personal data processing and typically requires a lawful basis — usually either user consent or legitimate interest. The ePrivacy Directive requires consent for accessing device information in most cases. In the US, there is no federal law specifically regulating fingerprinting, but CCPA in California treats fingerprint data as personal information. Always consult legal counsel for compliance guidance specific to your use case."
+            "text": "No. A fingerprint is computed from the device each time, so clearing cookies does not remove it. A fingerprint combined with an IP address can even help regenerate deleted cookies, according to the survey."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I see my own device fingerprint?",
+          "name": "Does a VPN stop device fingerprinting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use IntelReap's Device Intelligence panel — it reads and displays the exact browser and hardware signals that fingerprinting systems collect: your GPU renderer string, hardware concurrency, screen resolution, colour depth, platform, and dozens of other data points. This shows you precisely what fingerprinting systems see when you visit a website. You can also run the open-source EFF Cover Your Tracks tool at coveryourtracks.eff.org to test your fingerprint uniqueness."
+            "text": "No. The survey notes a VPN masks the IP address but does not change the information the browser exposes, so the fingerprint can stay the same."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I block device fingerprinting?",
+          "name": "Does private browsing stop device fingerprinting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Complete blocking of device fingerprinting is not practically achievable without severely degrading browser functionality. Effective mitigation includes: using Firefox with the resistFingerprinting privacy setting enabled (about:config → privacy.resistFingerprinting = true), using Brave browser which has built-in fingerprint randomisation, using the Tor Browser which normalises all fingerprinting signals to a standard profile, and using a privacy-focused browser extension like CanvasBlocker. Note that anti-fingerprinting measures can themselves make your browser more unique if used inconsistently."
+            "text": "Not by itself. Fingerprinting stores nothing, so there is nothing for private mode to discard. In Firefox, private windows do turn on the extra Suspected Fingerprinters Protection."
           }
         },
         {
@@ -272,45 +341,67 @@
           "name": "How do I prevent device fingerprinting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Prevention focuses on reducing signal uniqueness rather than blocking collection entirely. Use a mainstream browser on a common OS configuration to blend into the crowd rather than standing out. Avoid installing unusual fonts, plugins, or extensions that create unique signals. Enable Firefox's resistFingerprinting setting or use Brave browser. Use a VPN to mask your IP address component. Accept that a determined fingerprinting system will still collect signals — the goal is to make your fingerprint indistinguishable from millions of other users, not invisible."
+            "text": "Use a browser with built-in protection, such as Firefox in Strict mode, or the Tor Browser with its default settings. Avoid piling on spoofing extensions, which can make you more distinctive, and accept that no tool removes it completely."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the difference between device fingerprinting and cookies?",
+          "name": "Does Firefox block fingerprinting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cookies are files stored in your browser that websites can read — you can delete them, and regulations require consent for tracking cookies. Device fingerprinting collects observable browser and hardware characteristics without storing anything on your device — you cannot delete a fingerprint the way you delete cookies, and its regulatory status is more complex. Cookies are explicit and controllable; fingerprinting is implicit and harder to opt out of. Modern tracking systems increasingly combine both for more resilient identification."
+            "text": "Yes. Mozilla says Known Fingerprinters Protection is on in normal browsing and Strict mode, and Suspected Fingerprinters Protection is on in Private Browsing and Strict mode. Protection can occasionally break a site and can be turned off per site."
           }
         },
         {
           "@type": "Question",
-          "name": "Can private browsing or incognito mode defeat device fingerprinting?",
+          "name": "What is canvas fingerprinting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No — private browsing and incognito mode do not prevent device fingerprinting. These modes prevent your browser from saving local session data (history, cookies, cached files) but do not change the browser and hardware signals that fingerprinting systems collect. Your GPU renderer, screen resolution, fonts, canvas output, and hardware configuration are identical in incognito mode and normal mode. A fingerprinting system will produce the same fingerprint for both sessions and can link them."
+            "text": "A script draws hidden text or shapes and reads the pixels back. Differences in the operating system, browser, graphics card and fonts change the result slightly, and that result becomes part of the fingerprint."
           }
         },
         {
           "@type": "Question",
-          "name": "What are the best device fingerprinting solutions for fraud prevention?",
+          "name": "Why do websites use device fingerprinting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Enterprise-grade device fingerprinting platforms include FingerprintJS (now Fingerprint) for web and mobile identity, BioCatch for behavioural biometrics combined with device signals, Sardine for fraud prevention in financial services, Sift for e-commerce fraud detection, and ThreatMetrix (now part of LexisNexis) for enterprise identity verification. The right choice depends on your specific use case, regulatory environment, and integration requirements. Evaluate providers on accuracy (false positive rate), privacy compliance posture, and SDK availability for your platform stack."
+            "text": "For tracking, which needs consent in the EU, and for security uses such as fraud and bot detection, login checks and finding out-of-date systems. The survey notes the constructive and harmful uses rely on the same technique."
           }
         },
         {
           "@type": "Question",
-          "name": "Does a VPN prevent device fingerprinting?",
+          "name": "Can a device fingerprint change?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No — a VPN changes your IP address but does not affect the browser and hardware signals that device fingerprinting collects. Your GPU renderer, screen resolution, canvas output, installed fonts, and other fingerprinting signals are identical whether or not a VPN is active. A VPN addresses network-level identity (your IP); device fingerprinting addresses browser and hardware-level identity. They are complementary tracking vectors, not alternatives to each other."
+            "text": "Yes. In one study 45.52% of fingerprints had changed after one day, from updates, settings and environment changes. Systems that rely on fingerprints must decide whether a changed one is still the same device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is device fingerprinting legal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the EU, regulators said consent depends on the purpose: authentication and securing a requested service do not need it, tracking and profiling do. Rules change, so check current law or take legal advice."
           }
         }
-      ]
+      ],
+      "@id": "https://intelreap.com/learn/what-is-device-fingerprinting#faq",
+      "url": "https://intelreap.com/learn/what-is-device-fingerprinting",
+      "isPartOf": {
+        "@id": "https://intelreap.com/learn/what-is-device-fingerprinting#article"
+      }
     }
   ]
 }</script>
+<style>
+.ir-toc{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;padding:1rem 1.25rem;margin:0 0 2rem}.ir-toc-label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:.5rem}.ir-toc ol{margin:0;padding-left:1.25rem;columns:2;column-gap:2rem}.ir-toc li{margin:.2rem 0}@media(max-width:600px){.ir-toc ol{columns:1}}
+.ir-fig{margin:1.75rem 0}.ir-fig svg{width:100%;height:auto;display:block;color:var(--color-text-primary,#e2e8f0)}.ir-fig figcaption{font-size:.85rem;opacity:.75;margin-top:.5rem;text-align:center}
+.ir-tool{border:1px solid color-mix(in srgb,var(--color-accent-primary,#0ea5e9) 35%,transparent);border-radius:10px;padding:1.25rem;margin:1rem 0 1.5rem}.ir-tool-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.ir-tool-eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.ir-tool dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem 1.5rem;margin:1rem 0 0}.ir-tool-row dt{font-size:.75rem;opacity:.65}.ir-tool-row dd{margin:0;font-weight:600;word-break:break-word}.ir-tool-note,.ir-tool-empty{font-size:.85rem;opacity:.75;margin:.75rem 0 0}
+.ir-dns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;margin-top:1rem}.ir-dns-card{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;padding:.8rem 1rem}.ir-dns-name{font-weight:700;margin-bottom:.5rem}.ir-dns-stats{display:flex;gap:1.25rem;flex-wrap:wrap}.ir-dns-stats span{display:block;font-size:.72rem;opacity:.65}.ir-dns-stats strong{font-size:1rem}
+.ir-pick{font:inherit;padding:.6rem .8rem;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;max-width:100%}.ir-steps{margin:1rem 0 0;padding-left:1.25rem}.ir-steps li{margin:.5rem 0}.ir-steps code,.ir-code{font-family:var(--font-mono,monospace);font-size:.85em;background:color-mix(in srgb,currentColor 9%,transparent);padding:.1em .4em;border-radius:4px;word-break:break-all}
+@media(max-width:600px){.ir-table code,.ir-table .ir-code{white-space:normal;word-break:break-word;overflow-wrap:anywhere}.ir-table{min-width:0;font-size:.8rem}.ir-table th,.ir-table td{padding:.5rem .55rem}}
+.ir-fig .d-m{display:none}@media(max-width:640px){.ir-fig .d-w{display:none}.ir-fig .d-m{display:block;max-width:420px;margin:0 auto}}
+</style>
 </head>
 <body>
   <div id="scroll-progress-bar" role="progressbar" aria-hidden="true"></div>
@@ -337,29 +428,18 @@
     <nav class="ir-breadcrumb" aria-label="Breadcrumb navigation">
       <a href="/">IntelReap</a>
       <span class="ir-breadcrumb-sep" aria-hidden="true">›</span>
-      <a href="/learn/" data-i18n="footer.col_learn">Learn</a>
+      <a href="/learn/">Learn</a>
       <span class="ir-breadcrumb-sep" aria-hidden="true">›</span>
       <span class="ir-breadcrumb-current" aria-current="page">What Is Device Fingerprinting?</span>
     </nav>
 
     <section class="ndic-hero">
       <div class="ndic-hero-inner">
-        <div class="ndic-hero-badge">
-          <span class="ndic-hero-badge-dot" aria-hidden="true"></span>
-          <span id="seasonal-label">Privacy Guide</span>
-        </div>
-        <h1 class="ndic-hero-title">
-          What Is <span class="ndic-highlight">Device Fingerprinting?</span><br>
-          How It Works and How to Block It
-        </h1>
-        <p class="ndic-hero-tagline">
-          Device fingerprinting tracks you without cookies by combining dozens of browser and hardware signals into a unique identifier that persists even when you clear your history, use private browsing, or switch IP addresses. This guide explains exactly how it works, who uses it, and what you can realistically do to reduce your exposure.
-        </p>
-        <div class="ndic-hero-cta-group">
-          <a href="/intelligence/fingerprinting" class="ir-btn-primary cta-rotate">See My Device Fingerprint</a>
-          <a href="/intelligence/security" class="ir-btn-secondary">Check My Security Score →</a>
-        </div>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 2 October 2026</div>
+        <div class="ndic-hero-badge"><span class="ndic-hero-badge-dot" aria-hidden="true"></span><span>Network Guides</span></div>
+        <h1 class="ndic-hero-title">What Is <span class="ndic-highlight">Device Fingerprinting</span>?</h1>
+        <p class="ndic-hero-tagline">How device fingerprinting identifies a browser without cookies, how unique a fingerprint really is, who uses it, and how to reduce it, with a checker for your own signals.</p>
+        <div class="ndic-hero-cta-group"><a href="#what" class="ir-btn-primary">Read My Signals</a><a href="/intelligence/fingerprinting" class="ir-btn-secondary">Open the Fingerprinting Panel →</a></div>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 7 December 2026</div>
         <div class="ndic-trust-strip" aria-label="IntelReap platform statistics">
           <div class="ndic-trust-item"><span class="ndic-trust-value">285 data points</span><span class="ndic-trust-label">per scan</span></div>
           <span class="ndic-trust-sep" aria-hidden="true">|</span>
@@ -370,290 +450,47 @@
       </div>
     </section>
 
-    <section class="ndic-quick-answer">
-      <div class="ndic-quick-answer-label">Quick Answer</div>
-      <h2 class="ndic-quick-answer-title">Device fingerprinting identifies your browser by combining dozens of observable signals — no cookies, no storage, nothing to delete</h2>
-      <p class="ndic-quick-answer-body">
-        When you visit a site that uses fingerprinting, JavaScript in your browser silently reads your GPU renderer string, screen resolution, installed fonts, canvas rendering output, audio context behaviour, browser settings, hardware concurrency, and more — then combines them into a hash that is statistically unique to your device. Unlike cookies, this identifier is not stored on your device, so clearing your browser data does not remove it. It is recalculated fresh on every visit from your device's characteristics, and the result is typically the same.
-      </p>
-    </section>
+    <section class="ndic-quick-answer"><div class="ndic-quick-answer-label">Quick Answer</div><h2 class="ndic-quick-answer-title">A fingerprint is built from details your browser already shares</h2><p class="ndic-quick-answer-body">Device fingerprinting identifies a device by combining details a browser shows to any page, such as screen size, time zone, canvas and graphics output, instead of storing a cookie. Studies found anywhere from 18% to 94% of fingerprints unique, depending on who was measured. The checker below shows your own signals.</p></section>
 
     <article class="ir-article" itemscope itemtype="https://schema.org/Article">
-
-      <h2><span class="section-num">01</span> What Is a Device Fingerprint?</h2>
-      <p>A device fingerprint is not a file stored on your computer. It is a value — a hash — calculated from observable characteristics of your browser and device configuration. Think of it as a portrait assembled from dozens of small details rather than a name badge pinned to your jacket.</p>
-      <p>When a fingerprinting system encounters your browser, it reads signals across multiple categories simultaneously: what browser and version you are using, what operating system and version, your screen dimensions and colour depth, your timezone and language, the fonts your system has installed, how your GPU renders a specific Canvas element, what your WebGL renderer reports itself as, how your audio processing stack behaves on a standard input, and many more. No single signal is unique to you. But the combination of all of them together — your specific browser version, on your specific OS version, on your specific screen, with your specific GPU, rendering fonts from your specific font collection — produces a combination that is statistically near-unique across all devices on the internet. <a href="/learn/what-is-a-gpu">Understanding what a GPU actually is and how it renders</a> makes it clearer why this particular signal carries so much identifying weight.</p>
-      <p>This combination is then hashed into a short identifier string. That string is what the fingerprinting system stores on its server, not on your device. On your next visit, the system recalculates your fingerprint from your device's current characteristics and compares it to its records. If it matches, it recognises you — without ever having stored a single byte on your browser.</p>
-
-      <h2><span class="section-num">02</span> The Signals That Make Up a Device Fingerprint</h2>
-      <p>Modern fingerprinting systems collect signals across five primary categories. Each category contributes entropy — statistical uniqueness — to the combined fingerprint.</p>
-
-      <div class="ir-signal-grid">
-        <div class="ir-signal-card">
-          <span class="ir-signal-category">Browser Signals</span>
-          <div class="ir-signal-list">User agent string<br>Browser version<br>Language &amp; locale<br>Do Not Track setting<br>Cookie enabled<br>JavaScript enabled<br>Installed plugins</div>
-        </div>
-        <div class="ir-signal-card">
-          <span class="ir-signal-category">Hardware Signals</span>
-          <div class="ir-signal-list">Screen resolution<br>Colour depth<br>Hardware concurrency<br>Device memory (GB)<br>Touch points<br>Max touch points<br>Platform string</div>
-        </div>
-        <div class="ir-signal-card">
-          <span class="ir-signal-category">Graphics Signals</span>
-          <div class="ir-signal-list">Canvas 2D rendering<br>WebGL renderer string<br>WebGL vendor string<br>WebGL extensions<br>GPU model (inferred)<br>Anti-aliasing behaviour<br>Font rendering output</div>
-        </div>
-        <div class="ir-signal-card">
-          <span class="ir-signal-category">System Signals</span>
-          <div class="ir-signal-list">Timezone offset<br>Timezone name<br>OS version<br>Installed fonts list<br>System language<br>Battery status API<br>Network info API</div>
-        </div>
-        <div class="ir-signal-card">
-          <span class="ir-signal-category">Behaviour Signals</span>
-          <div class="ir-signal-list">Audio context fingerprint<br>Mouse movement patterns<br>Keyboard timing<br>Scroll behaviour<br>Click force &amp; timing<br>Sensor data (mobile)<br>Typing cadence</div>
-        </div>
-        <div class="ir-signal-card">
-          <span class="ir-signal-category">Network Signals</span>
-          <div class="ir-signal-list">IP address<br>ISP / ASN<br>Connection type<br>RTT (round-trip time)<br>WebRTC local IP leak<br>DNS resolver identity<br>Proxy / VPN detection</div>
-        </div>
-      </div>
-
-      <div class="ir-callout"><p><strong>IntelReap exposes all of this:</strong> The Device Intelligence, <a href="/intelligence/graphics">Graphics Intelligence</a>, Capability, and Security panels collectively read and display the same signals that fingerprinting systems collect — giving you a complete picture of what your browser reveals. Run a free scan to see your fingerprint surface area.</p></div>
-
-      <h2><span class="section-num">03</span> How Device Fingerprinting Actually Works — Step by Step</h2>
-      <p>Understanding the technical process demystifies why it is so effective and why simple countermeasures like clearing cookies or switching to incognito mode do not defeat it.</p>
-      <h3>Step 1 — JavaScript executes on page load</h3>
-      <p>When you visit a page that uses fingerprinting, a JavaScript library (typically loaded from the fingerprinting provider's CDN) executes in your browser. This happens during the normal page load process — it is indistinguishable from any other JavaScript on the page and requires no special permissions beyond what standard web pages already have.</p>
-      <h3>Step 2 — Signal collection across browser APIs</h3>
-      <p>The script queries browser APIs systematically: <code>navigator.userAgent</code> for browser and OS details, <code>screen.width</code> and <code>screen.colorDepth</code> for display properties, <code>navigator.hardwareConcurrency</code> for CPU thread count, <code>navigator.deviceMemory</code> for RAM tier, and so on. For Canvas and WebGL fingerprinting, the script draws specific shapes or text to an invisible canvas element and reads the pixel output — differences in how GPUs render identical instructions create a unique pattern, which is also why <a href="/guides/how-to-enable-webgl">WebGL being disabled or misconfigured</a> changes what the fingerprinting script is able to read in the first place.</p>
-      <h3>Step 3 — Audio context fingerprinting</h3>
-      <p>A particularly stable signal comes from the Web Audio API. The script creates an audio processing graph — an oscillator connected through a series of filters to an audio buffer — and reads the output values. Different hardware audio implementations produce numerically different outputs for the same processing graph, creating a stable hardware-level identifier that is extremely difficult to spoof without breaking audio functionality.</p>
-      <h3>Step 4 — Hashing and identifier generation</h3>
-      <p>All collected signals are serialised into a string and passed through a hash function (typically MurmurHash or a similar non-cryptographic hash). The output is a compact identifier — typically a 32-bit or 64-bit integer — that represents your device's entire signal set. This hash is then sent to the fingerprinting provider's server and stored against your session or account record.</p>
-      <h3>Step 5 — Cross-site and cross-session matching</h3>
-      <p>On any subsequent visit — to the same site or any other site using the same fingerprinting library — the same calculation runs and produces the same hash. The provider's server matches it to its records and identifies you as a returning visitor. Critically, this works across different IP addresses, across cookie clears, across private browsing windows, and across browser restarts.</p>
-
-      <h2><span class="section-num">04</span> Who Uses Device Fingerprinting and Why</h2>
-      <p>Device fingerprinting serves several fundamentally different purposes across industries. Understanding the use case context matters for evaluating whether a particular deployment is protective, commercial, or invasive.</p>
-      <h3>Fraud prevention and security — the protective use case</h3>
-      <p>Banks, payment processors, e-commerce platforms, and online gaming companies use device fingerprinting as a security layer. When a login attempt comes from a device that does not match any fingerprint associated with the account, the system flags it for additional verification — even if the correct password was entered. This is highly effective at detecting account takeover attempts where stolen credentials are used from a new device. This use case is broadly considered legitimate and is supported by most privacy regulations under a legitimate interests or security basis.</p>
-      <h3>Advertising and cross-site tracking — the commercial use case</h3>
-      <p>Ad networks and data brokers use device fingerprinting to track users across websites for advertising targeting and attribution. As third-party cookies are phased out across major browsers, fingerprinting has become a replacement tracking mechanism. This is the most controversial use case from a privacy perspective and is the subject of regulatory action in the EU under GDPR and ePrivacy.</p>
-      <h3>Bot detection and rate limiting — the infrastructure use case</h3>
-      <p>Security platforms including Cloudflare, Akamai, and Imperva use device fingerprinting to distinguish human visitors from automated bots, scrapers, and credential stuffing attacks. Headless browsers and bot frameworks produce distinctive fingerprint signatures that differ from real user browsers — fingerprinting is one of the most reliable bot detection signals available.</p>
-
-      <!-- CTA 1 -->
-      <div class="ir-cta-block">
-        <span class="ir-cta-eyebrow">Device Intelligence</span>
-        <h3>See the Exact Signals Your Browser Is Exposing Right Now</h3>
-        <p>IntelReap's Device Intelligence panel reads your GPU renderer, hardware concurrency, screen configuration, platform, colour depth, and the full set of device signals that fingerprinting systems collect — free, in-browser, no account required.</p>
-        <div class="ir-btn-row">
-          <a href="/intelligence/fingerprinting" class="ir-btn-primary cta-rotate">See My Device Fingerprint</a>
-        </div>
-      </div>
-
-      <h2><span class="section-num">05</span> Device Fingerprinting vs Cookies — Key Differences</h2>
-      <div class="ir-table-wrap" role="region" aria-label="Device fingerprinting versus cookies comparison" tabindex="0">
-        <table class="ir-table">
-          <caption>How device fingerprinting compares to cookie-based tracking across storage, persistence, control, and regulatory treatment</caption>
-          <thead>
-            <tr>
-              <th scope="col">Property</th>
-              <th scope="col" data-i18n="footer.cookies">Cookies</th>
-              <th scope="col">Device Fingerprinting</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Where stored</strong></td>
-              <td>On your device (browser storage)</td>
-              <td class="ir-neutral">On the server — nothing stored on device</td>
-            </tr>
-            <tr>
-              <td><strong>User can delete it</strong></td>
-              <td class="ir-check">✓ Yes — clear cookies</td>
-              <td class="ir-cross">✗ No — recalculated from device characteristics</td>
-            </tr>
-            <tr>
-              <td><strong>Survives incognito mode</strong></td>
-              <td class="ir-cross">✗ No — incognito does not share cookies</td>
-              <td class="ir-cross">✗ Yes — same device signals in incognito</td>
-            </tr>
-            <tr>
-              <td><strong>Survives browser reinstall</strong></td>
-              <td class="ir-check">No — cookies are deleted</td>
-              <td class="ir-cross">Often yes — hardware signals persist</td>
-            </tr>
-            <tr>
-              <td><strong>Works across different browsers</strong></td>
-              <td class="ir-cross">✗ No — cookies are browser-specific</td>
-              <td class="ir-neutral">Partially — some signals are browser-specific</td>
-            </tr>
-            <tr>
-              <td><strong>Regulatory consent required (EU)</strong></td>
-              <td class="ir-check">✓ Yes — ePrivacy Directive</td>
-              <td class="ir-neutral">Disputed — depends on purpose and implementation</td>
-            </tr>
-            <tr>
-              <td><strong>Visible to user</strong></td>
-              <td class="ir-check">✓ Yes — browser dev tools show cookies</td>
-              <td class="ir-cross">✗ No — collection is invisible by default</td>
-            </tr>
-            <tr>
-              <td><strong>Blocked by ad blockers</strong></td>
-              <td class="ir-check">Partially — third-party cookies blocked</td>
-              <td class="ir-cross">Partially — script blocking required</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2><span class="section-num">06</span> How to Reduce Your Device Fingerprint Exposure</h2>
-      <p>Complete elimination of device fingerprinting is not practically achievable for most users without unacceptable trade-offs in browsing functionality. The realistic goal is <strong>fingerprint normalisation</strong> — making your browser's fingerprint indistinguishable from millions of other users rather than trying to hide it entirely.</p>
-      <h3>Option 1 — Use Firefox with resistFingerprinting</h3>
-      <p>Firefox includes a built-in anti-fingerprinting mode that normalises many signals — canvas output, screen resolution, timezone, and more — to standardised values shared across all Firefox users with the setting enabled. To activate it: type <code>about:config</code> in the address bar, search for <code>privacy.resistFingerprinting</code>, and set it to <code>true</code>. Note that this may cause some sites to behave differently since it modifies how the browser reports its own characteristics.</p>
-      <h3>Option 2 — Use Brave Browser</h3>
-      <p>Brave has fingerprint randomisation built in by default. Rather than normalising all signals to fixed values, Brave introduces slight randomisation into canvas, WebGL, and audio fingerprinting outputs on a per-session basis — making your fingerprint slightly different on each visit without breaking site functionality. Go to brave://settings/shields and confirm Fingerprinting is set to "Randomise" or "Block."</p>
-      <h3>Option 3 — Use Tor Browser</h3>
-      <p>The Tor Browser applies the most comprehensive fingerprint normalisation available — all users share the same standardised fingerprint configuration, making individual identification within the Tor user population extremely difficult. The trade-off is significantly reduced browsing speed due to the onion routing network, and some sites actively block Tor exit node IPs.</p>
-      <h3>Option 4 — Browser extensions</h3>
-      <p>CanvasBlocker (Firefox) intercepts canvas and WebGL fingerprinting calls and either blocks them or returns randomised values. uBlock Origin in advanced mode can block known fingerprinting script domains. These are partial measures — they address some signal categories but not all.</p>
-      <h3>What does not work</h3>
-      <ul>
-        <li><strong>Clearing cookies</strong> — fingerprinting stores nothing on your device. Cookies are irrelevant.</li>
-        <li><strong>Private or incognito browsing</strong> — your hardware and browser configuration are identical in private mode.</li>
-        <li><strong>Using a VPN</strong> — <a href="/learn/does-a-vpn-change-your-mac-address">a VPN changes your IP</a> but does not affect browser or hardware signals.</li>
-        <li><strong>Changing your user agent</strong> — user agent spoofing alone changes one signal out of dozens and may actually make you more unique by presenting an unusual combination.</li>
-      </ul>
-
-      <h2><span class="section-num">07</span> Device Fingerprinting Solutions for Businesses</h2>
-      <p>For organisations evaluating fingerprinting platforms for fraud prevention, bot detection, or identity verification, the provider landscape falls into distinct tiers by capability and use case.</p>
-      <p><strong>Fingerprint (formerly FingerprintJS)</strong> is the most widely deployed open-source and commercial web fingerprinting library. Its Pro tier offers 99.5% accuracy, sub-100ms latency, and a REST API for server-side integration. It is purpose-built for fraud prevention and account security in web applications.</p>
-      <p><strong>BioCatch</strong> extends fingerprinting into behavioural biometrics — it analyses typing patterns, mouse movements, device handling, and interaction cadence continuously throughout a session, not just at login. Used primarily by financial institutions for account takeover and new account fraud detection.</p>
-      <p><strong>Sardine</strong> combines device fingerprinting with velocity checks, network intelligence, and behavioural signals specifically for fintech and payments fraud prevention. Particularly strong for detecting synthetic identity fraud.</p>
-      <p><strong>ThreatMetrix (LexisNexis Risk Solutions)</strong> offers enterprise-scale identity verification combining device fingerprinting with a shared global fraud intelligence network. Suited for large financial services and insurance organisations with complex compliance requirements.</p>
-      <p><strong>Cloudflare Bot Management</strong> uses device fingerprinting as one signal among many in its bot detection engine — alongside TLS fingerprinting, behavioural analysis, and threat intelligence — to provide infrastructure-level bot protection without requiring application-layer integration.</p>
-      <div class="ir-callout"><p><strong>Evaluation criteria:</strong> When comparing fingerprinting providers, prioritise accuracy (false positive rate in your specific traffic mix), privacy compliance documentation (GDPR Data Processing Agreements, CCPA compliance), SDK availability for your platform stack, latency impact on page load, and the provider's transparency about signal collection to end users.</p></div>
-
-      <!-- CTA 2 -->
-      <div class="ir-cta-block">
-        <span class="ir-cta-eyebrow">Security Intelligence</span>
-        <h3>Check Your Browser's Privacy and Security Posture</h3>
-        <p>IntelReap's Security panel analyses your connection for privacy leaks, tracking exposure, VPN detection, and security signals — showing you the complete picture of what you are exposing to sites you visit. Free, no account, in-browser.</p>
-        <div class="ir-btn-row">
-          <a href="/intelligence/security" class="ir-btn-secondary">Check My Security Score →</a>
-        </div>
-      </div>
-
-      <!-- LOGIC + METHODOLOGY -->
-      <!-- FAQ -->
+<nav class="ir-toc" aria-label="Table of contents"><div class="ir-toc-label">On this page</div><ol><li><a href="#what">What Device Fingerprinting Is</a></li><li><a href="#works">How Device Fingerprinting Works</a></li><li><a href="#unique">How Unique Is a Fingerprint?</a></li><li><a href="#cookies">Fingerprints vs Cookies, and What a VPN Does Not Change</a></li><li><a href="#uses">Who Uses It, and When It Fails</a></li><li><a href="#reduce">How to Reduce Your Exposure</a></li><li><a href="#law">What EU Law Says</a></li><li><a href="#faq-heading-main">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<h2 id="what"><span class="section-num">01</span> What Device Fingerprinting Is</h2>
+<div class="ir-tool" id="ir-tool"><style>.ir-fp-h{margin:.2rem 0 .3rem;font-weight:700}.ir-fp-p{margin:.2rem 0 .6rem;font-size:.9rem;opacity:.9}.ir-fp-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}.ir-fp-btns button{min-width:0!important;flex:1 1 150px;white-space:normal;line-height:1.25}.ir-fp-id{margin:.7rem 0;padding:.7rem .9rem;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:8px;overflow-wrap:anywhere}.ir-fp-id b{display:block;font-size:.8rem;opacity:.7;font-weight:600}.ir-fp-id code{font-size:1.05rem}.ir-fp-tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:.4rem}.ir-fp-tbl th,.ir-fp-tbl td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent);vertical-align:top;overflow-wrap:anywhere}.ir-fp-tbl th{font-size:.75rem;opacity:.75}.ir-fp-tbl th:first-child,.ir-fp-tbl td:first-child{min-width:7.5em;overflow-wrap:normal}.ir-fp-tbl th:nth-child(3),.ir-fp-tbl td:nth-child(3){min-width:5em;overflow-wrap:normal}.ir-fp-wrap{overflow-x:auto}.ir-fp-msg{margin:.6rem 0 .2rem;font-size:.9rem}</style>
+<p class="ir-fp-h">Fingerprint surface checker</p>
+<p class="ir-fp-p">This reads the details your browser shows to any page and combines them into one local ID. Everything runs in this tab: nothing is sent or stored. It does not say how unique you are, because that needs data from many other browsers. The last column gives the identifying bits measured for that signal in a 2016 study of other visitors.</p>
+<div class="ir-fp-btns"><button type="button" class="ir-btn-primary" id="ir-fp-go">Read my signals</button><button type="button" class="ir-btn-secondary" id="ir-fp-again" disabled>Read again and compare</button></div>
+<div class="ir-fp-id" id="ir-fp-id" hidden><b>Your local ID (first 16 characters of a SHA-256 hash)</b><code id="ir-fp-hash"></code></div>
+<p class="ir-fp-msg" id="ir-fp-msg" aria-live="polite">Press the button to read your signals.</p>
+<div class="ir-fp-wrap"><table class="ir-fp-tbl" id="ir-fp-tbl" hidden><thead><tr><th>Signal</th><th>Your reading</th><th>Bits in the 2016 study</th></tr></thead><tbody id="ir-fp-body"></tbody></table></div>
+<p class="ir-tool-note">The bits come from one study of its own visitors and are not added together, because signals overlap. A browser that adds noise to the canvas reading can show a different canvas value on each run, but it may also keep one value for a whole session, so compare in another browser or a private window too.</p></div>
+<div class="ir-cta-block"><span class="ir-cta-eyebrow">Fingerprinting panel</span><h3>Go deeper on your own browser</h3><p>The <a href="/intelligence/fingerprinting">Fingerprinting panel</a> goes further than the checker above: it covers audio, canvas, font and ClientRects fingerprinting, bot detection and leak signals.</p><div class="ir-btn-row"><a href="/intelligence/fingerprinting" class="ir-btn-primary">Open the Fingerprinting Panel</a></div></div>
+<p>A browser fingerprint is a set of information about a user's device, from the hardware to the operating system to the browser and its settings. Device fingerprinting, also written device finger printing, is the process of collecting that information to build the fingerprint. One research survey treats the terms browser fingerprint and device fingerprint as interchangeable, and it covers what a web browser can read, not what a mobile app can read with extra permissions.</p><p>The collection is done by a simple script that reads public interfaces and HTTP headers. Most of those interfaces need no permission, so the collection is trivial. The survey describes the technique as completely stateless, because it stores nothing in the browser, and says it cannot be fixed with a simple patch because it is rooted in how the web was built.</p>
+<h2 id="works"><span class="section-num">02</span> How Device Fingerprinting Works</h2>
+<p>The sequence is the same whichever script does it.</p><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 162" role="img" aria-label="A page script reads device details from browser interfaces, combines them into one value, and the server recognises that value on the next visit" xmlns="http://www.w3.org/2000/svg"><title>A page script reads device details from browser interfaces, combines them into one value, and the server recognises that value on the next visit</title><defs><marker id="ah11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="8" y="10" width="112" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="64.0" y="36.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">1 Load</text><line x1="120" y1="32" x2="134" y2="32" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah11)"/><text x="64" y="80.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">A page includes</text><text x="64" y="94.3" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">a script</text><rect x="134" y="10" width="112" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="190.0" y="36.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">2 Read</text><line x1="246" y1="32" x2="260" y2="32" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah11)"/><text x="190" y="80.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">Screen, time zone,</text><text x="190" y="94.3" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">canvas, WebGL</text><rect x="260" y="10" width="112" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="316.0" y="36.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">3 Combine</text><line x1="372" y1="32" x2="386" y2="32" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah11)"/><text x="316" y="80.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">Values joined</text><text x="316" y="94.3" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">into one record</text><rect x="386" y="10" width="112" height="44" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="442.0" y="36.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">4 Hash</text><line x1="498" y1="32" x2="512" y2="32" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah11)"/><text x="442" y="80.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">Record becomes</text><text x="442" y="94.3" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">one short ID</text><rect x="512" y="10" width="112" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="568.0" y="36.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="1">5 Match</text><text x="568" y="80.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">Same ID on a</text><text x="568" y="94.3" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.85">later visit</text><text x="320" y="148" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">Nothing is stored in the browser: the ID is recomputed from the device each time.</text></svg><svg class="d-m" viewBox="0 0 360 448" role="img" aria-label="A page script reads device details from browser interfaces, combines them into one value, and the server recognises that value on the next visit" xmlns="http://www.w3.org/2000/svg"><title>A page script reads device details from browser interfaces, combines them into one value, and the server recognises that value on the next visit</title><defs><marker id="mah15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="20" y="8" width="320" height="60" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="34.1" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="1">1 Load</text><text x="180.0" y="51.0" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.8">A page includes a script</text><line x1="180" y1="68" x2="180" y2="84" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah15)"/><rect x="20" y="88" width="320" height="60" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="114.1" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="1">2 Read</text><text x="180.0" y="131.0" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.8">Screen, time zone, canvas, WebGL</text><line x1="180" y1="148" x2="180" y2="164" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah15)"/><rect x="20" y="168" width="320" height="60" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="194.1" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="1">3 Combine</text><text x="180.0" y="211.0" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.8">Values joined into one record</text><line x1="180" y1="228" x2="180" y2="244" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah15)"/><rect x="20" y="248" width="320" height="60" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="274.1" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="1">4 Hash</text><text x="180.0" y="291.0" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.8">Record becomes one short ID</text><line x1="180" y1="308" x2="180" y2="324" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah15)"/><rect x="20" y="328" width="320" height="60" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="354.1" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="1">5 Match</text><text x="180.0" y="371.0" text-anchor="middle" font-size="13" font-weight="400" fill="currentColor" fill-opacity="0.8">Same ID on a later visit</text><text x="180" y="414.0" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.85">Nothing is stored in the browser:</text><text x="180" y="430.2" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.85">the ID is recomputed each time.</text></svg></figure><p>The script reads device details, combines them into one record, and turns the record into a short ID with a hash function. On a later visit the same calculation produces the same ID, or a close one, and the server matches it. The details come from HTTP headers sent with every request and from JavaScript interfaces.</p><div class="ir-table-wrap" role="region" aria-label="Signals a fingerprint can use" tabindex="0"><table class="ir-table"><caption>Signals a fingerprint can use</caption><thead><tr><th scope="col">Signal</th><th scope="col">Where it comes from</th><th scope="col">What it can reveal</th></tr></thead><tbody><tr><td><strong>User agent, accepted formats, language</strong></td><td>HTTP headers</td><td>Browser, operating system and language settings</td></tr><tr><td><strong>Screen size and colour depth, time zone, platform, Do Not Track</strong></td><td>JavaScript</td><td>Display, region and operating system</td></tr><tr><td><strong>Canvas</strong></td><td>JavaScript</td><td>The mix of operating system, browser version, graphics card, fonts and text rendering</td></tr><tr><td><strong>WebGL vendor and renderer</strong></td><td>JavaScript</td><td>The graphics hardware</td></tr><tr><td><strong>AudioContext</strong></td><td>JavaScript</td><td>Differences in how the audio stack processes a signal</td></tr><tr><td><strong>Browser extensions</strong></td><td>Accessible resources and page side effects</td><td>Which extensions are installed, for some extensions</td></tr><tr><td><strong>Battery status</strong></td><td>JavaScript</td><td>Short-term identifiers, which led browser makers to remove or spoof it</td></tr></tbody></table></div><p>The graphics signals are why a fingerprint changes with your hardware. <a href="/guides/how-to-enable-webgl">How to Enable WebGL</a> explains what the WebGL interface is and how to check it works in your browser.</p><p>The renderer string names the graphics processor, and <a href="/learn/what-is-a-gpu">What Is a GPU?</a> explains what that hardware is. Cross-browser fingerprinting is also possible, because operating system and hardware details can identify a device when the browser changes.</p>
+<h2 id="unique"><span class="section-num">03</span> How Unique Is a Fingerprint?</h2>
+<p>It depends on who was measured. The survey compares three large studies. Panopticlick collected 470,161 fingerprints in 2010 and found 83.6% unique, rising to 94.2% for browsers with Flash or Java. AmIUnique in 2016 found 89.4% unique on desktop and 81% on mobile. Hiding in the Crowd in 2018 analysed 2,067,942 fingerprints from one commercial French website and found 33.6% unique, with 35.7% on desktop and 18.5% on mobile.</p><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 228" role="img" aria-label="Identifying information per signal in the 2016 AmIUnique study: user agent and canvas carry the most, but the bits are not simply added because signals overlap" xmlns="http://www.w3.org/2000/svg"><title>Identifying information per signal in the 2016 AmIUnique study: user agent and canvas carry the most, but the bits are not simply added because signals overlap</title><text x="8" y="27" text-anchor="start" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.9">User agent</text><rect x="200" y="14" width="352.0" height="18" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="560.044" y="27" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">9.8 bits</text><text x="8" y="53" text-anchor="start" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.9">Canvas</text><rect x="200" y="40" width="298.0" height="18" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="506.00800000000004" y="53" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">8.3 bits</text><text x="8" y="79" text-anchor="start" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.9">Content language</text><rect x="200" y="66" width="213.0" height="18" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="421.048" y="79" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">5.9 bits</text><text x="8" y="105" text-anchor="start" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.9">Screen and colour depth</text><rect x="200" y="92" width="176.0" height="18" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="384.004" y="105" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">4.9 bits</text><text x="8" y="131" text-anchor="start" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.9">WebGL renderer</text><rect x="200" y="118" width="122.6" height="18" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="330.616" y="131" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">3.4 bits</text><text x="8" y="157" text-anchor="start" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.9">Time zone</text><rect x="200" y="144" width="120.2" height="18" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="328.168" y="157" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">3.3 bits</text><text x="8" y="183" text-anchor="start" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.9">Platform</text><rect x="200" y="170" width="83.2" height="18" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="291.15999999999997" y="183" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">2.3 bits</text><text x="320" y="214" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.8">One bit halves the number of devices that match. Figures describe that study's visitors, not you.</text></svg><svg class="d-m" viewBox="0 0 360 378" role="img" aria-label="Identifying information per signal in the 2016 AmIUnique study: user agent and canvas carry the most, but the bits are not simply added because signals overlap" xmlns="http://www.w3.org/2000/svg"><title>Identifying information per signal in the 2016 AmIUnique study: user agent and canvas carry the most, but the bits are not simply added because signals overlap</title><text x="10" y="22" text-anchor="start" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.9">User agent</text><rect x="10" y="28" width="273.8" height="16" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="291.812" y="41" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">9.8 bits</text><text x="10" y="66" text-anchor="start" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.9">Canvas</text><rect x="10" y="72" width="231.8" height="16" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="249.78400000000002" y="85" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">8.3 bits</text><text x="10" y="110" text-anchor="start" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.9">Content language</text><rect x="10" y="116" width="165.7" height="16" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="183.704" y="129" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">5.9 bits</text><text x="10" y="154" text-anchor="start" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.9">Screen and colour depth</text><rect x="10" y="160" width="136.9" height="16" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="154.892" y="173" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">4.9 bits</text><text x="10" y="198" text-anchor="start" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.9">WebGL renderer</text><rect x="10" y="204" width="95.4" height="16" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="113.36800000000001" y="217" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">3.4 bits</text><text x="10" y="242" text-anchor="start" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.9">Time zone</text><rect x="10" y="248" width="93.5" height="16" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="111.464" y="261" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">3.3 bits</text><text x="10" y="286" text-anchor="start" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.9">Platform</text><rect x="10" y="292" width="64.7" height="16" rx="4" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.45" stroke="var(--color-accent-primary,#0ea5e9)"/><text x="82.68" y="305" text-anchor="start" font-size="12" font-weight="700" fill="currentColor" fill-opacity="0.9">2.3 bits</text><text x="180" y="332.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">One bit halves the devices that match.</text><text x="180" y="347.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">Figures describe that study's visitors.</text></svg></figure><p>The survey explains the gap: the earlier datasets came from sites that attracted visitors aware of online privacy, while the later one came from a site with a broad audience. So a single percentage should not be read as a fact about everyone.</p><p>Uniqueness is also not permanence. In a study that collected fingerprints daily, 45.52% had changed at least once after one day. Even so, the matching method could follow a device for 51.8 days on average, and 26% of devices for more than 100 days.</p>
+<h2 id="cookies"><span class="section-num">04</span> Fingerprints vs Cookies, and What a VPN Does Not Change</h2>
+<p>A cookie is an ID stored in the browser, and clearing cookies removes it. A fingerprint is computed from the device each time, so clearing cookies does not remove it.</p><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 232" role="img" aria-label="A cookie is an ID stored in the browser and lost when it is cleared; a fingerprint is computed from the device and changes only when the device does" xmlns="http://www.w3.org/2000/svg"><title>A cookie is an ID stored in the browser and lost when it is cleared; a fingerprint is computed from the device and changes only when the device does</title><defs><marker id="ah13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><text x="160" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="0.95">Cookie</text><text x="480" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="0.95">Fingerprint</text><rect x="8" y="28" width="300" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="158.0" y="54.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">ID is stored in the browser</text><rect x="332" y="28" width="300" height="44" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="482.0" y="54.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Nothing is stored</text><rect x="8" y="86" width="300" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="158.0" y="112.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Clearing cookies deletes it</text><rect x="332" y="86" width="300" height="44" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="482.0" y="112.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Survives clearing cookies</text><rect x="8" y="144" width="300" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="158.0" y="170.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Does not change</text><rect x="332" y="144" width="300" height="44" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="482.0" y="170.2" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" fill-opacity="1">Shifts when the device or browser updates</text><text x="320" y="216" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.8">A study found 45.5% of fingerprints had changed after one day, so matching has to tolerate change.</text></svg><svg class="d-m" viewBox="0 0 360 384" role="img" aria-label="A cookie is an ID stored in the browser and lost when it is cleared; a fingerprint is computed from the device and changes only when the device does" xmlns="http://www.w3.org/2000/svg"><title>A cookie is an ID stored in the browser and lost when it is cleared; a fingerprint is computed from the device and changes only when the device does</title><defs><marker id="mah17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><text x="180" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="0.95">Cookie</text><rect x="30" y="26" width="300" height="38" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="49.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">ID is stored in the browser</text><rect x="30" y="72" width="300" height="38" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="95.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Clearing cookies deletes it</text><rect x="30" y="118" width="300" height="38" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="141.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Does not change</text><text x="180" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" fill-opacity="0.95">Fingerprint</text><rect x="30" y="190" width="300" height="38" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="213.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Nothing is stored</text><rect x="30" y="236" width="300" height="38" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="259.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Survives clearing cookies</text><rect x="30" y="282" width="300" height="38" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="305.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Shifts when the device updates</text><text x="180" y="350.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">45.5% of fingerprints had changed</text><text x="180" y="365.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">after one day in one study.</text></svg></figure><div class="ir-table-wrap" role="region" aria-label="Cookies compared with fingerprints" tabindex="0"><table class="ir-table"><caption>Cookies compared with fingerprints</caption><thead><tr><th scope="col">Feature</th><th scope="col">Cookie</th><th scope="col">Fingerprint</th></tr></thead><tbody><tr><td><strong>Where the ID lives</strong></td><td>Stored in the browser</td><td>Not stored, computed each visit</td></tr><tr><td><strong>Cleared by the user</strong></td><td>Yes</td><td>No</td></tr><tr><td><strong>Changes over time</strong></td><td>Only if replaced</td><td>Yes, as the device and browser change</td></tr><tr><td><strong>Visible to the user</strong></td><td>Can be inspected and deleted</td><td>Collected silently by scripts</td></tr></tbody></table></div><p>The survey adds that a fingerprint combined with an IP address can regenerate deleted cookies. It also notes that a VPN masks only the IP address and does not change the browser's information. <a href="/learn/does-a-vpn-change-your-mac-address">Does a VPN Change Your MAC Address?</a> explains which identifiers a VPN does and does not change.</p><p>For the wider privacy picture, <a href="/learn/how-to-protect-your-privacy-online">How to Protect Your Privacy Online</a> covers the other layers.</p>
+<h2 id="uses"><span class="section-num">05</span> Who Uses It, and When It Fails</h2>
+<p>The survey groups the uses into harmful and constructive ones. Harmful uses are tracking without consent and finding a device's known vulnerabilities, for example in malicious advertising that checks a device before serving an exploit. Constructive uses are fraud and bot detection, extra checks at login, and finding out-of-date systems on a company network. Security vendors the survey names in this area include ThreatMetrix, MaxMind, PerimeterX, IPQualityScore, Sift Science and iovation.</p><p>Fingerprint-based fraud tools face real limits. Fingerprints change, so a login system has to decide whether a changed fingerprint is still the same device. Values that do not fit together, such as an operating system that disagrees with the reported platform, can reveal tampering. And the line between a legitimate script and a fingerprinting script is not clear, which makes the practice hard to measure: one crawl of the top million sites found canvas fingerprinting on 14,371 of them, and another study with a broader definition found 68.8% of 10,000 sites.</p><p>WebRTC is one more source: the same crawl found it used for fingerprinting on 715 sites. The <a href="/learn/webrtc-leak-test-and-shield">WebRTC leak test</a> shows what your browser exposes through it.</p>
+<h2 id="reduce"><span class="section-num">06</span> How to Reduce Your Exposure</h2>
+<p>There are three strategies, and none is complete. The survey's conclusion is that there is no ultimate solution, because fingerprinting is anchored in how the web evolved.</p><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 168" role="img" aria-label="Defences work by blocking the scripts, adding noise to the readings, or making many browsers look the same; each has limits" xmlns="http://www.w3.org/2000/svg"><title>Defences work by blocking the scripts, adding noise to the readings, or making many browsers look the same; each has limits</title><defs><marker id="ah14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="8" y="10" width="190" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="103.0" y="36.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Block the scripts</text><text x="103" y="80.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.85">Filter lists stop known</text><text x="103" y="95.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.85">fingerprinting scripts</text><rect x="219" y="10" width="190" height="44" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="314.0" y="36.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Add noise</text><text x="314" y="80.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.85">Randomise canvas and</text><text x="314" y="95.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.85">similar readings</text><rect x="430" y="10" width="190" height="44" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="525.0" y="36.4" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Look the same</text><text x="525" y="80.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.85">Many browsers report</text><text x="525" y="95.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="currentColor" fill-opacity="0.85">one common profile</text><text x="320" y="150" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.8">Limit: unusual settings can make a browser stand out, and unknown scripts are not on any list.</text></svg><svg class="d-m" viewBox="0 0 360 290" role="img" aria-label="Defences work by blocking the scripts, adding noise to the readings, or making many browsers look the same; each has limits" xmlns="http://www.w3.org/2000/svg"><title>Defences work by blocking the scripts, adding noise to the readings, or making many browsers look the same; each has limits</title><defs><marker id="mah18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="20" y="8" width="320" height="60" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="34.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Block the scripts</text><text x="180.0" y="50.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">Filter lists stop known fingerprinting scripts</text><rect x="20" y="80" width="320" height="60" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="106.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Add noise</text><text x="180.0" y="122.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">Randomise canvas and similar readings</text><rect x="20" y="152" width="320" height="60" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="178.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Look the same</text><text x="180.0" y="194.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">Many browsers report one common profile</text><text x="180" y="240.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">Limit: unusual settings can make a</text><text x="180" y="255.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">browser stand out, and unknown scripts</text><text x="180" y="271.2" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">are not on any list.</text></svg></figure><h3>Firefox</h3><p>Mozilla's support page says Known Fingerprinters Protection is on in normal browsing and in Strict mode, and Suspected Fingerprinters Protection is on in Private Browsing and in Strict mode. The first blocks scripts on Disconnect's fingerprinting list, and the second limits what Firefox exposes to scripts that are not on a list. To change either, open Settings, then Privacy and Security, then Enhanced Tracking Protection, and choose Strict or Custom. Mozilla warns that these protections can occasionally break a site, and you can turn protection off for that site alone.</p><p>Mozilla's own measurement for Firefox 145 reports about 64% of people appearing unique to fingerprinters with no protections, 35% after the first phase of its protections and 20% after the second. These are Mozilla's figures for its own approach.</p><h3>Other browsers, extensions and the Tor Browser</h3><p>The Tor Browser tries to make every user look the same, which is strong when you keep the default window size and settings. The survey warns that changing them, such as maximising the window, can make a user stand out. Spoofing extensions can backfire: Peter Eckersley called this the paradox of fingerprintable privacy tools, because an inconsistent set of values is itself distinctive. In one evaluation, 24 of 26 anti-fingerprinting tools gave protection so marginal it made almost no difference. As of the 2019 survey, Brave blocked the Canvas, WebGL, AudioContext and WebRTC interfaces, and that is the only Brave claim made here.</p><p>The <a href="/intelligence/fingerprinting">Fingerprinting panel</a> reads more signals than the checker above, so you can see the effect of a setting change.</p>
+<h2 id="law"><span class="section-num">07</span> What EU Law Says</h2>
+<p>According to the survey, European data protection regulators published opinions in 2012 and 2014 saying that whether consent is needed depends on the purpose. Fingerprinting used for authentication, or to increase the security of a service the user asked for, does not need consent. Fingerprinting used for tracking or profiling does. The survey was written in 2019, when the ePrivacy Regulation was still in draft, and we have not checked the current text. This is not legal advice.</p>
+<!-- FAQ -->
     <section aria-labelledby="faq-heading-main">
       <div class="ir-faq-outer">
         <h2 class="ir-faq-heading" id="faq-heading-main">Frequently Asked Questions</h2>
-        <p class="ir-faq-sub">Twelve questions on device fingerprinting — what it is, how it works, who uses it, legal status, and how to reduce your exposure.</p>
-        <div class="ndic-faq-list">
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a1"><span>What is device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a1"><div class="ndic-faq-answer-inner">Device fingerprinting identifies a browser or device by combining dozens of observable characteristics — browser version, OS, screen resolution, installed fonts, Canvas rendering output, WebGL renderer, timezone, language, and hardware specs — into a unique identifier without using cookies. Because this identifier is derived from device characteristics rather than stored data, it persists even when cookies are cleared, private browsing is used, or browser history is deleted.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a2"><span>How does device fingerprinting work?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a2"><div class="ndic-faq-answer-inner">JavaScript collects signals from your browser's APIs — user agent, screen dimensions, colour depth, timezone, installed fonts, Canvas element pixel output, WebGL renderer string, audio context processing output, and hardware concurrency. These are combined and hashed into a short identifier. On your next visit the same calculation runs, produces the same hash, and the system recognises your device without having stored anything on it.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a3"><span>What is a device fingerprint?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a3"><div class="ndic-faq-answer-inner">A device fingerprint is the unique identifier produced by combining multiple browser and hardware signals. It is not a file stored on your device — it is a value calculated from observable characteristics of your configuration. Two different browsers on the same device produce different fingerprints. The same browser on the same device typically produces the same fingerprint consistently across visits and across websites that use the same fingerprinting library.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a4"><span>Who uses device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a4"><div class="ndic-faq-answer-inner">Banks and payment processors use it to detect account takeover attempts from new devices. E-commerce platforms use it to detect fraud and bot activity. Ad networks use it to track users across sites after cookie deprecation. Security platforms like Cloudflare and Akamai use it to distinguish human visitors from bots. These different use cases have very different privacy implications — security use is broadly accepted; cross-site advertising tracking is the most contested.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a5"><span>Is device fingerprinting legal?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a5"><div class="ndic-faq-answer-inner">It depends on jurisdiction and purpose. Under GDPR in the EU and UK, device fingerprinting is personal data processing and typically requires a lawful basis — usually consent or legitimate interest. The ePrivacy Directive requires consent for accessing device information in most cases. In the US, CCPA in California treats fingerprint data as personal information. For security and fraud prevention purposes it is generally permitted; for advertising tracking it is increasingly regulated. Consult legal counsel for compliance guidance.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a6"><span>How do I see my own device fingerprint?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a6"><div class="ndic-faq-answer-inner">Use IntelReap's Device Intelligence panel — it reads and displays your GPU renderer string, hardware concurrency, screen resolution, colour depth, platform, and the other signals fingerprinting systems collect, showing you precisely what your browser exposes. You can also use the EFF's Cover Your Tracks tool at coveryourtracks.eff.org to test how unique your fingerprint is relative to other browsers in their database.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a7"><span>How do I block device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a7"><div class="ndic-faq-answer-inner">Complete blocking is not practical without degrading browser functionality. Effective mitigation: use Firefox with <code>privacy.resistFingerprinting = true</code> in <code>about:config</code>, use Brave browser with built-in fingerprint randomisation enabled, or use Tor Browser which normalises all signals across its user base. The CanvasBlocker extension for Firefox provides partial blocking of canvas and WebGL fingerprinting calls. Note that anti-fingerprinting measures can make your browser more unique if used inconsistently.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a8"><span>How do I prevent device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a8"><div class="ndic-faq-answer-inner">Prevention focuses on reducing signal uniqueness — making your fingerprint blend in rather than stand out. Use a mainstream browser and OS configuration to match the most common profiles. Avoid unusual fonts, plugins, or extensions. Enable Firefox's resistFingerprinting setting or use Brave. Use a VPN to mask the IP component. The goal is to make your fingerprint indistinguishable from millions of other users, not invisible — complete invisibility is not achievable while maintaining full browser functionality.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a9"><span>What is the difference between device fingerprinting and cookies?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a9"><div class="ndic-faq-answer-inner">Cookies are files stored on your device that you can delete — regulations require consent for tracking cookies. Device fingerprinting stores nothing on your device — it is recalculated from your hardware and browser characteristics on every visit and cannot be deleted. Cookies are explicit and controllable; fingerprinting is implicit and harder to opt out of. Modern tracking systems increasingly combine both methods for more resilient identification as cookie-based tracking becomes more restricted.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a10"><span>Can private browsing or incognito mode defeat device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a10"><div class="ndic-faq-answer-inner">No — private browsing and incognito mode do not prevent device fingerprinting. These modes prevent your browser from saving local session data but do not change the browser and hardware signals that fingerprinting systems collect. Your GPU renderer, screen resolution, fonts, canvas output, and hardware configuration are identical in incognito and normal mode. A fingerprinting system produces the same identifier for both sessions and can link them.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a11"><span>What are the best device fingerprinting solutions for fraud prevention?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a11"><div class="ndic-faq-answer-inner">Enterprise platforms include Fingerprint (FingerprintJS) for web and mobile identity, BioCatch for behavioural biometrics combined with device signals, Sardine for fintech and payments fraud prevention, Sift for e-commerce fraud detection, and ThreatMetrix (LexisNexis) for enterprise identity verification. Evaluate providers on false positive rate, GDPR and CCPA compliance documentation, SDK availability, latency impact on page load, and transparency about signal collection to end users.</div></div>
-          </div>
-
-          <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a12"><span>Does a VPN prevent device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer" id="faq-a12"><div class="ndic-faq-answer-inner">No — a VPN changes your IP address but does not affect the browser and hardware signals that fingerprinting collects. Your GPU renderer, screen resolution, canvas output, fonts, and other fingerprint signals are identical whether a VPN is active or not. A VPN addresses network-level identity; device fingerprinting addresses browser and hardware-level identity. They are complementary tracking vectors — a VPN alone does not defeat fingerprinting.</div></div>
-          </div>
-
-        </div>
+        <p class="ir-faq-sub">Fourteen questions about device fingerprinting, answered plainly.</p>
+        <div class="ndic-faq-list"><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a1"><span>What is device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a1"><div class="ndic-faq-answer-inner">It is a way to recognise a device by combining details a browser reveals to any page, such as screen size, time zone, graphics output and settings, into one identifier. It needs no cookie because nothing is stored in the browser.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a2"><span>Is device fingerprinting the same as browser fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a2"><div class="ndic-faq-answer-inner">The research survey uses the two terms interchangeably, and it covers what a web browser can read. Mobile apps can read more, with extra permissions, and are outside that definition.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a3"><span>How does device fingerprinting work?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a3"><div class="ndic-faq-answer-inner">A script on the page reads device details from HTTP headers and JavaScript interfaces, combines them into one record, and hashes the record into a short ID. The server matches that ID or a close one on later visits.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a4"><span>What does a device fingerprint include?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a4"><div class="ndic-faq-answer-inner">Typical signals are the user agent, language, time zone, screen size and colour depth, platform, canvas and WebGL output, and sometimes audio output or detectable extensions. The checker on this page shows the ones your browser exposes.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a5"><span>How unique is a device fingerprint?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a5"><div class="ndic-faq-answer-inner">Studies found between 18.5% and 94.2% of fingerprints unique, depending on who was measured. Earlier studies drew privacy-aware visitors, while a 2018 study on a mainstream commercial site found 33.6%.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a6"><span>Does clearing cookies stop device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a6"><div class="ndic-faq-answer-inner">No. A fingerprint is computed from the device each time, so clearing cookies does not remove it. A fingerprint combined with an IP address can even help regenerate deleted cookies, according to the survey.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a7"><span>Does a VPN stop device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a7"><div class="ndic-faq-answer-inner">No. The survey notes a VPN masks the IP address but does not change the information the browser exposes, so the fingerprint can stay the same.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a8"><span>Does private browsing stop device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a8"><div class="ndic-faq-answer-inner">Not by itself. Fingerprinting stores nothing, so there is nothing for private mode to discard. In Firefox, private windows do turn on the extra Suspected Fingerprinters Protection.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a9"><span>How do I prevent device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a9"><div class="ndic-faq-answer-inner">Use a browser with built-in protection, such as Firefox in Strict mode, or the Tor Browser with its default settings. Avoid piling on spoofing extensions, which can make you more distinctive, and accept that no tool removes it completely.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a10"><span>Does Firefox block fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a10"><div class="ndic-faq-answer-inner">Yes. Mozilla says Known Fingerprinters Protection is on in normal browsing and Strict mode, and Suspected Fingerprinters Protection is on in Private Browsing and Strict mode. Protection can occasionally break a site and can be turned off per site.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a11"><span>What is canvas fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a11"><div class="ndic-faq-answer-inner">A script draws hidden text or shapes and reads the pixels back. Differences in the operating system, browser, graphics card and fonts change the result slightly, and that result becomes part of the fingerprint.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a12"><span>Why do websites use device fingerprinting?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a12"><div class="ndic-faq-answer-inner">For tracking, which needs consent in the EU, and for security uses such as fraud and bot detection, login checks and finding out-of-date systems. The survey notes the constructive and harmful uses rely on the same technique.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a13"><span>Can a device fingerprint change?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a13"><div class="ndic-faq-answer-inner">Yes. In one study 45.52% of fingerprints had changed after one day, from updates, settings and environment changes. Systems that rely on fingerprints must decide whether a changed one is still the same device.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a14"><span>Is device fingerprinting legal?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a14"><div class="ndic-faq-answer-inner">In the EU, regulators said consent depends on the purpose: authentication and securing a requested service do not need it, tracking and profiling do. Rules change, so check current law or take legal advice.</div></div></div></div>
       </div>
     </section>
 <section class="ir-related" id="related" aria-labelledby="related-heading"><div class="ir-faq-outer"><h2 class="ir-faq-heading" id="related-heading">You Can Also Read</h2><div class="hub-grid"><a class="hub-card" href="/learn/how-to-protect-your-privacy-online"><span class="hub-card-kicker">Article</span><span class="hub-card-title">How to Protect Your Privacy Online</span><span class="hub-card-desc">How to reduce tracking</span></a><a class="hub-card" href="/learn/webrtc-leak-test-and-shield"><span class="hub-card-kicker">Article</span><span class="hub-card-title">WebRTC Leak Test: Check and Fix a VPN IP Leak</span><span class="hub-card-desc">Check whether your real IP leaks</span></a><a class="hub-card" href="/guides/how-to-enable-webgl"><span class="hub-card-kicker">Guide</span><span class="hub-card-title">How to Enable WebGL (and Fix WebGL Not Working)</span><span class="hub-card-desc">WebGL details are part of a fingerprint</span></a><a class="hub-card" href="/learn/does-a-vpn-change-your-mac-address"><span class="hub-card-kicker">Article</span><span class="hub-card-title">Does a VPN Change or Hide Your MAC Address?</span><span class="hub-card-desc">Another hardware identifier</span></a></div></div></section>
-<div class="ir-logic-grid">
-        <div class="ir-logic-card">
-          <span class="ir-logic-eyebrow" data-i18n="logic.label">Logic</span>
-          <p>Device fingerprinting is most effective precisely because it requires no storage — the device itself is the persistent identifier, and you cannot delete your own hardware.</p>
-        </div>
-        <div class="ir-logic-card">
-          <span class="ir-logic-eyebrow" data-i18n="methodology.label">Methodology</span>
-          <p>This guide draws on the EFF Panopticlick research, published FingerprintJS accuracy studies, W3C browser API specifications, GDPR/ePrivacy regulatory guidance on fingerprinting, and live device signal data reviewed across multiple browser and hardware configurations.</p>
-        </div>
-      </div>
-
-      <!-- CITATIONS -->
-      <section class="ndic-citation-section" aria-labelledby="citation-heading">
+<div class="ir-logic-grid"><div class="ir-logic-card"><span class="ir-logic-eyebrow">Logic</span><p>Define the term, show the mechanism in five steps, give the measured numbers with their limits, separate fingerprints from cookies, describe real uses and failure modes, and finish with defences that carry their own caveats, so the reader ends with an accurate picture instead of an alarm.</p></div><div class="ir-logic-card"><span class="ir-logic-eyebrow">Methodology</span><p>The surface checker reads signals in your own browser and computes a hash locally. It sends nothing, stores nothing and does not say how unique you are, because that needs a large dataset of other browsers that we do not have. The bits shown are from the 2016 AmIUnique study and describe that study's visitors. Most statistics come from one academic survey, which we read in full, published in 2019, so browser behaviour has changed since. Current Firefox behaviour comes from Mozilla's own pages. We could not verify first-party documentation for Brave, Safari or Chrome, so we make no current claims about them. EU law is summarised from the survey, not from the original opinions. Our review of the leading pages for this topic used search excerpts and not full pages. The five-step description simplifies what real scripts do. The previous version of this page claimed a typical hash size, that audio fingerprints are extremely hard to spoof, that specific content-delivery companies use fingerprinting, and that most privacy laws allow it under legitimate interest. We could not source those, so they were removed.</p></div></div>
+<!-- CITATIONS -->
+      <section class="ndic-citation-section" id="sources" aria-labelledby="citation-heading">
         <div class="ndic-citation-label" id="citation-heading">Sources &amp; References</div>
-        <div class="ndic-citation-list">
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">01</span>
-            <span class="ndic-citation-link"><a href="https://coveryourtracks.eff.org" target="_blank" rel="noopener noreferrer">EFF Cover Your Tracks — Browser Fingerprint Uniqueness Testing Tool</a></span>
-          </div>
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">02</span>
-            <span class="ndic-citation-link"><a href="https://www.w3.org/TR/fingerprinting-guidance/" target="_blank" rel="noopener noreferrer">W3C — Mitigating Browser Fingerprinting in Web Specifications</a></span>
-          </div>
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">03</span>
-            <span class="ndic-citation-link"><a href="https://arxiv.org/abs/1905.01051" target="_blank" rel="noopener noreferrer">Laperdrix et al. — Browser Fingerprinting: A Survey (arXiv 2019)</a></span>
-          </div>
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">04</span>
-            <span class="ndic-citation-link"><a href="https://edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-22019-processing-personal-data-through-video_en" target="_blank" rel="noopener noreferrer">EDPB — Guidelines on Processing Personal Data Through Technical Means</a></span>
-          </div>
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">05</span>
-            <span class="ndic-citation-link"><a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Pixel_manipulation_with_canvas" target="_blank" rel="noopener noreferrer">MDN Web Docs — Canvas API and Pixel Manipulation (fingerprinting basis)</a></span>
-          </div>
-          <div class="ndic-citation-item">
-            <span class="ndic-citation-num">06</span>
-            <span class="ndic-citation-link"><a href="https://fingerprintjs.com/blog/audio-fingerprinting/" target="_blank" rel="noopener noreferrer">Fingerprint — Audio Fingerprinting Technical Explanation</a></span>
-          </div>
-        </div>
+        <div class="ndic-citation-list"><div class="ndic-citation-item"><span class="ndic-citation-num">01</span><span class="ndic-citation-link"><a href="https://arxiv.org/abs/1905.01051" target="_blank" rel="noopener noreferrer">Laperdrix, Bielova, Baudry and Avoine: Browser Fingerprinting, A Survey (ACM Transactions on the Web, 2020; arXiv version 2019)</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">02</span><span class="ndic-citation-link"><a href="https://support.mozilla.org/kb/firefox-protection-against-fingerprinting" target="_blank" rel="noopener noreferrer">Mozilla Support: Firefox&#x27;s protection against fingerprinting</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">03</span><span class="ndic-citation-link"><a href="https://www.firefox.com/blog/fingerprinting-protections/" target="_blank" rel="noopener noreferrer">Mozilla: Firefox expands fingerprint protections</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">04</span><span class="ndic-citation-link"><a href="https://blog.mozilla.org/security/2026/11/10/open-research-stronger-privacy-making-firefox-users-harder-to-fingerprint/" target="_blank" rel="noopener noreferrer">Mozilla Security Blog: Open research, stronger privacy, making Firefox users harder to fingerprint</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">05</span><span class="ndic-citation-link"><a href="https://firefox-source-docs.mozilla.org/toolkit/components/antitracking/anti-tracking/etp-matrix/" target="_blank" rel="noopener noreferrer">Firefox Source Docs: Enhanced Tracking Protection matrix</a></span></div></div>
       </section>
 
       <div id="dynamic-internal-links"></div>
@@ -671,8 +508,8 @@
     <section aria-labelledby="contact-heading">
       <div class="ir-contact-outer">
         <div class="ir-contact-header">
-          <h2 class="ir-contact-title" id="contact-heading">Questions About Device Fingerprinting?</h2>
-          <p class="ir-contact-sub">Ask about fingerprinting detection, privacy exposure, fraud prevention solutions, or anything covered above. We respond within two business days.</p>
+          <h2 class="ir-contact-title" id="contact-heading">Can't Find the IP Address You Need?</h2>
+          <p class="ir-contact-sub">Describe your device and situation — we will point you to the right method. We respond within two business days.</p>
         </div>
         <div class="ir-form-wrap">
           <form name="Request And Contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleContactForm(event)" aria-label="Contact and request form">
@@ -681,7 +518,7 @@
               <p class="form-hidden" aria-hidden="true"><label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
               <div class="form-group"><label for="cf-name" data-i18n="contact.name_label">Name</label><input type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name" data-i18n-placeholder="contact.name_placeholder"></div>
               <div class="form-group"><label for="cf-email" data-i18n="contact.email_label">Email</label><input type="email" id="cf-email" name="email" placeholder="Enter your email address" required autocomplete="email" data-i18n-placeholder="contact.email_placeholder"></div>
-              <div class="form-group"><label for="cf-message">Your question</label><textarea id="cf-message" name="message" placeholder="What would you like to know about device fingerprinting, privacy, or security?" required></textarea></div>
+              <div class="form-group"><label for="cf-message">Describe your device and situation</label><textarea id="cf-message" name="message" placeholder="What device are you trying to find the IP of? What have you already tried?" required></textarea></div>
               <button type="submit" class="form-submit" data-i18n="contact.submit">Send Message</button>
             </div>
           </form>
@@ -778,10 +615,11 @@
   <script>
   (function(){'use strict';
     document.querySelectorAll('.ndic-faq-question').forEach(function(btn){btn.addEventListener('click',function(){const item=btn.closest('.ndic-faq-item'),wasOpen=item.classList.contains('ndic-faq-item--open');document.querySelectorAll('.ndic-faq-item--open').forEach(function(i){i.classList.remove('ndic-faq-item--open');i.querySelector('.ndic-faq-question').setAttribute('aria-expanded','false');});if(!wasOpen){item.classList.add('ndic-faq-item--open');btn.setAttribute('aria-expanded','true');}});});
-    const bar=document.getElementById('scroll-progress-bar');if(bar){window.addEventListener('scroll',function(){const s=window.scrollY||document.documentElement.scrollTop,h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(h>0?(s/h)*100:0).toFixed(2)+'%';},{passive:true});}
-        (()=>{const m=new Date().getMonth(),banners=['\u2744\ufe0f Winter Edition','\u2744\ufe0f Winter Edition','\ud83c\udf38 Spring Edition','\ud83c\udf38 Spring Edition','\ud83c\udf38 Spring Edition','\u2600\ufe0f Summer Edition','\u2600\ufe0f Summer Edition','\u2600\ufe0f Summer Edition','\ud83c\udf42 Fall Edition','\ud83c\udf42 Fall Edition','\ud83c\udf42 Fall Edition','\u2744\ufe0f Winter Edition'],labels=['Winter Guide','Winter Guide','Spring Guide','Spring Guide','Spring Guide','Summer Guide','Summer Guide','Summer Guide','Fall Guide','Fall Guide','Fall Guide','Winter Guide'];const el=document.getElementById('seasonal-banner');if(el){el.textContent=banners[m];el.style.cssText='text-align:center;padding:0.375rem 1rem;font-size:0.8125rem;font-family:var(--font-body,"Be Vietnam Pro",sans-serif);letter-spacing:0.03em;opacity:0.7;';}const lbl=document.getElementById('seasonal-label');if(lbl)lbl.textContent=labels[m];})();
-    (()=>{const v=['See My Device Fingerprint','Read My Device Signals','Scan My Browser Fingerprint','Inspect My Device Intel','View My Fingerprint Data','Reveal My Device Profile'];document.querySelectorAll('.cta-rotate').forEach(el=>{el.textContent=v[Math.floor(Math.random()*v.length)];});})();
-    (()=>{const rawUrl=window.location.href,encUrl=encodeURIComponent(rawUrl),encTitle=encodeURIComponent(document.title);const platforms=[{n:'WhatsApp',u:`https://api.whatsapp.com/send?text=${encTitle}%20${encUrl}`},{n:'Facebook',u:`https://www.facebook.com/sharer/sharer.php?u=${encUrl}`},{n:'Twitter/X',u:`https://twitter.com/intent/tweet?text=${encTitle}&url=${encUrl}`},{n:'LinkedIn',u:`https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`},{n:'Reddit',u:`https://www.reddit.com/submit?url=${encUrl}&title=${encTitle}`},{n:'Quora',u:`https://www.quora.com/search?q=${encTitle}`},{n:'Medium',u:`https://medium.com/new-story?url=${encUrl}`},{n:'Telegram',u:`https://t.me/share/url?url=${encUrl}&text=${encTitle}`},{n:'Pinterest',u:`https://pinterest.com/pin/create/button/?url=${encUrl}&description=${encTitle}`},{n:'Discord',u:'https://discord.com/channels/@me'},{n:'Snapchat',u:`https://www.snapchat.com/share?url=${encUrl}`},{n:'Vimeo',u:'https://vimeo.com'},{n:'TikTok',u:'https://www.tiktok.com'},{n:'Instagram',u:'https://www.instagram.com'},{n:'Email',u:`mailto:?subject=${encTitle}&body=${encUrl}`},{n:'Copy Link',u:null}];
+    const bar=document.getElementById('scroll-progress-bar');if(bar){window.addEventListener('scroll',function(){const s=window.scrollY||document.documentElement.scrollTop;const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(h>0?(s/h)*100:0).toFixed(2)+'%';},{passive:true});}
+    document.querySelectorAll('[data-year]').forEach(el=>{el.textContent=new Date().getFullYear().toString();});
+            (()=>{const m=new Date().getMonth();const banners=['\u2744\ufe0f Winter Edition','\u2744\ufe0f Winter Edition','\ud83c\udf38 Spring Edition','\ud83c\udf38 Spring Edition','\ud83c\udf38 Spring Edition','\u2600\ufe0f Summer Edition','\u2600\ufe0f Summer Edition','\u2600\ufe0f Summer Edition','\ud83c\udf42 Fall Edition','\ud83c\udf42 Fall Edition','\ud83c\udf42 Fall Edition','\u2744\ufe0f Winter Edition'];const labels=['Winter Guide','Winter Guide','Spring Guide','Spring Guide','Spring Guide','Summer Guide','Summer Guide','Summer Guide','Fall Guide','Fall Guide','Fall Guide','Winter Guide'];const el=document.getElementById('seasonal-banner');if(el){el.textContent=banners[m];el.style.cssText='text-align:center;padding:0.375rem 1rem;font-size:0.8125rem;font-family:var(--font-body,"Be Vietnam Pro",sans-serif);letter-spacing:0.03em;opacity:0.7;';}const lbl=document.getElementById('seasonal-label');if(lbl)lbl.textContent=labels[m];})();
+    (()=>{const v=['Reveal My Network Identity','See My Public IP Now','Check My Network Details','Inspect My IP Address','View My Network Identity','Scan My Network Now'];document.querySelectorAll('.cta-rotate').forEach(el=>{el.textContent=v[Math.floor(Math.random()*v.length)];});})();
+    (()=>{const rawUrl=window.location.href,encUrl=encodeURIComponent(rawUrl),encTitle=encodeURIComponent(document.title);const platforms=[{n:'WhatsApp',u:`https://api.whatsapp.com/send?text=${encTitle}%20${encUrl}`},{n:'Facebook',u:`https://www.facebook.com/sharer/sharer.php?u=${encUrl}`},{n:'Twitter/X',u:`https://twitter.com/intent/tweet?text=${encTitle}&url=${encUrl}`},{n:'LinkedIn',u:`https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`},{n:'Reddit',u:`https://www.reddit.com/submit?url=${encUrl}&title=${encTitle}`},{n:'Quora',u:`https://www.quora.com/search?q=${encTitle}`},{n:'Medium',u:`https://medium.com/new-story?url=${encUrl}`},{n:'Telegram',u:`https://t.me/share/url?url=${encUrl}&text=${encTitle}`},{n:'Pinterest',u:`https://pinterest.com/pin/create/button/?url=${encUrl}&description=${encTitle}`},{n:'Discord',u:'https://discord.com/channels/@me'},{n:'Snapchat',u:`https://www.snapchat.com/share?url=${encUrl}`},{n:'Vimeo',u:'https://vimeo.com'},{n:'TikTok',u:'https://www.tiktok.com'},{n:'Instagram',u:'https://www.instagram.com'},{n:'Email',u:`mailto:?subject=${encTitle}&body=I%20thought%20you%20might%20find%20this%20useful%3A%20${encUrl}`},{n:'Copy Link',u:null}];
     const container=document.getElementById('share-pills-container');if(!container)return;
     platforms.forEach(p=>{let el;if(p.u===null){el=document.createElement('button');el.type='button';el.textContent='Copy Link';el.setAttribute('aria-label','Copy page URL to clipboard');el.addEventListener('click',()=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(rawUrl).then(()=>{el.textContent='\u2713 Copied!';setTimeout(()=>{el.textContent='Copy Link';},2400);showToast('Link copied to clipboard');}).catch(()=>legacyCopy(rawUrl,el));}else legacyCopy(rawUrl,el);});}else{el=document.createElement('a');el.href=p.u;el.target='_blank';el.rel='noopener noreferrer';el.textContent=p.n;el.setAttribute('aria-label',`Share on ${p.n}`);}el.className='ir-share-pill';container.appendChild(el);});})();
     function legacyCopy(text,btn){const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;top:-9999px;left:-9999px;opacity:0;pointer-events:none';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');if(btn){btn.textContent='\u2713 Copied!';setTimeout(()=>{btn.textContent='Copy Link';},2400);}showToast('Link copied to clipboard');}catch(e){showToast('Copy failed — please copy the URL manually');}document.body.removeChild(ta);}
@@ -790,7 +628,30 @@
   </script>
 
   <script>
-    function handleContactForm(e){e.preventDefault();const myForm=e.target,formData=new FormData(myForm);fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(formData).toString()}).then(()=>{alert("Thank you! Your request has been transmitted.");myForm.reset();}).catch((error)=>{alert("Oops! There was a problem submitting your form.");console.error("Form submission error:",error);});}
+    function handleContactForm(e){e.preventDefault();const myForm=e.target;const formData=new FormData(myForm);fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(formData).toString()}).then(()=>{alert("Thank you! Your request has been transmitted.");myForm.reset();}).catch((error)=>{alert("Oops! There was a problem submitting your form.");console.error("Form submission error:",error);});}
   </script>
+<script>(function(){var go=document.getElementById('ir-fp-go'),again=document.getElementById('ir-fp-again'),idBox=document.getElementById('ir-fp-id'),hashEl=document.getElementById('ir-fp-hash'),msg=document.getElementById('ir-fp-msg'),tbl=document.getElementById('ir-fp-tbl'),body=document.getElementById('ir-fp-body');if(!go||!again||!idBox||!hashEl||!msg||!tbl||!body)return;
+var first=null;
+function safe(f){try{var v=f();return v==null||v===''?'not available':String(v)}catch(e){return 'blocked'}}
+function canvasValue(){var c=document.createElement('canvas');c.width=240;c.height=60;var x=c.getContext('2d');if(!x)return 'not available';x.textBaseline='top';x.font='16px Arial';x.fillStyle='#f60';x.fillRect(100,2,60,24);x.fillStyle='#069';x.fillText('Fingerprint check 1.0',4,6);x.fillStyle='rgba(102,204,0,0.7)';x.font='18px serif';x.fillText('Fingerprint check 1.0',6,30);return c.toDataURL()}
+function webgl(){var c=document.createElement('canvas'),g=c.getContext('webgl')||c.getContext('experimental-webgl');if(!g)return{v:'not available',r:'not available'};var e=g.getExtension('WEBGL_debug_renderer_info');if(!e)return{v:'masked',r:'masked'};return{v:String(g.getParameter(e.UNMASKED_VENDOR_WEBGL)),r:String(g.getParameter(e.UNMASKED_RENDERER_WEBGL))}}
+function sha(str){if(window.crypto&&crypto.subtle&&window.TextEncoder){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)).then(function(b){var a=new Uint8Array(b),s='';for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);return s})}var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return Promise.resolve(('00000000'+(h>>>0).toString(16)).slice(-8))}
+function collect(){var w=webgl(),cv=canvasValue();return sha(cv).then(function(ch){var rows=[
+['User agent',safe(function(){return navigator.userAgent}),'9.8'],
+['Content language',safe(function(){return (navigator.languages&&navigator.languages.length?navigator.languages.join(', '):navigator.language)}),'5.9'],
+['Time zone',safe(function(){return Intl.DateTimeFormat().resolvedOptions().timeZone+' (UTC offset '+(-new Date().getTimezoneOffset()/60)+')'}),'3.3'],
+['Screen and colour depth',safe(function(){return screen.width+' x '+screen.height+' x '+screen.colorDepth}),'4.9'],
+['Platform',safe(function(){return navigator.platform}),'2.3'],
+['Canvas rendering (hash)',ch.slice(0,16),'8.3'],
+['WebGL vendor',w.v,'2.1'],
+['WebGL renderer',w.r,'3.4'],
+['CPU threads',safe(function(){return navigator.hardwareConcurrency}),'not in that study'],
+['Device memory (GB)',safe(function(){return navigator.deviceMemory}),'not in that study'],
+['Touch points',safe(function(){return navigator.maxTouchPoints}),'not in that study'],
+['Do Not Track',safe(function(){return navigator.doNotTrack}),'0.9'],
+['Cookies enabled',safe(function(){return navigator.cookieEnabled}),'0.3']];return{rows:rows,canvas:ch}})}
+function render(res,cmp){body.textContent='';for(var i=0;i<res.rows.length;i++){var tr=document.createElement('tr');for(var j=0;j<3;j++){var td=document.createElement('td');td.textContent=res.rows[i][j];tr.appendChild(td)}body.appendChild(tr)}tbl.hidden=false;var all=res.rows.map(function(r){return r[0]+'='+r[1]}).join('|');return sha(all).then(function(h){var id=h.slice(0,16);hashEl.textContent=id;idBox.hidden=false;if(cmp&&first){var sameId=first.id===id,sameCanvas=first.canvas===res.canvas;msg.textContent=(sameId?'The ID is the same as in your first reading.':'The ID differs from your first reading.')+' The canvas value is '+(sameCanvas?'the same.':'different, which suggests the browser is adding noise to canvas readings.')}else{msg.textContent='Signals read. Press the second button to read again and compare.'}return{id:id,canvas:res.canvas}})}
+go.addEventListener('click',function(){go.disabled=true;msg.textContent='Reading...';collect().then(function(r){return render(r,false)}).then(function(f){first=f;again.disabled=false;go.disabled=false})['catch'](function(){msg.textContent='Your browser blocked part of the reading.';go.disabled=false})});
+again.addEventListener('click',function(){again.disabled=true;collect().then(function(r){return render(r,true)}).then(function(){again.disabled=false})['catch'](function(){again.disabled=false})})})();</script>
 </body>
 </html>
