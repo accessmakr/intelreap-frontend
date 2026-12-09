@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_SW = {
     "none_found": "hakuna kilichopatikana",
     "not_checked": "haijakaguliwa",
     "does_not_match": "hailingani",
+    "matches": "inalingana",
+    "no_record": "hakuna rekodi",
     "vpn": "VPN",
     "proxy": "Seva Mbadala",
     "tor_exit_node": "Nodi ya Kutoka ya Tor",

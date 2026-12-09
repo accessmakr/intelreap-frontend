@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_RU = {
     "none_found": "ничего не найдено",
     "not_checked": "не проверено",
     "does_not_match": "не совпадает",
+    "matches": "совпадает",
+    "no_record": "записи нет",
     "vpn": "VPN",
     "proxy": "Прокси",
     "tor_exit_node": "Выходной узел Tor",

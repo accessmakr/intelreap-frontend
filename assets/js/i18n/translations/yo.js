@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_YO = {
     "none_found": "A kò rí nǹkan kankan",
     "not_checked": "A kò tíì ṣàyẹ̀wò",
     "does_not_match": "Kò báramu",
+    "matches": "Báramu",
+    "no_record": "Kò sí àkọsílẹ̀",
     "vpn": "VPN",
     "proxy": "Proxy",
     "tor_exit_node": "Tor Exit Node",

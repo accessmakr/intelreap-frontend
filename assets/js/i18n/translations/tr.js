@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_TR = {
     "none_found": "hiçbir şey bulunamadı",
     "not_checked": "kontrol edilmedi",
     "does_not_match": "eşleşmiyor",
+    "matches": "eşleşiyor",
+    "no_record": "kayıt yok",
     "vpn": "VPN",
     "proxy": "Proxy",
     "tor_exit_node": "Tor çıkış düğümü",

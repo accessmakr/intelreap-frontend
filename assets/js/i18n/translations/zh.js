@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_ZH = {
     "none_found": "未发现",
     "not_checked": "未检查",
     "does_not_match": "不匹配",
+    "matches": "匹配",
+    "no_record": "无记录",
     "vpn": "VPN",
     "proxy": "代理",
     "tor_exit_node": "Tor出口节点",

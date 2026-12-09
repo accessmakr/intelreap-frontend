@@ -79,6 +79,15 @@ const ProxyEngine = (() => {
   //   UNKNOWN      WebRTC gave no public address
   // ───────────────────────────────────────
 
+  // Reverse DNS Match: what the backend found, in words the
+  // value translator knows in every language
+  const REVERSE_DNS_WORDS = {
+    PASS: 'Matches',
+    FAIL: 'Does not match',
+    NO_RECORD: 'No record',
+    NOT_CHECKED: 'Not Checked'
+  }
+
   const WEBRTC_DIFF_FLAG =
     'WebRTC address differs from connection address'
 
@@ -344,9 +353,12 @@ const ProxyEngine = (() => {
         'UNKNOWN',
       webrtcMatch: webrtcCheck.webrtcMatch,
 
-      // Reverse DNS match
-      // Cannot check from browser
-      reverseDnsMatch: 'Not Checked',
+      // Reverse DNS match (looked up by the backend; not
+      // possible from the browser). Older answers without it
+      // stay "Not Checked"
+      reverseDnsMatch:
+        REVERSE_DNS_WORDS[apiData?.reverseDnsMatch] ||
+        'Not Checked',
 
       // Scores
       fraudScore: apiData?.fraudScore ?? null,

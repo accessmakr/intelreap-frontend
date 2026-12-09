@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_UR = {
     "none_found": "کچھ نہیں ملا",
     "not_checked": "جانچا نہیں گیا",
     "does_not_match": "مطابقت نہیں رکھتا",
+    "matches": "مطابقت رکھتا ہے",
+    "no_record": "کوئی ریکارڈ نہیں",
     "vpn": "VPN",
     "proxy": "پراکسی",
     "tor_exit_node": "Tor ایگزٹ نوڈ",

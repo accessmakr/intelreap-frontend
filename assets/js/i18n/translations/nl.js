@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_NL = {
     "none_found": "niets gevonden",
     "not_checked": "niet gecontroleerd",
     "does_not_match": "komt niet overeen",
+    "matches": "komt overeen",
+    "no_record": "geen record",
     "vpn": "VPN",
     "proxy": "Proxy",
     "tor_exit_node": "Tor-exitnode",

@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_HA = {
     "none_found": "ba a samu komai ba",
     "not_checked": "ba a duba ba",
     "does_not_match": "ba ya dace ba",
+    "matches": "ya dace",
+    "no_record": "babu rikodi",
     "vpn": "VPN",
     "proxy": "Proxy",
     "tor_exit_node": "Tor Exit Node",

@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_KO = {
     "none_found": "찾지 못함",
     "not_checked": "확인되지 않음",
     "does_not_match": "일치하지 않음",
+    "matches": "일치함",
+    "no_record": "레코드 없음",
     "vpn": "VPN",
     "proxy": "프록시",
     "tor_exit_node": "Tor 출구 노드",
