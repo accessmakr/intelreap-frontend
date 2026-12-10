@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_FA = {
     "none_found": "چیزی یافت نشد",
     "not_checked": "بررسی نشده",
     "does_not_match": "مطابقت ندارد",
+    "matches": "مطابقت دارد",
+    "no_record": "رکوردی وجود ندارد",
     "vpn": "VPN",
     "proxy": "پروکسی",
     "tor_exit_node": "گره خروجی Tor",

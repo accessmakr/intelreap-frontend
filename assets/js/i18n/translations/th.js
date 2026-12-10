@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_TH = {
     "none_found": "ไม่พบ",
     "not_checked": "ยังไม่ได้ตรวจสอบ",
     "does_not_match": "ไม่ตรงกัน",
+    "matches": "ตรงกัน",
+    "no_record": "ไม่มีระเบียน",
     "vpn": "VPN",
     "proxy": "พร็อกซี",
     "tor_exit_node": "โหนดทางออก Tor",

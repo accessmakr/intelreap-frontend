@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_AR = {
     "none_found": "لم يتم العثور على شيء",
     "not_checked": "لم يتم الفحص",
     "does_not_match": "غير متطابق",
+    "matches": "متطابق",
+    "no_record": "لا يوجد سجل",
     "vpn": "VPN",
     "proxy": "بروكسي",
     "tor_exit_node": "عقدة خروج Tor",

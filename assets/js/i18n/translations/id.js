@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_ID = {
     "none_found": "tidak ditemukan",
     "not_checked": "belum diperiksa",
     "does_not_match": "tidak cocok",
+    "matches": "cocok",
+    "no_record": "tidak ada catatan",
     "vpn": "VPN",
     "proxy": "Proxy",
     "tor_exit_node": "Node keluar Tor",

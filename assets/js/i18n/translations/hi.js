@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_HI = {
     "none_found": "कुछ नहीं मिला",
     "not_checked": "जाँचा नहीं गया",
     "does_not_match": "मेल नहीं खाता",
+    "matches": "मेल खाता है",
+    "no_record": "कोई रिकॉर्ड नहीं",
     "vpn": "VPN",
     "proxy": "प्रॉक्सी",
     "tor_exit_node": "Tor एग्ज़िट नोड",

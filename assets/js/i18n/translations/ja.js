@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_JA = {
     "none_found": "見つかりません",
     "not_checked": "未確認",
     "does_not_match": "一致しません",
+    "matches": "一致します",
+    "no_record": "レコードなし",
     "vpn": "VPN",
     "proxy": "プロキシ",
     "tor_exit_node": "Tor出口ノード",

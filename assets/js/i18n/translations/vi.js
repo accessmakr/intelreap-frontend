@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_VI = {
     "none_found": "không tìm thấy gì",
     "not_checked": "chưa kiểm tra",
     "does_not_match": "không khớp",
+    "matches": "khớp",
+    "no_record": "không có bản ghi",
     "vpn": "VPN",
     "proxy": "Proxy",
     "tor_exit_node": "Nút thoát Tor",

@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_BN = {
     "none_found": "কিছু পাওয়া যায়নি",
     "not_checked": "পরীক্ষা করা হয়নি",
     "does_not_match": "মিলছে না",
+    "matches": "মিলছে",
+    "no_record": "কোনো রেকর্ড নেই",
     "vpn": "VPN",
     "proxy": "প্রক্সি",
     "tor_exit_node": "Tor এক্সিট নোড",

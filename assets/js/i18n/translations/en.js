@@ -768,6 +768,8 @@ window.NDIC_TRANSLATIONS_EN = {
     "none_found": "none found",
     "not_checked": "not checked",
     "does_not_match": "does not match",
+    "matches": "matches",
+    "no_record": "no record",
     "vpn": "VPN",
     "proxy": "Proxy",
     "tor_exit_node": "Tor exit node",
