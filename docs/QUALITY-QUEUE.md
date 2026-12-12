@@ -204,7 +204,8 @@ Metrics are from the audit. "Defects" come from headings, structure and metrics;
 - **Retrofit work:** Reframe as layered threat model: who can see what (ISP, sites, network, apps), what each step changes, how to check yourself with the Security and Fingerprinting panels. Verify claims.
 - **Diagrams (purpose of each):** Teaches: who can see what at each layer; Teaches: which measure addresses which threat (matrix, as table)
 
-### A8 What is a GPU
+### A8 What is a GPU (REDONE 2026-12-12, queue item 8)
+- **Status:** redone to standard (2,190 words by the generator count, 7 sections, 14 FAQs, 4 diagrams with phone versions, 3 tables, 10 sources, GPU checker). Query evidence used: 'what is gpu 0 and gpu 1' (position 8, answered from Engadget), 'what does gpu stand for', 'gpu explained simply', plus the definition queries; Hindi queries not addressed. Full reads: Intel, TechTarget, Unity (gaps found: GPU versus graphics card, the rendering pipeline, integrated, discrete and cloud, GPU-bound). The tool's caveat row does not prove hardware acceleration (see HANDOFF).
 - **URL:** `/learn/what-is-a-gpu`
 - **Current state:** 2054 words, 8 sections, 1 table(s), 0 diagrams, 12 FAQs, 4 in-text links, no TOC
 - **Mapped keywords:** no Semrush data supplied
