@@ -16,7 +16,7 @@ The same panel markup, ids and script also sit on the homepage, so any change to
 3. **Values.** Values such as PASS or FAIL are translated through `assets/js/i18n/value-translator.js` (English text to key). A value the translator does not know shows in English. A data fix reuses an existing translated value wherever one fits. A genuinely new value (for example reverse DNS "No record", or a real BGP status) is added to the translator **with all 24 translations in the same change**; there is no English-only fallback (owner, 2026-12-07).
 4. **Page text is English only today.** Checked 2026-12-07: the explanation entries and FAQ answers on the panel pages carry no translation keys (FAQ blocks: 0 of 7 and 0 of 4 on pages 1 and 3). Rewriting them cannot break a translation. Translating them is a separate decision for the owner.
 5. **No provider or third-party service names in visible text** (owner, Nov 14). Required credits stay: the MaxMind sentence on About, Methodology and Privacy, and the OpenStreetMap credit on the map.
-6. **Dates.** Do not change a page's modified date or any `lastmod` on a retrofit commit unless the owner says so. Conflict to resolve: DECISIONS 31 says real content rewrites set the real day. The owner's standing instruction (Nov 14) is not to bump dates. Until the owner decides, do not bump.
+6. **Dates.** Follow the repo rule (DECISIONS 31, owner decision 2026-12-05 lifting the earlier no-bump instruction): a real content rewrite sets the page's `modified` to the real day in `docs/data/page-dates.json`, then `apply_dates.py`, `generate-routes.js` and `verify_dates.py` (0 problems). Cosmetic or site-wide changes (styling, scripts, panel behavior) leave dates alone. Never type dates by hand.
 7. **No frequent backend calls.** The Worker's free plan has a daily request limit. Nothing in this plan adds a timer or a per-visit request.
 8. **Nothing is pushed to `main` without the owner's approval of the exact change.** Work goes on a review branch, with a rollback tag before each merge and a live check of `ads.txt` and the AdSense meta tag after it (HANDOFF AdSense rules).
 9. **Show first, build second.** For each page: audit, outline for approval, build, test, show, merge on the owner's word. One page at a time.
@@ -75,7 +75,7 @@ Already done and merged (2026-11 to 12): real Address Block (page 1), the WebRTC
 |---|---|---|---|
 | 1 | `network-route` | Retrofitted and merged 2026-11-21 (`c1c2a38`, `6929721`); labels restored 2026-12-01, nine sentences restored 2026-12-02 | Text refresh after the BGP fix; Address Block is now real |
 | 2 | `network-identity` | Retrofitted and merged 2026-11-23 (`cb0e451`); labels and VPN panel restored | Text refresh: location order, Other Address rows, Data Source |
-| 3 | `vpn-proxy` | Outline written 2026-11-25, nothing built; the outline relies on relabelling and must be reissued | Data fixes in section 5, then outline, then build |
+| 3 | `vpn-proxy` | Retrofitted 2026-12-12 on review branch `page-vpn-proxy` (not merged): template blocks, every row named, text matches the code; backend row fixes on `fix-page3-signals` (not merged) | Merge backend, then frontend, then verify on a phone |
 | 4 | `live-network` | Not started | Audit |
 | 5 | `device` | Not started | Audit; add FAQPage data |
 | 6 | `graphics` | Not started | Audit; add FAQPage data |
@@ -109,7 +109,7 @@ From the Nov 2026 diagnosis and later changes. Each is re-verified in the page's
 
 ## 9. Owner decisions needed
 
-1. Dates on retrofit commits: do not bump (current instruction) or follow DECISIONS 31.
+1. Dates on retrofit commits: decided 2026-12-05, follow DECISIONS 31 (real content rewrite sets the real day).
 2. Fraud and Abuse: both rows stay. Open only whether a free real source exists; otherwise they stay derived and the page says so.
 3. Reverse DNS: is "no record" its own result? If yes, it needs 24 translations in the same change.
 4. BGP: accept the small Network score drop for real data?
