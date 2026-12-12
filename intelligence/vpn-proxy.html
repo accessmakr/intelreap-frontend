@@ -11,7 +11,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
   <title>VPN, Proxy and Routing Panel Explained — IntelReap</title>
-  <meta name="description" content="Live VPN detection, proxy detection, TOR exit node check, datacenter routing, trust score, fraud score, and route classification — your routing exposure explained parameter by parameter.">
+  <meta name="description" content="See how this panel judges your connection: VPN, proxy and Tor checks, timezone and language tests and a trust score, each row marked as listed or derived.">
   <meta name="keywords" content="VPN detection, proxy detection, TOR detection, datacenter routing, trust score, fraud score, IP classification, WebRTC leak, timezone match">
   <meta name="robots" content="index, follow">
   <meta name="author" content="IntelReap">
@@ -22,7 +22,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="VPN, Proxy and Routing Panel Explained — IntelReap">
-  <meta property="og:description" content="Live VPN, proxy, and TOR detection with trust score and route classification, explained in plain English.">
+  <meta property="og:description" content="Live VPN, proxy and Tor checks with a trust score, with every row explained as listed, compared or derived.">
   <meta property="og:url" content="https://intelreap.com/intelligence/vpn-proxy">
   <meta property="og:site_name" content="IntelReap">
   <meta property="og:image" content="https://intelreap.com/assets/images/og-image.png">
@@ -30,7 +30,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VPN, Proxy and Routing Panel Explained — IntelReap">
-  <meta name="twitter:description" content="See whether your VPN is actually working, explained parameter by parameter.">
+  <meta name="twitter:description" content="See how your connection looks to VPN, proxy and Tor checks, explained row by row.">
   <meta name="twitter:image" content="https://intelreap.com/assets/images/og-image.png">
   <meta name="twitter:site" content="@intelreap">
 
@@ -90,7 +90,7 @@
       "description": "A deep dive into VPN detection, proxy detection, TOR identification, trust scoring, and route classification using multi-signal heuristics.",
       "url": "https://intelreap.com/intelligence/vpn-proxy",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-12",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -133,7 +133,7 @@
           "name": "How does IntelReap detect a VPN?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "IntelReap uses multiple signals simultaneously rather than relying on any single check: ASN classification to identify datacenter or VPN provider IP ranges, timezone and language consistency checks, WebRTC IP comparison, and reverse DNS patterns. No method is perfect, but combining signals produces a reliable confidence score."
+            "text": "It checks the network owner's name against a list of about 160 VPN and proxy providers, checks the network's class (datacenter, hosting, CDN or mobile) from a list built from public data, and compares your browser's timezone and language with your IP location. The points from these signals add up to a trust score. It does not test how your traffic behaves, so a VPN that is not on the list can pass."
           }
         },
         {
@@ -141,7 +141,7 @@
           "name": "What is the trust score?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The trust score is a 0-100 composite rating of how consistent and legitimate your connection appears across all measured signals. A high score means signals align as expected for a normal residential or mobile connection. A low score means multiple signals suggest non-residential routing."
+            "text": "The trust score is 100 minus the risk points the checks added, so 100 means nothing was flagged and a lower number means more signals fired. It is a summary of this panel's own checks, not a measure of you. On a mobile network 20 points are taken off the risk total, because carriers share addresses among many customers."
           }
         },
         {
@@ -149,7 +149,7 @@
           "name": "What is a TOR exit node?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "TOR is a privacy network that routes your traffic through multiple relays. The exit node is the final relay whose IP address appears as the source of your connection to any destination website. Exit node IP ranges are publicly listed, which is how they're detected."
+            "text": "Tor is a privacy network that passes your traffic through several relays. The exit node is the last relay, and its IP address is the one websites see. Exit relays are published in a public list, which is how they are detected. This panel's list is refreshed hourly and holds IPv4 addresses only."
           }
         },
         {
@@ -157,7 +157,31 @@
           "name": "Can a VPN be detected even if no DNS or WebRTC leak exists?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Even a correctly configured VPN with no leaks is often identifiable through ASN classification alone, since most VPN providers operate from datacenter IP ranges that are well-documented. The absence of leaks confirms the VPN is working as intended — it doesn't make the IP itself look residential."
+            "text": "Yes, if the provider is recognized. A VPN with no leaks can still be identified by its provider's name or its datacenter network class, since the address itself does not look residential. A VPN the panel does not recognize, such as one you host yourself on a home connection, can pass as an ordinary connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do Fraud Score and Abuse Score mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both come from the same risk total as the trust score. Fraud Score is that total and Abuse Score is 70 percent of it. They are not independent measures, and the panel does not consult an outside abuse database, so they say nothing about what others did from your address."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Reverse DNS Match say No record?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many networks, mobile carriers in particular, do not publish a hostname for customer addresses. No record means none was found and is not a problem. When a hostname exists, the row compares its words with the network owner's name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did the panel not detect my VPN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The panel recognizes VPNs by provider name and network class. A provider that is not on its list, a VPN you run yourself, or one that exits through a home connection can all look like an ordinary connection. A Fail on WebRTC Match or a timezone mismatch can still show that something is routing your traffic elsewhere."
           }
         }
       ]
@@ -208,11 +232,12 @@
       </nav>
 
       <div class="ndic-deepdive-hero">
-        <div class="ndic-deepdive-eyebrow">Deep Dive · Canvas 3</div>
+        <div class="ndic-deepdive-eyebrow">Deep Dive · Panel 3 of 13</div>
         <h1 class="ndic-deepdive-title" data-i18n="canvas3.heading_technical">VPN, Proxy &amp; Routing Intelligence</h1>
         <p class="ndic-deepdive-subtitle" data-i18n="canvas3.heading_plain">Are You Hidden Online?</p>
         <p class="ndic-deepdive-intro">Multi-signal VPN, proxy, and TOR detection with a live trust score — scanned the moment this page loads.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 5 November 2026</div>
+        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel judges whether your connection looks like an ordinary home or mobile one. It checks the network owner against lists of VPN and hosting providers, checks your address against the published list of Tor exit relays, and compares your browser's timezone and language with your IP location. Each row below says whether it is listed, compared or derived.</p>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 12 December 2026</div>
       </div>
 
           <div class="ndic-canvas ndic-canvas-loading" id="canvas-3">
@@ -270,67 +295,58 @@
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Parameter by Parameter</div>
           <h2 class="ndic-explain-title">Understanding Every Signal</h2>
-          <p class="ndic-explain-lead">What each detection signal above actually measures, and why no single check is enough on its own.</p>
+          <p class="ndic-explain-lead">How each row above is produced, and why no single check is enough on its own.</p>
         </div>
-
         <div class="ndic-explain-group">
           <h3 class="ndic-explain-group-title">Detection Signals</h3>
-
           <div class="ndic-explain-item">
-            <h4>VPN Detected, Proxy Detected &amp; TOR Exit Node</h4>
-            <p>Three independent checks. VPN detection looks at whether your ASN belongs to known VPN provider infrastructure. Proxy detection checks for known proxy service IP ranges and behavioral markers. TOR exit node detection cross-references your IP against the publicly maintained list of active TOR exit relays, which is updated frequently. Each is a yes/no result; the combination feeds into the trust score below.</p>
+            <h4>VPN Detected and Proxy Detected</h4>
+            <p>Both come from the network owner's name and from the risk points described under Trust Score. The name is checked against a list of about 160 VPN and proxy providers. A match adds 70 points, and a match with one of 15 major providers adds 80. There is no list of IP ranges and no test of how your traffic behaves. VPN Detected reads yes at 70 points or more and maybe from 35. Proxy Detected reads yes when the name matches and maybe from 50 points. A VPN that is not on the list, or one you run yourself, can pass as an ordinary connection.</p>
           </div>
-
+          <div class="ndic-explain-item">
+            <h4>TOR Exit Node Detected</h4>
+            <p>Your address is checked against the published list of Tor exit relays, the last step of the Tor network. The list is refreshed every hour and holds IPv4 addresses only, so a Tor connection that leaves over IPv6 would not be caught. The result is yes or no, and a yes adds 90 points. It does not look at the network owner's name.</p>
+          </div>
           <div class="ndic-explain-item">
             <h4>Datacenter Routing Detected</h4>
-            <p>A positive here means your connection exits through a datacenter IP range rather than a residential or mobile one. This covers cloud provider IPs (AWS, Azure, GCP and similar), hosting provider ranges, and dedicated VPN server infrastructure. A datacenter flag alone doesn't confirm a VPN is in use — corporate networks and some ISPs legitimately route through datacenters — but it's a strong supporting signal.</p>
+            <p>Yes means your network is classed as a datacenter, hosting company or content delivery network. The class comes first from a list of networks by their ASN number, rebuilt every week from public data, and otherwise from words in the owner's name such as hosting, cloud or datacenter. A yes alone does not mean a VPN, because offices, universities and some ISPs route through datacenters. A hosting match adds 40 points, and a datacenter word in the owner's name can add 30 more.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4>IP Classification &amp; ASN Ownership Type</h4>
-            <p>IP classification is a broader category label — residential, mobile, hosting, or proxy. ASN ownership type narrows it further to the category of organization operating your network. Together these are often enough to determine the likely nature of a connection without any active detection running at all.</p>
+            <h4>IP Classification and ASN Ownership Type</h4>
+            <p>IP Classification is the first label that fits, in this order: TOR, VPN (one of the 15 major providers), Proxy (any other name on the longer list), Datacenter, Mobile, then Residential. Residential is the default when nothing else matched, so it means nothing was flagged, not that home broadband was confirmed. ASN Ownership Type names the kind of organization that runs the network, such as mobile carrier, residential ISP, datacenter, CDN provider, education, government or satellite, or Proxy/VPN for a named provider. It uses the same network class list and the owner's name.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4>Timezone Match &amp; Language Match</h4>
-            <p>These check whether your browser's reported timezone and preferred language are consistent with the country your IP is geolocated to. A mismatch — for example, a timezone set to Europe while the IP resolves to Southeast Asia — is a common signal that a VPN is routing traffic through a different region than the device is actually in. Neither alone is conclusive; both together are meaningful.</p>
+            <h4>Timezone Match and Language Match</h4>
+            <p>Timezone Match compares the timezone your browser reports with the country of your IP, using the standard time zone database, which covers every zone name a browser can report. Language Match compares your browser's base language with the countries where that language is official or widely spoken, for about 750 languages besides English. Only the base language counts, so en-US and en-GB are both English, and English always passes because it is used almost everywhere. A timezone such as UTC names no country, so the row reads Not Applicable and neither passes nor fails. A timezone mismatch adds 20 points and a language mismatch adds 10. Both checks are weak: travelers, expatriates and people with a phone set to a second language fail them without any VPN.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4 data-i18n="canvas3.params.webrtc_match">WebRTC Match</h4>
-            <p>WebRTC is a browser API that can reveal your real local and public IP addresses even when a VPN is active, because it communicates directly rather than through the VPN tunnel. This field checks whether the IP WebRTC reports matches what the VPN is supposed to be presenting. A mismatch here is a WebRTC leak — one of the most common ways VPNs unintentionally expose the real IP they're supposed to be hiding.</p>
+            <h4>WebRTC Match</h4>
+            <p>WebRTC can report your public address directly, around a VPN tunnel. This row runs in your browser and compares the public addresses WebRTC reports with the addresses this site sees for you, your main address and the other one if you have both. An IPv4 address must match exactly, and an IPv6 address is compared on its first 64 bits. Pass means every comparable address matches. Fail means WebRTC reported a different address of the same IP version, which is the pattern of a leak. Inconclusive means there was nothing of the same version to compare. Unknown means WebRTC gave no public address, which many browsers do on purpose. A Fail adds a flag and a Live Feed warning, and it does not change the trust score.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4 data-i18n="canvas3.params.reverse_dns_match">Reverse DNS Match</h4>
-            <p>Checks whether the hostname that reverse-resolves from your IP is consistent with your stated ISP or network type. VPN servers often have reverse DNS entries that reveal the provider's infrastructure naming, even when the IP itself is designed to look residential.</p>
+            <h4>Reverse DNS Match</h4>
+            <p>Looks up the hostname registered for your address and compares its words with the network owner's name. The row reads Matches, Does not match, No record, or Not Checked when the lookup failed or timed out. It is informational and adds no points. Mobile networks usually publish no hostname, so No record is the common result there. Large companies sometimes use infrastructure domains that look nothing like their name, so Does not match on its own is not a finding.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4>Fraud Score &amp; Abuse Score</h4>
-            <p>Both are derived from historical reports associated with this IP range — spam, credential-stuffing attacks, scraping, and similar abuse patterns. These scores don't reflect anything about you personally; they reflect how the IP range you're connecting from has been used by others who've connected through the same infrastructure previously. VPN and proxy IPs tend to have elevated scores because they're shared across many users with varying intentions.</p>
+            <h4>Fraud Score and Abuse Score</h4>
+            <p>Both are derived from the same risk total that sets the trust score. Fraud Score is that total on a 0 to 100 scale, and Abuse Score is 70 percent of it. They are not independent measures, and no outside reputation or abuse database is consulted, so neither says anything about what other people did from your address. They show how the signals above add up.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4 data-i18n="canvas3.params.bot_detected">Bot Detected</h4>
-            <p>Flags whether the connection itself has characteristics consistent with automated rather than human browsing. This is a network-level check, distinct from the browser-level bot detection on the Fingerprinting panel — both can independently signal automation even if the other doesn't.</p>
+            <h4>Bot Detected</h4>
+            <p>A check on the request your browser made to this site's backend: its user agent, the page it came from and the headers it sent. It is separate from the browser-level checks on the Fingerprinting panel. Requests that look clearly automated are refused before any result is produced, so a yes means flagged but let through. Using a VPN does not make this yes, and it adds no points.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4 data-i18n="canvas3.params.trust_score">Trust Score</h4>
-            <p>A 0–100 composite of all signals above. 100 means every signal is consistent with a normal residential or mobile connection. Lower scores reflect the number and strength of signals suggesting non-residential routing — the gauge bar's color moves from green through amber to red as confidence in non-standard routing grows.</p>
+            <h4>Trust Score</h4>
+            <p>100 minus the risk total. Risk points are 70 for a VPN or proxy name, 40 for hosting, 30 for a datacenter word in the owner's name, 80 for one of the 15 major VPN providers, 90 for a Tor exit, 20 for a timezone mismatch and 10 for a language mismatch. On a mobile network 20 points are taken off, because carriers share addresses among many customers. The total is capped at 100. The bar shows the risk total, and turns amber at 30 and red at 60. The score in the panel's header is a separate privacy score: 60 percent of the trust score, plus 20, 10 or 0 for a Clean, Suspect or High Risk route, plus 10 for each of timezone and language that passes (minus 5 for each that fails), minus 20 for Tor, kept between 0 and 100.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4>Route Classification &amp; Detection Flags</h4>
-            <p>Route classification is the final summary label — Residential, Mobile, Datacenter, VPN, Proxy, or TOR. Detection flags lists every individual signal that fired during analysis, so you can see exactly which checks contributed to the classification rather than just accepting the final label.</p>
+            <h4>Route Classification and Detection Flags</h4>
+            <p>Route Classification is Clean below 35 risk points, Suspect from 35 to 69 and High Risk from 70. Detection Flags lists each signal that fired, in plain words, including the WebRTC flag when it applies, so you can see what produced the label. With no signal it reads None detected.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4>Detection Source, Confidence &amp; Paid API Consulted</h4>
-            <p>Detection source names which data layer produced the primary classification. Confidence reflects how many independent signals agreed. Paid API consulted tells you whether the richer, lower-latency commercial lookup was used or whether the free-tier fallback applied — which matters for how much weight to give the fraud and abuse scores specifically.</p>
+            <h4>Primary Detection Source, Detection Confidence and Paid API Consulted</h4>
+            <p>Primary Detection Source names what produced the verdict, which is the built-in engine unless an optional lookup was used. Detection Confidence is high when a list or class match decided the verdict: the Tor list, a named provider, or a datacenter, CDN or mobile network class. It is medium when nothing matched and the verdict is only the absence of signals, and low when the network owner is unknown. A clean result with high confidence means your network is a recognized kind. Paid API Consulted reads No whenever only the built-in engine ran. The engine can consult an optional commercial lookup, but only for suspicious results and only if one is set up, and then its own fraud and abuse figures replace the derived ones.</p>
           </div>
-
         </div>
       </section>
 
@@ -341,14 +357,45 @@
           <h2 class="ndic-explain-title">Why No VPN Detection Is Ever Certain</h2>
         </div>
         <div class="ndic-explain-item">
-          <h4>The same IP can be residential and a VPN exit simultaneously</h4>
-          <p>Residential proxy services route traffic through real home broadband connections, which means the ASN, IP type, and geolocation all look completely legitimate — because they are. These are among the hardest connections to classify correctly, since none of the infrastructure-based signals fire. The timezone, language, and WebRTC consistency checks are often the only available signals in these cases.</p>
+          <h4>Residential proxies look like ordinary homes</h4>
+          <p>Residential proxy services route traffic through real home connections, so the owner, class and location all look legitimate, because they are. None of the list-based checks fire. The timezone, language and WebRTC checks are often the only signals left, and they are weak.</p>
         </div>
         <div class="ndic-explain-item">
-          <h4>A low trust score doesn't mean you're doing something wrong</h4>
-          <p>Corporate networks, university connections, satellite internet, and some mobile carriers all legitimately route through datacenter infrastructure. A trust score of 40 on an office network is expected and normal — it just reflects what the infrastructure looks like from the outside, not anything about the user's intent.</p>
+          <h4>A VPN can pass this panel</h4>
+          <p>The panel recognizes a VPN by its provider's name or its network class. A small provider that is not on the list passes unless it runs from a datacenter network, which still shows as Datacenter. A VPN you run on your own home connection looks like any home connection.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>A low trust score does not mean you are doing something wrong</h4>
+          <p>Offices, universities, satellite links and some carriers route through datacenter infrastructure. A network flagged as hosting scores 60 or lower. That reflects how the network looks from outside, not anything about you.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>Why a mobile connection usually scores clean</h4>
+          <p>Carriers put many customers behind shared addresses and regional gateways, so a different city or timezone is common and means little. The engine takes 20 points off on a mobile network. A timezone mismatch on mobile data therefore usually leaves the trust score at 100, while the header score still drops, for example from 100 to 85.</p>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Worked Examples</div>
+<h2 class="ndic-explain-title">What Typical Results Look Like</h2>
+<p class="ndic-explain-lead">Values produced by running the detection engine on sample networks. The browser timezone is set to Lagos for the VPN and Tor columns, which is a mismatch there. The header score follows the formula under Trust Score.</p>
+</div>
+<div class="ndic-compare-wrap"><table class="ndic-compare-table">
+<thead><tr><th scope="col">Reading</th><th scope="col">Mobile, signals agree</th><th scope="col">Cloud host</th><th scope="col">Named VPN provider</th><th scope="col">Tor exit relay</th></tr></thead>
+<tbody>
+<tr><th scope="row">VPN</th><td>No</td><td>Maybe</td><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">Proxy</th><td>No</td><td>No</td><td>Yes</td><td>Maybe</td></tr>
+<tr><th scope="row">Tor exit</th><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Datacenter</th><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">ASN type</th><td>Mobile Carrier</td><td>Datacenter</td><td>Proxy/VPN</td><td>Varies</td></tr>
+<tr><th scope="row">Timezone</th><td>Pass</td><td>Pass</td><td>Fail</td><td>Fail</td></tr>
+<tr><th scope="row">Fraud / Abuse</th><td>0 / 0</td><td>40 / 28</td><td>100 / 70</td><td>100 / 70</td></tr>
+<tr><th scope="row">Trust</th><td>100</td><td>60</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Route</th><td>Clean</td><td>Suspect</td><td>High Risk</td><td>High Risk</td></tr>
+<tr><th scope="row">Confidence</th><td>High</td><td>High</td><td>High</td><td>High</td></tr>
+<tr><th scope="row">Header score</th><td>100</td><td>66</td><td>5</td><td>0</td></tr>
+</tbody></table></div>
+</section>
 
       <!-- ═══ PAGE FAQ ═══ -->
       <section class="ndic-faq-section">
@@ -357,13 +404,12 @@
           <h2 class="ndic-faq-section-title">VPN &amp; Proxy Detection — Frequently Asked Questions</h2>
         </div>
         <div class="ndic-faq-list">
-
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
               <span>How does IntelReap detect a VPN?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">IntelReap uses multiple signals simultaneously: ASN classification to identify datacenter or VPN provider IP ranges, timezone and language consistency checks, WebRTC IP comparison, and reverse DNS patterns. No method is perfect, but combining signals produces a reliable confidence score.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It checks the network owner's name against a list of about 160 VPN and proxy providers, checks the network's class (datacenter, hosting, CDN or mobile) from a list built from public data, and compares your browser's timezone and language with your IP location. The points from these signals add up to a trust score. It does not test how your traffic behaves, so a VPN that is not on the list can pass.</div></div>
           </div>
 
           <div class="ndic-faq-item">
@@ -371,7 +417,7 @@
               <span>What is the trust score?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The trust score is a 0–100 composite rating of how consistent and legitimate your connection appears across all measured signals. A high score means signals align as expected for a normal residential or mobile connection. A low score means multiple signals suggest non-residential routing.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The trust score is 100 minus the risk points the checks added, so 100 means nothing was flagged and a lower number means more signals fired. It is a summary of this panel's own checks, not a measure of you. On a mobile network 20 points are taken off the risk total, because carriers share addresses among many customers.</div></div>
           </div>
 
           <div class="ndic-faq-item">
@@ -379,7 +425,7 @@
               <span>What is a TOR exit node?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">TOR is a privacy network that routes your traffic through multiple relays. The exit node is the final relay whose IP address appears as the source of your connection to any destination website. Exit node IP ranges are publicly listed, which is how they're detected.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Tor is a privacy network that passes your traffic through several relays. The exit node is the last relay, and its IP address is the one websites see. Exit relays are published in a public list, which is how they are detected. This panel's list is refreshed hourly and holds IPv4 addresses only.</div></div>
           </div>
 
           <div class="ndic-faq-item">
@@ -387,9 +433,32 @@
               <span>Can a VPN be detected even if no DNS or WebRTC leak exists?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Yes. Even a correctly configured VPN with no leaks is often identifiable through ASN classification alone, since most VPN providers operate from datacenter IP ranges that are well-documented. The absence of leaks confirms the VPN is working as intended — it doesn't make the IP itself look residential.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Yes, if the provider is recognized. A VPN with no leaks can still be identified by its provider's name or its datacenter network class, since the address itself does not look residential. A VPN the panel does not recognize, such as one you host yourself on a home connection, can pass as an ordinary connection.</div></div>
           </div>
 
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What do Fraud Score and Abuse Score mean?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Both come from the same risk total as the trust score. Fraud Score is that total and Abuse Score is 70 percent of it. They are not independent measures, and the panel does not consult an outside abuse database, so they say nothing about what others did from your address.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does Reverse DNS Match say No record?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Many networks, mobile carriers in particular, do not publish a hostname for customer addresses. No record means none was found and is not a problem. When a hostname exists, the row compares its words with the network owner's name.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why did the panel not detect my VPN?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The panel recognizes VPNs by provider name and network class. A provider that is not on its list, a VPN you run yourself, or one that exits through a home connection can all look like an ordinary connection. A Fail on WebRTC Match or a timezone mismatch can still show that something is routing your traffic elsewhere.</div></div>
+          </div>
         </div>
       </section>
 
@@ -399,18 +468,41 @@
         <div class="ndic-citation-list">
           <div class="ndic-citation-item">
             <span class="ndic-citation-num">01</span>
-            <span class="ndic-citation-link">Global IP geolocation and ASN reference databases</span>
+            <span class="ndic-citation-link">A list of networks by ASN number, rebuilt weekly from public data, and the network owner's published name</span>
           </div>
           <div class="ndic-citation-item">
             <span class="ndic-citation-num">02</span>
-            <span class="ndic-citation-link">Publicly maintained TOR exit node relay lists</span>
+            <span class="ndic-citation-link">The published list of Tor exit relays</span>
           </div>
           <div class="ndic-citation-item">
             <span class="ndic-citation-num">03</span>
             <span class="ndic-citation-link">W3C WebRTC specification and IP exposure research</span>
           </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">04</span>
+            <span class="ndic-citation-link">Standard tables of which countries use which language, and of time zones by country</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">05</span>
+            <span class="ndic-citation-link">IntelReap's own lists of VPN, proxy and hosting provider names</span>
+          </div>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Keep Exploring</div>
+<h2 class="ndic-explain-title">Related reading</h2>
+</div>
+<ul class="ndic-related-list">
+<li><a href="/learn/webrtc-leak-test-and-shield">WebRTC leak test and how to shield your address</a></li>
+<li><a href="/learn/how-to-protect-your-privacy-online">How to protect your privacy online</a></li>
+<li><a href="/learn/what-is-a-vpn-concentrator">What a VPN concentrator is</a></li>
+<li><a href="/intelligence/network-route">Network Route panel: which network carries your connection</a></li>
+<li><a href="/intelligence/network-identity">Network Identity panel: who you appear to be on the internet</a></li>
+<li><a href="/intelligence/fingerprinting">Fingerprinting panel: how easily you can be tracked</a></li>
+</ul>
+</section>
 
       <div id="dynamic-internal-links"></div>
 
