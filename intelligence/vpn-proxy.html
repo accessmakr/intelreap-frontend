@@ -317,7 +317,7 @@
           </div>
           <div class="ndic-explain-item">
             <h4>Timezone Match and Language Match</h4>
-            <p>Timezone Match compares the timezone your browser reports with the country of your IP, using a table of about 90 time zones. Language Match compares your browser's base language with the countries where that language is official or widely spoken, for 23 languages besides English. Only the base language counts, so en-US and en-GB are both English, and English always passes because it is used almost everywhere. When the timezone or language is not in the table, the row reads Unknown and not Pass. A timezone mismatch adds 20 points and a language mismatch adds 10. Both checks are weak: travelers, expatriates and people with a phone set to a second language fail them without any VPN.</p>
+            <p>Timezone Match compares the timezone your browser reports with the country of your IP, using the standard time zone database, which covers every zone name a browser can report. Language Match compares your browser's base language with the countries where that language is official or widely spoken, for about 750 languages besides English. Only the base language counts, so en-US and en-GB are both English, and English always passes because it is used almost everywhere. A timezone such as UTC names no country, so the row reads Not Applicable and neither passes nor fails. A timezone mismatch adds 20 points and a language mismatch adds 10. Both checks are weak: travelers, expatriates and people with a phone set to a second language fail them without any VPN.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>WebRTC Match</h4>
