@@ -61,18 +61,18 @@ def types_tall():
     s+=mt(180,y+12,['A hybrid laptop pairs an integrated','GPU with a discrete one.'],12.5)
     return mk('360 %d'%(y+56),s,L3,True)
 # ---- 4 where to find it
-L4='Where to look: Task Manager or Display settings on Windows, System Settings, General, About or System Report on a Mac, and the checker on this page for what your browser sees'
-F4=[('Windows',['Task Manager,','Performance, GPU']),('Mac',['System Settings,','General, About']),('Your browser',['The checker on','this page'])]
+L4='Where to look: Task Manager or Display settings on Windows, System Settings, General, About or System Report on a Mac, Settings, About phone on a phone, and the checker on this page for what your browser sees'
+F4=[('Windows',['Task Manager,','Performance, GPU']),('Mac',['System Settings,','General, About']),('Phone',['Settings, About,','then a model lookup']),('Your browser',['The checker on','this page'])]
 def find_wide():
     s=DEFS
     for i,(n,c) in enumerate(F4):
-        x=8+i*211; s+=rb(x,10,190,44,[n],acc=(i==2),sz=13)+mt(x+95,80,c,11.5,'middle',0.88)
+        x=8+i*158; s+=rb(x,10,148,44,[n],acc=(i==3),sz=13)+mt(x+74,80,c,11.5,'middle',0.88)
     s+=tx(320,148,'Each shows the GPU from a different angle.',12)
     return mk('640 162',s,L4)
 def find_tall():
     s=DEFS; y=8
     for i,(n,c) in enumerate(F4):
-        s+=rb(20,y,320,60,[n,' '.join(c)],acc=(i==2),sz=13); y+=72
+        s+=rb(20,y,320,60,[n,' '.join(c)],acc=(i==3),sz=13); y+=72
     s+=mt(180,y+10,['Each shows the GPU from a','different angle.'],12.5)
     return mk('360 %d'%(y+50),s,L4,True)
 WIDE=[cg_wide(),pipe_wide(),types_wide(),find_wide()]
