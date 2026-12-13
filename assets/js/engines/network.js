@@ -242,9 +242,21 @@ const NetworkEngine = (() => {
   let lastTickAt = 0
   let monitoringStartedAt = 0
 
+  let warmedUp = false
+
   const tick = async () => {
     lastTickAt = Date.now()
     const connData = readConnectionAPI()
+
+    // The first request to a host also pays for opening the connection
+    // (DNS and TLS), which is not the latency of the connection itself.
+    // One request is made and not counted, so the first counted reading
+    // is a fair one and does not inflate Peak, Jitter or the loss estimate.
+    if (!warmedUp) {
+      warmedUp = true
+      try { await measureRTT() } catch (e) { /* the real reading follows */ }
+    }
+
 
     // Measure current RTT
     const currentRtt = await measureRTT()
@@ -538,7 +550,13 @@ const NetworkEngine = (() => {
     const bandwidth = connData.downlink ||
       estimateBandwidth()
 
-    // Initial RTT measurement
+    // Initial RTT measurement. The first request to a host also pays
+    // for opening the connection (DNS and TLS), which is not the latency
+    // of the connection itself, so one request is made first and not
+    // counted. Without it the first reading inflates Peak, Jitter, the
+    // loss estimate and Stability for the whole window.
+    try { await measureRTT() } catch (e) { /* the real reading follows */ }
+    warmedUp = true
     const currentRtt = await measureRTT()
 
     if (currentRtt !== null) {

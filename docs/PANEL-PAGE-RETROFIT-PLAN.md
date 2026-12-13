@@ -28,7 +28,7 @@ The same panel markup, ids and script also sit on the homepage, so any change to
 | 1 | Hero eyebrow | "Deep dive · Panel N of 13"; title unchanged |
 | 2 | At a glance | One short paragraph under the hero (about 55 words): what the panel measures and the main limit. Plain claim, no hedging stack |
 | 3 | Understanding Every Signal | One entry per row or row group. **Every row label appears by name** (coverage test). Each entry says how the value is produced: measured in the browser, looked up, classified, or derived. Conditional rows are explained too |
-| 4 | Short subsections (1 to 3) | Only what the reader needs: why a value changes between visits, what the panel cannot tell you. Keep each under about 120 words |
+| 4 | `live-network` | Retrofitted 2026-12-12 on review branch `page-live-network` (not merged): template blocks, every row explained from the code. Code fixes in the same branch: the first latency reading no longer includes connection setup (one uncounted warm-up request), the Stability Index measures variation against at least 50 ms, and the panel header now shows a score from this panel's own readings instead of repeating panel 1's route score | Merge, then verify on a phone |
 | 5 | Worked examples table | Only where a table teaches (points, ranges, typical results). Every number follows the real formula in the code |
 | 6 | FAQ | 4 existing questions corrected, 3 added (about 7). The FAQPage structured data matches the visible text exactly. Pages without FAQPage data (Device, Graphics, Security, Capability) get it |
 | 7 | Related reading | 3 articles and 3 panels. About 5 body links on the page in total |
