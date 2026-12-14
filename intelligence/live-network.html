@@ -11,7 +11,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
   <title>Live Network Monitor Explained — IntelReap</title>
-  <meta name="description" content="Real-time latency, bandwidth, stability index, packet loss estimate, jitter, and connection quality — your live network performance explained parameter by parameter.">
+  <meta name="description" content="See how this panel times your connection: latency, jitter, stability, a loss estimate and bandwidth, with each row marked as measured or estimated.">
   <meta name="keywords" content="live network monitor, latency test, bandwidth test, ping test, jitter, packet loss, stability index, connection quality, network information API">
   <meta name="robots" content="index, follow">
   <meta name="author" content="IntelReap">
@@ -22,7 +22,7 @@
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Live Network Monitor Explained — IntelReap">
-  <meta property="og:description" content="Real-time latency, bandwidth, jitter, and connection quality, explained in plain English.">
+  <meta property="og:description" content="Live latency, jitter and stability readings with every row explained as measured or estimated.">
   <meta property="og:url" content="https://intelreap.com/intelligence/live-network">
   <meta property="og:site_name" content="IntelReap">
   <meta property="og:image" content="https://intelreap.com/assets/images/og-image.png">
@@ -30,7 +30,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Live Network Monitor Explained — IntelReap">
-  <meta name="twitter:description" content="See your real-time connection performance, explained parameter by parameter.">
+  <meta name="twitter:description" content="See how your connection responds over time, explained row by row.">
   <meta name="twitter:image" content="https://intelreap.com/assets/images/og-image.png">
   <meta name="twitter:site" content="@intelreap">
 
@@ -89,7 +89,7 @@
       "description": "A deep dive into real-time latency, bandwidth estimation, stability index, jitter, packet loss, and connection quality scoring.",
       "url": "https://intelreap.com/intelligence/live-network",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-12",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -132,7 +132,7 @@
           "name": "What is latency and why does it matter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Latency is the time in milliseconds it takes for a request to travel from your device to a server and back. Low latency means fast, responsive connections for real-time activities like gaming and video calls. High latency makes everything feel sluggish even when your bandwidth is high."
+            "text": "Latency is the time in milliseconds for a small request to travel from your device to a server and back. Low latency makes real-time activities such as gaming and video calls feel responsive. High latency makes everything feel sluggish even when your bandwidth is high."
           }
         },
         {
@@ -140,7 +140,7 @@
           "name": "What is jitter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Jitter is the variation in latency between consecutive requests. A consistent latency of 60ms is much better for real-time use than latency that swings between 20ms and 200ms, even if the average is similar. High jitter causes choppy video calls, audio dropouts, and unpredictable gaming performance."
+            "text": "Jitter is the variation in latency between consecutive requests. A steady 60 ms is much better for real-time use than latency that swings between 20 and 200 ms, even if the averages are similar. High jitter causes choppy video, audio dropouts and unpredictable gaming."
           }
         },
         {
@@ -148,7 +148,7 @@
           "name": "What does the stability index measure?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Stability index is a 0-100 score combining latency consistency, jitter level, and the absence of connection resets over the monitoring window. A high stability index means your connection quality has been consistent, not just fast at one moment."
+            "text": "It is 100 minus how much the latency readings vary, as a percentage of their average, which is never taken as less than 50 ms. A high value means your latency has been consistent over the window, not just fast at one moment. It is sensitive to a single very slow reading, and it shows 100 until there are at least two readings."
           }
         },
         {
@@ -156,7 +156,31 @@
           "name": "Why does the Network Information API sometimes show no data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Network Information API is a browser feature that reports connection type and estimated bandwidth. It's well-supported in Chrome and Android browsers but not implemented in Safari or Firefox, which explains why those fields show as unavailable on those platforms."
+            "text": "That API is a browser feature that reports connection type and estimated bandwidth. Chromium-based browsers provide it, and Safari and Firefox do not, so Effective Connection Type shows a dash there and Bandwidth falls back to a rough estimate. Even where it exists, Chromium never reports bandwidth above 10 Mbps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the packet loss estimate real?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it is an estimate. Browsers cannot see individual packets, and a lost packet is resent without the page noticing. The panel looks for readings that are much slower than average, which is a symptom of stalls and not a count of lost packets."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this a speed test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A speed test downloads a large amount of data to measure throughput, and this panel does not. It times small requests, so it shows responsiveness. Its bandwidth figure is the browser's own estimate or a rough one from files already on the page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the panel update less often after a few minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It takes a reading every 3 seconds for the first 3 minutes so the charts and averages fill quickly, then one every 10 minutes while the tab stays open. This keeps the load on your connection and on the site low. A connection change or coming back online triggers an immediate reading."
           }
         }
       ]
@@ -207,11 +231,12 @@
       </nav>
 
       <div class="ndic-deepdive-hero">
-        <div class="ndic-deepdive-eyebrow">Deep Dive · Canvas 4</div>
+        <div class="ndic-deepdive-eyebrow">Deep Dive · Panel 4 of 13</div>
         <h1 class="ndic-deepdive-title" data-i18n="canvas4.heading_technical">Live Network Monitor</h1>
         <p class="ndic-deepdive-subtitle" data-i18n="canvas4.heading_plain">How Fast Is Your Connection?</p>
-        <p class="ndic-deepdive-intro">Real-time latency, bandwidth, jitter, and stability — updated continuously from the moment this page loads.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 5 November 2026</div>
+        <p class="ndic-deepdive-intro">Latency, jitter, stability and bandwidth readings, taken every 3 seconds for the first 3 minutes of your visit and then every 10 minutes.</p>
+        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel times small requests from your browser to a public test address and works out latency, jitter, stability and a loss estimate from them. Bandwidth and connection type come from the browser itself, and only Chromium-based browsers provide them. It takes a reading every 3 seconds for the first 3 minutes of a visit, then one every 10 minutes while the tab is open.</p>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 12 December 2026</div>
       </div>
 
           <div class="ndic-canvas ndic-canvas-loading" id="canvas-4">
@@ -260,58 +285,62 @@
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Parameter by Parameter</div>
           <h2 class="ndic-explain-title">Understanding Every Signal</h2>
-          <p class="ndic-explain-lead">What each measurement above actually means, and why the combination matters more than any single number.</p>
+          <p class="ndic-explain-lead">How each row above is produced, and which readings are measured and which are estimated.</p>
         </div>
-
         <div class="ndic-explain-group">
           <h3 class="ndic-explain-group-title">Latency</h3>
-
           <div class="ndic-explain-item">
-            <h4>Current, Average, Peak &amp; Lowest Latency</h4>
-            <p>Latency is the round-trip time in milliseconds between your device and IntelReap's server. Current is the most recent measurement. Average smooths across the monitoring window to filter out momentary spikes. Peak is the worst single measurement seen — important for understanding worst-case conditions during a session. Lowest shows how fast your connection can actually be when conditions are ideal.</p>
+            <h4>Current Latency, Average Latency, Peak Latency and Lowest Latency</h4>
+            <p>Each reading is the time, in milliseconds, for a small request from your browser to a public test address on a large global network and back. It is not a ping to IntelReap's own server and not the speed to any particular website. It shows how responsive your connection is to a nearby, well-connected server. Current is the latest reading, Average is the mean of the readings in the window, Peak is the slowest and Lowest the fastest. The window holds the last 60 readings, which is the first 3 minutes of a visit. The first request to any address also pays for opening the connection, so one request is made first and not counted. Colors follow the latency: up to 50 ms is excellent, up to 100 good, up to 200 fair, up to 400 poor and slower is critical.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4 data-i18n="canvas4.params.jitter_estimate">Jitter Estimate</h4>
-            <p>Jitter is the variation in latency between consecutive requests. A steady 80ms connection is dramatically better for voice and video than one oscillating between 20ms and 200ms. The jitter estimate compares consecutive measurements against the session average — high jitter here explains choppy calls or audio dropouts even when average latency looks acceptable.</p>
+            <h4>Jitter Estimate</h4>
+            <p>The average difference, in milliseconds, between each reading and the one before it. A steady 80 ms connection has low jitter, and one that swings between 20 and 200 ms has high jitter, even if the averages match. It needs two readings and shows 0 until then. High jitter explains choppy calls and audio dropouts better than average latency does.</p>
           </div>
         </div>
-
         <div class="ndic-explain-group">
           <h3 class="ndic-explain-group-title">Bandwidth &amp; Connection Type</h3>
-
           <div class="ndic-explain-item">
-            <h4>Bandwidth &amp; Effective Connection Type</h4>
-            <p>Bandwidth is reported by the browser's Network Information API — an estimated downstream throughput, not a full speed test. Effective connection type (4g, 3g, 2g, slow-2g) is the browser's own classification of the connection quality. Both are unavailable on Safari and Firefox, which don't implement this API — those platforms correctly show "—" rather than a fabricated value.</p>
+            <h4>Bandwidth</h4>
+            <p>In Chromium-based browsers (Chrome, Edge, Opera, Samsung Internet) this is the browser's own estimate of recent download throughput, rounded to 25 kilobits per second and never reported above 10 Mbps, so a fast connection shows as 10 Mbps. In other browsers there is no such value, so the panel estimates it from how long larger files on this page took to load. That time includes waiting before the transfer starts, so it can read low. Neither figure is a speed test.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4 data-i18n="canvas4.params.save_data">Data Saver Mode</h4>
-            <p>Indicates whether the user has enabled data saver in their browser or operating system. When active, the browser may signal to servers that lower-bandwidth responses are preferred. Reported as-is from the Network Information API — only meaningful on platforms that expose it.</p>
+            <h4>Effective Connection Type</h4>
+            <p>The browser's own label, one of 4g, 3g, 2g or slow-2g, chosen from recently measured latency and throughput. It is not the radio technology. A fast Wi-Fi link and a 5G phone both report 4g, which is the top label. Only Chromium-based browsers provide it, and elsewhere the row shows a dash.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Data Saver Mode</h4>
+            <p>On or Off, from the browser's data-saver setting. When it is on, sites may be asked to send lighter responses. Browsers without the setting report Off.</p>
           </div>
         </div>
-
         <div class="ndic-explain-group">
           <h3 class="ndic-explain-group-title">Stability &amp; Quality</h3>
-
           <div class="ndic-explain-item">
-            <h4>Stability Index &amp; Packet Loss Estimate</h4>
-            <p>Stability index is a 0–100 score combining latency consistency, jitter level, and the absence of failed requests over the monitoring window. Packet loss estimate is inferred from failed or timed-out pings within that same window — browsers can't read raw packet-level data, so this is always an approximation based on observable failures rather than a direct measurement.</p>
+            <h4>Stability Index</h4>
+            <p>100 minus how much the readings vary, as a percentage of their average (the standard deviation divided by the mean), kept between 0 and 100. The average used is never below 50 ms, so a few milliseconds of wobble on a very fast connection does not count as instability. A steady connection scores in the 90s. The measure is sensitive to a single stall: one very slow reading in an otherwise steady window pulls it down sharply, as the example below shows. With fewer than two readings it shows 100 by default.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4 data-i18n="canvas4.params.quality_rating">Connection Quality</h4>
-            <p>A plain-English label — Excellent, Good, Fair, Poor — derived from combining latency, jitter, and stability into one human-readable verdict. Useful as a quick summary when the raw numbers are being interpreted by someone unfamiliar with what specific latency values mean in practice.</p>
+            <h4>Packet Loss Estimate</h4>
+            <p>Not a packet count. A browser request that loses a packet is retransmitted without the page seeing it, so this row can only look for symptoms. It takes the share of readings slower than three times the window's average, halves it, and shows the result with a ~, from five readings on. It reads 0 on most connections, and one stall in a short window can produce several percent, for example about 10 when one reading in five is slow. Treat it as a hint of occasional stalls.</p>
           </div>
-
           <div class="ndic-explain-item">
-            <h4>Session Uptime &amp; Connection Changes</h4>
-            <p>Session uptime counts how long continuous monitoring has been running since this page loaded. Connection changes counts how many times the Network Information API detected a network type change during that window — useful for identifying unstable connections that are alternating between Wi-Fi and mobile data, or dropping and reconnecting.</p>
+            <h4>Connection Quality</h4>
+            <p>Excellent, Good, Fair or Poor. In Chromium-based browsers it follows the connection type: 4g is Excellent when the latest latency is under 100 ms, Good under 200 ms and Fair above, 3g is Fair, and 2g and slow-2g are Poor. Other browsers combine the latest latency with the bandwidth estimate. It uses the latest reading, not the average, and it ignores jitter and stability, so a variable connection can still read Excellent.</p>
           </div>
-
+          <div class="ndic-explain-item">
+            <h4>Session Uptime and Connection Changes</h4>
+            <p>Session Uptime counts the seconds since the page loaded, using a timer on the page, so it can lag when the browser slows a background tab. Connection Changes counts how often the connection type the browser reports, such as 4g to 3g, differed from the last reading. Browsers re-estimate that type often, so a count above zero does not always mean you switched networks. It stays at zero where the browser reports no type.</p>
+          </div>
           <div class="ndic-explain-item">
             <h4>Network API Status</h4>
-            <p>Confirms whether the browser's Network Information API is available on your platform. Safari and Firefox do not implement it, which is why bandwidth and effective connection type show as "—" there — this field makes that explicit rather than leaving those gaps unexplained.</p>
+            <p>Available when the browser reports a connection type, and Not Available when it does not. Bandwidth, Effective Connection Type and Connection Changes depend on it, so this row explains why those can be blank. Safari and Firefox do not provide it.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">Header Score and Charts</h3>
+          <div class="ndic-explain-item">
+            <h4>The score in the panel header</h4>
+            <p>It comes from this panel's own readings. Average latency gives 100 up to 50 ms, 80 up to 100 ms, 60 up to 200 ms, 40 up to 400 ms and 20 above. From five readings on, the score is 60 percent latency and 40 percent stability index, and with fewer readings it is the latency alone. It used to repeat the Network Route score from panel 1, which says nothing about speed. The three charts show latency, bandwidth and stability over the readings in the window.</p>
           </div>
         </div>
       </section>
@@ -323,13 +352,42 @@
         </div>
         <div class="ndic-explain-item">
           <h4>Latency matters more than bandwidth for most real-time use</h4>
-          <p>A 1Gbps connection with 300ms latency will feel worse for video calls and remote work than a 50Mbps connection with 20ms latency. Bandwidth determines how fast large files transfer; latency determines how responsive every interaction feels. Most people optimize for bandwidth and ignore latency, but for day-to-day internet use the latency number is the one that drives experience.</p>
+          <p>A 1 Gbps connection with 300 ms latency feels worse for video calls and remote work than a 50 Mbps connection with 20 ms latency. Bandwidth decides how fast large files move, and latency decides how responsive every interaction feels.</p>
         </div>
         <div class="ndic-explain-item">
-          <h4>This panel updates in real time</h4>
-          <p>Unlike the other intelligence panels that run once on load, the Live Network Monitor continues measuring throughout your session. Latency charts update every few seconds, and the stability index accumulates data over time — meaning values seen after 5 minutes of monitoring are more representative than what shows immediately on page load.</p>
+          <h4>How often the panel measures</h4>
+          <p>It takes a reading every 3 seconds for the first 3 minutes, which fills the 60-reading window, then one every 10 minutes. It pauses while the tab is hidden and does not make up missed readings when you return. A reading is also taken at once when the browser reports a connection change or the connection comes back online. This keeps the load on your connection and on the site low.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>One stall can swing the numbers</h4>
+          <p>Stability, jitter, the average and the header score all react strongly to one very slow reading. That is correct for a connection that really stalled, and it is why the examples include a case with a single 900 ms reading. Give the panel a minute or two of readings before trusting its stability figures.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>What this panel cannot tell you</h4>
+          <p>It does not measure speed to a particular website or game server, true download or upload speed, real packet loss, or whether you are on Wi-Fi, 4G or 5G. It shows how your browser's requests to a nearby public address behave over the time you keep the page open.</p>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Worked Examples</div>
+<h2 class="ndic-explain-title">What Typical Results Look Like</h2>
+<p class="ndic-explain-lead">Twelve sample readings in each column, run through the panel's own formulas. Connection Quality is for a Chromium browser reporting 4g.</p>
+</div>
+<div class="ndic-compare-wrap"><table class="ndic-compare-table">
+<thead><tr><th scope="col">Reading</th><th scope="col">Steady Wi-Fi</th><th scope="col">Mobile, variable</th><th scope="col">Congested</th><th scope="col">One 900 ms stall</th></tr></thead>
+<tbody>
+<tr><th scope="row">Current</th><td>23 ms</td><td>85 ms</td><td>220 ms</td><td>23 ms</td></tr>
+<tr><th scope="row">Average</th><td>23 ms</td><td>88 ms</td><td>235 ms</td><td>96 ms</td></tr>
+<tr><th scope="row">Peak</th><td>25 ms</td><td>140 ms</td><td>400 ms</td><td>900 ms</td></tr>
+<tr><th scope="row">Lowest</th><td>21 ms</td><td>60 ms</td><td>150 ms</td><td>21 ms</td></tr>
+<tr><th scope="row">Jitter</th><td>2 ms</td><td>37 ms</td><td>107 ms</td><td>161 ms</td></tr>
+<tr><th scope="row">Stability</th><td>98%</td><td>74%</td><td>71%</td><td>0%</td></tr>
+<tr><th scope="row">Loss estimate</th><td>~0%</td><td>~0%</td><td>~0%</td><td>~4%</td></tr>
+<tr><th scope="row">Quality</th><td>Excellent</td><td>Excellent</td><td>Fair</td><td>Excellent</td></tr>
+<tr><th scope="row">Header score</th><td>99</td><td>78</td><td>52</td><td>48</td></tr>
+</tbody></table></div>
+</section>
 
       <section class="ndic-faq-section">
         <div class="ndic-faq-section-header">
@@ -337,13 +395,12 @@
           <h2 class="ndic-faq-section-title">Live Network Monitor — Frequently Asked Questions</h2>
         </div>
         <div class="ndic-faq-list">
-
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
               <span>What is latency and why does it matter?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Latency is the time in milliseconds it takes for a request to travel from your device to a server and back. Low latency means fast, responsive connections for real-time activities like gaming and video calls. High latency makes everything feel sluggish even when your bandwidth is high.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Latency is the time in milliseconds for a small request to travel from your device to a server and back. Low latency makes real-time activities such as gaming and video calls feel responsive. High latency makes everything feel sluggish even when your bandwidth is high.</div></div>
           </div>
 
           <div class="ndic-faq-item">
@@ -351,7 +408,7 @@
               <span>What is jitter?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Jitter is the variation in latency between consecutive requests. A consistent latency of 60ms is much better for real-time use than latency that swings between 20ms and 200ms, even if the average is similar. High jitter causes choppy video calls, audio dropouts, and unpredictable gaming performance.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Jitter is the variation in latency between consecutive requests. A steady 60 ms is much better for real-time use than latency that swings between 20 and 200 ms, even if the averages are similar. High jitter causes choppy video, audio dropouts and unpredictable gaming.</div></div>
           </div>
 
           <div class="ndic-faq-item">
@@ -359,7 +416,7 @@
               <span>What does the stability index measure?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Stability index is a 0–100 score combining latency consistency, jitter level, and the absence of connection resets over the monitoring window. A high stability index means your connection quality has been consistent, not just fast at one moment.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It is 100 minus how much the latency readings vary, as a percentage of their average, which is never taken as less than 50 ms. A high value means your latency has been consistent over the window, not just fast at one moment. It is sensitive to a single very slow reading, and it shows 100 until there are at least two readings.</div></div>
           </div>
 
           <div class="ndic-faq-item">
@@ -367,9 +424,32 @@
               <span>Why does the Network Information API sometimes show no data?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The Network Information API is a browser feature that reports connection type and estimated bandwidth. It's well-supported in Chrome and Android browsers but not implemented in Safari or Firefox, which explains why those fields show as unavailable on those platforms.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">That API is a browser feature that reports connection type and estimated bandwidth. Chromium-based browsers provide it, and Safari and Firefox do not, so Effective Connection Type shows a dash there and Bandwidth falls back to a rough estimate. Even where it exists, Chromium never reports bandwidth above 10 Mbps.</div></div>
           </div>
 
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Is the packet loss estimate real?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No, it is an estimate. Browsers cannot see individual packets, and a lost packet is resent without the page noticing. The panel looks for readings that are much slower than average, which is a symptom of stalls and not a count of lost packets.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Is this a speed test?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. A speed test downloads a large amount of data to measure throughput, and this panel does not. It times small requests, so it shows responsiveness. Its bandwidth figure is the browser's own estimate or a rough one from files already on the page.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does the panel update less often after a few minutes?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It takes a reading every 3 seconds for the first 3 minutes so the charts and averages fill quickly, then one every 10 minutes while the tab stays open. This keeps the load on your connection and on the site low. A connection change or coming back online triggers an immediate reading.</div></div>
+          </div>
         </div>
       </section>
 
@@ -382,10 +462,33 @@
           </div>
           <div class="ndic-citation-item">
             <span class="ndic-citation-num">02</span>
-            <span class="ndic-citation-link">W3C Performance Observer and Resource Timing specifications</span>
+            <span class="ndic-citation-link">W3C Resource Timing specification</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">03</span>
+            <span class="ndic-citation-link">RFC 3550, which defines jitter for real-time traffic</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">04</span>
+            <span class="ndic-citation-link">IntelReap's own formulas for stability, the loss estimate and the header score</span>
           </div>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Keep Exploring</div>
+<h2 class="ndic-explain-title">Related reading</h2>
+</div>
+<ul class="ndic-related-list">
+<li><a href="/learn/why-does-my-internet-speed-fluctuate">Why your internet speed fluctuates</a></li>
+<li><a href="/learn/how-to-fix-slow-dns-lookup">How to fix slow DNS lookups</a></li>
+<li><a href="/learn/find-router-ip-address">How to find your router's IP address</a></li>
+<li><a href="/intelligence/performance">Performance panel: how fast this page loaded for you</a></li>
+<li><a href="/intelligence/network-route">Network Route panel: which network carries your connection</a></li>
+<li><a href="/intelligence/rendering-speed">Rendering Speed panel: how fast your device draws pages</a></li>
+</ul>
+</section>
 
       <div id="dynamic-internal-links"></div>
 

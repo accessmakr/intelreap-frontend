@@ -308,7 +308,11 @@ const computeStabilityIndex = (rttHistory) => {
   ) / values.length
 
   const stdDev = Math.sqrt(variance)
-  const cv = mean > 0 ? stdDev / mean : 0
+  // Variation is judged against at least 50 ms: a few milliseconds of
+  // wobble on a very fast connection is not instability for any real-time
+  // use, and measuring it against a 10 ms average made fast links look
+  // unstable.
+  const cv = mean > 0 ? stdDev / Math.max(mean, 50) : 0
 
   const stability = Math.max(
     0,

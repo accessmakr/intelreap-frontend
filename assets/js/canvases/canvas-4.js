@@ -17,6 +17,22 @@ const Canvas4 = (() => {
     return 'var(--color-score-critical)'
   }
 
+  // The header score for this panel comes from this panel's own readings
+  // (it used to repeat the route-based Network score from panel 1).
+  // Latency steps match the colors used for the latency rows: average
+  // latency up to 50 ms is 100, up to 100 ms is 80, up to 200 ms is 60,
+  // up to 400 ms is 40, slower is 20. With five or more readings the
+  // score is 60% latency and 40% stability index; with fewer, latency
+  // only, because stability from a few readings means little.
+  const connectionScore = (ln) => {
+    if (!ln || ln.averageRtt === null || ln.averageRtt === undefined) return null
+    const r = ln.averageRtt
+    const latency = r <= 50 ? 100 : r <= 100 ? 80 : r <= 200 ? 60 : r <= 400 ? 40 : 20
+    const readings = (ln.rttHistory || []).filter(v => v !== null && v !== undefined).length
+    if (readings < 5 || ln.stabilityIndex === null || ln.stabilityIndex === undefined) return latency
+    return Math.round(latency * 0.6 + ln.stabilityIndex * 0.4)
+  }
+
   const render = () => {
     const ln = STATE.liveNetwork
     const s  = STATE.scores
@@ -142,13 +158,14 @@ const Canvas4 = (() => {
     }
 
     // Canvas score
+    const liveScore = connectionScore(ln)
     setText('c4-score',
-      s.networkScore
-        ? `${s.networkScore}/100`
+      liveScore !== null
+        ? `${liveScore}/100`
         : '—'
     )
     setColor('c4-score',
-      getScoreColor(s.networkScore || 0)
+      getScoreColor(liveScore || 0)
     )
 
     // ─── VISUALIZATIONS ───────────────────
@@ -167,6 +184,6 @@ const Canvas4 = (() => {
     MonitoringEngine.revealCanvas('canvas-4')
   }
 
-  return { render }
+  return { render, connectionScore }
 
 })()
