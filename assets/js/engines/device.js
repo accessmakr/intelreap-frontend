@@ -86,13 +86,16 @@ const DeviceEngine = (() => {
           osPlatform: 'Linux',
           architecture: hints.architecture
         }
-      case 'Android':
+      case 'Android': {
+        // the hint reports 14.0.0 for Android 14
+        const v = version.replace(/(\.0)+$/, '')
         return {
-          os: `Android ${version}`,
-          osVersion: version,
+          os: `Android ${v}`,
+          osVersion: v,
           osPlatform: 'Android',
           deviceModel: hints.model
         }
+      }
       case 'iOS':
         return {
           os: `iOS ${version}`,
@@ -134,11 +137,14 @@ const DeviceEngine = (() => {
     const list = hints.fullVersionList
 
     // Filter out generic entries
+    // Chromium browsers add a decoy brand whose spelling changes between
+    // versions (Not_A Brand, Not.A/Brand, Not)A;Brand, Not/A)Brand and so
+    // on), so it is recognised by its shape, not by a fixed list of spellings.
+    const isDecoyBrand = (name) =>
+      /^Not[^A-Za-z0-9]{1,2}A[^A-Za-z0-9]{1,2}Brand$/i.test(String(name).trim())
     const specific = list.filter(b =>
-      !['Chromium', 'Not_A Brand',
-        'Not A Brand', 'Not;A Brand',
-        'Not.A.Brand', 'HeadlessChrome'
-      ].some(generic =>
+      !isDecoyBrand(b.brand) &&
+      !['Chromium', 'HeadlessChrome'].some(generic =>
         b.brand.includes(generic)
       )
     )
@@ -308,8 +314,9 @@ const DeviceEngine = (() => {
 
     // Windows detection
     if (userAgent.includes('Windows NT')) {
+      // "Windows NT 10.0" is sent by both Windows 10 and Windows 11
       const versionMap = {
-        '10.0': 'Windows 10',
+        '10.0': 'Windows 10 or 11',
         '6.3':  'Windows 8.1',
         '6.2':  'Windows 8',
         '6.1':  'Windows 7',
@@ -372,13 +379,23 @@ const DeviceEngine = (() => {
     // macOS
     if (userAgent.includes('Mac OS X')) {
       const match = userAgent.match(
-        /Mac OS X ([\d_]+)/
+        /Mac OS X ([\d_.]+)/
       )
       const versionRaw = match?.[1]
         ?.replace(/_/g, '.') || ''
       const parts = versionRaw.split('.')
       const major = parseInt(parts[0])
       const minor = parseInt(parts[1] || '0')
+      // Safari and Firefox freeze this at 10.15 (10_15_7) on every Mac
+      // since macOS 11, so it says nothing about the real version. The
+      // name and version are left out instead of naming Catalina.
+      if (major === 10 && (parts.length < 2 || minor >= 15)) {
+        return {
+          os: 'macOS',
+          osVersion: '',
+          osPlatform: 'macOS'
+        }
+      }
       const macName = getMacName(
         `${major}.${minor}`
       )
@@ -1056,6 +1073,27 @@ const DeviceEngine = (() => {
   // DEVICE TYPE AND BRAND DETECTION
   // ───────────────────────────────────────
 
+  // Chrome on Android hides the maker from the user agent and reports only a
+  // model code (for example SM-S918B). Name the maker where the code or the
+  // name makes it certain, and show it with the model. Otherwise the model
+  // alone is shown, as before.
+  const brandFromModel = (model) => {
+    const m = String(model || '').trim()
+    if (!m) return 'Unknown'
+    let brand = detectDeviceBrand(m)
+    if (brand === 'Unknown') {
+      if (/^(SM|GT|SC|SCG|SCV|SHV|SGH|SCH)-/i.test(m)) brand = 'Samsung'
+      else if (/^Pixel\b/i.test(m)) brand = 'Google'
+      else if (/^CPH\d/i.test(m)) brand = 'OPPO'
+      else if (/^RMX\d/i.test(m)) brand = 'Realme'
+      else if (/^(Redmi|POCO|Mi )/i.test(m)) brand = 'Xiaomi'
+      else if (/^V\d{4}[A-Z]?$/.test(m)) brand = 'Vivo'
+    }
+    if (brand === 'Unknown') return m
+    // do not repeat the brand when the model already starts with it
+    return m.toLowerCase().startsWith(brand.toLowerCase()) ? m : `${brand} ${m}`
+  }
+
   const detectDeviceType = (ua, osData) => {
     const userAgent = ua ||
       navigator.userAgent || ''
@@ -1381,23 +1419,30 @@ const DeviceEngine = (() => {
   const detectInput = () => {
     const maxTouchPoints =
       navigator.maxTouchPoints || 0
+    // Touch needs a touch screen reported by the browser. The TouchEvent
+    // interface exists in every Chromium browser, including on desktops
+    // with no touch screen, so it is not evidence.
     const touchSupport =
       maxTouchPoints > 0 ||
-      'ontouchstart' in window ||
-      window.TouchEvent !== undefined
+      'ontouchstart' in window
 
     const pointerSupport =
       window.PointerEvent !== undefined
 
+    // window.orientation exists only on mobile browsers; screen.orientation
+    // exists everywhere, so on its own it is not evidence of a device that
+    // can rotate. It counts only together with a touch screen.
     const orientationSupport =
       'orientation' in window ||
-      screen.orientation !== undefined
+      (screen.orientation !== undefined && maxTouchPoints > 0)
 
     const gamepadSupport =
       'getGamepads' in navigator
 
+    // navigator.vibrate exists in desktop Chromium too, where there is no
+    // motor. It counts only together with a touch screen.
     const vibrationSupport =
-      'vibrate' in navigator
+      'vibrate' in navigator && maxTouchPoints > 0
 
     return {
       touchSupport,
@@ -1487,7 +1532,7 @@ const DeviceEngine = (() => {
       deviceBrand === 'Unknown' &&
       hints?.model
     ) {
-      deviceBrand = hints.model
+      deviceBrand = brandFromModel(hints.model)
     }
 
     const deviceData = {

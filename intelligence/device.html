@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Device Intelligence Panel | IntelReap</title>
-  <meta name="description" content="Live OS, browser, CPU, RAM, screen, and sensor data — your complete device profile explained parameter by parameter.">
+  <meta name="description" content="See what your browser reports about your device: system, browser, hardware, screen and input, with each row marked as reported, hidden or estimated.">
   <meta name="keywords" content="device intelligence, OS detection, browser detection, CPU cores, RAM, screen resolution, device type, user agent, client hints">
   <meta name="robots" content="index, follow">
   <meta name="author" content="IntelReap">
@@ -19,14 +19,14 @@
   <link rel="alternate" hreflang="x-default" href="https://intelreap.com/intelligence/device">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Device Intelligence Panel — IntelReap">
-  <meta property="og:description" content="Live OS, browser, CPU, RAM, screen, and sensor data — your complete device profile explained parameter by parameter.">
+  <meta property="og:description" content="Your device profile as your browser reports it, with every row explained and its limits stated.">
   <meta property="og:url" content="https://intelreap.com/intelligence/device">
   <meta property="og:site_name" content="IntelReap">
   <meta property="og:image" content="https://intelreap.com/assets/images/og-image.png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Device Intelligence Panel — IntelReap">
-  <meta name="twitter:description" content="Live OS, browser, CPU, RAM, screen, and sensor data — your complete device profile explained parameter by parameter.">
+  <meta name="twitter:description" content="See what your browser tells websites about your device, explained row by row.">
   <meta name="twitter:image" content="https://intelreap.com/assets/images/og-image.png">
   <meta name="twitter:site" content="@intelreap">
   <link rel="manifest" href="../manifest.json">
@@ -60,7 +60,7 @@
       "headline": "Device Intelligence Panel",
       "url": "https://intelreap.com/intelligence/device",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-14",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -86,6 +86,67 @@
           "position": 3,
           "name": "Device Intelligence Panel",
           "item": "https://intelreap.com/intelligence/device"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does RAM show a lower value than my device actually has?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The browser's device memory value is rounded down to a power of two and never reported above 8 GB, so a device with 16 GB shows 8. It exists only in Chromium-based browsers on HTTPS pages, so Safari and Firefox show a dash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between screen size and viewport?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Screen size is the size of your display in CSS pixels. Viewport is the visible area of the page inside your browser window, which is smaller on a desktop because of the address bar and toolbars, and changes when you resize or zoom. Multiply screen size by the pixel ratio to get physical pixels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can websites use this data to track me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The combination of screen size, pixel ratio, core count and platform is distinctive enough that many fingerprinting systems use it as a signal. Unlike cookies, you cannot clear it, because it comes from your device and browser. A privacy browser or a fingerprinting-protection setting can reduce what is exposed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are Client Hints and why do they matter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Client Hints are a structured way for Chromium-based browsers to share device details, such as the exact platform version and architecture. They are more reliable than the User-Agent text, which browsers now freeze and shorten on purpose. Safari and Firefox do not provide them, so those browsers show fewer details here."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my laptop show as Desktop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A browser can tell the operating system but not whether the computer is a laptop or a tower. Every Windows, macOS and Linux computer reads Desktop here. Only ChromeOS reads Laptop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Device Brand show a model code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chrome on Android hides the phone maker in the User-Agent text and reports only a model code through Client Hints, such as SM-S918B. The panel names the maker where the code makes it certain, for example Samsung or Google, and shows the code alone otherwise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do the header score and Capability Tier mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The score adds points for CPU cores, RAM, the tier and screen pixel ratio. The tier is a rough class (Low, Mid, High or Flagship) from cores and RAM, one step lower for phones and tablets. Where the browser reports no RAM, only the other parts count. It describes the class of device, not its speed."
+          }
         }
       ]
     }
@@ -127,11 +188,12 @@
         <span class="ndic-breadcrumb-current" data-i18n="canvas5.heading_technical">Device Intelligence Panel</span>
       </nav>
       <div class="ndic-deepdive-hero">
-        <div class="ndic-deepdive-eyebrow">Deep Dive · Canvas 5</div>
+        <div class="ndic-deepdive-eyebrow">Deep Dive · Panel 5 of 13</div>
         <h1 class="ndic-deepdive-title" data-i18n="canvas5.heading_technical">Device Intelligence Panel</h1>
         <p class="ndic-deepdive-subtitle" data-i18n="canvas5.heading_plain">What Device Are You Using?</p>
         <p class="ndic-deepdive-intro">OS, browser, hardware, screen, and sensor capabilities — scanned live from the moment this page loads.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 5 November 2026</div>
+        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel shows what your browser says about your device: operating system, browser, hardware, screen and input. Nothing is measured on the hardware itself, so every value is what the browser chooses to report. Chromium-based browsers share more through Client Hints, and Safari and Firefox share less, so some rows are blank or estimated there.</p>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 14 December 2026</div>
       </div>
           <div class="ndic-canvas ndic-canvas-loading" id="canvas-5">
             <div class="ndic-canvas-header">
@@ -189,58 +251,73 @@
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Parameter by Parameter</div>
           <h2 class="ndic-explain-title">Understanding Every Signal</h2>
-          <p class="ndic-explain-lead">What each device property above actually means and how it was detected.</p>
+          <p class="ndic-explain-lead">What each row above means, where it comes from, and which values the browser hides or rounds.</p>
         </div>
-
         <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">Operating System & Browser</h3>
+          <h3 class="ndic-explain-group-title">Operating System &amp; Browser</h3>
           <div class="ndic-explain-item">
-            <h4>Operating System, Version &amp; Browser Engine</h4>
-            <p>Detected using the User-Agent Client Hints API where available (Chrome-based browsers on Android and Windows), falling back to traditional User-Agent string parsing. Client Hints are more reliable because they're structured data the browser explicitly provides; UA string parsing is heuristic and can be spoofed.</p>
+            <h4>Operating System and OS Version</h4>
+            <p>In Chromium-based browsers the operating system comes from Client Hints, which report the real platform and version, including whether Windows is 10 or 11. Elsewhere it is read from the User-Agent text, which is less exact. Safari and Firefox on a Mac report a frozen version (10.15) on every Mac, so the row shows only macOS and OS Version stays blank. Windows 10 and Windows 11 send the same User-Agent, so those browsers show Windows 10 or 11. On Windows, OS Version is the platform version number the browser reports, not the release name such as 24H2.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Browser &amp; Browser Version</h4>
-            <p>The browser name and version reported by your device. Version detection via Client Hints is exact. Via User-Agent string it's accurate for most browsers but some browsers deliberately report modified UA strings for privacy reasons — Brave, for example, reports as Chrome.</p>
+            <h4>Browser, Browser Version and Browser Engine</h4>
+            <p>The browser name and version come from Client Hints where available, with the exact version, and otherwise from the User-Agent text, where Chrome-style browsers often show only a rounded version. Chromium browsers add a decoy brand name that changes between versions, and the panel skips it. Browser Engine is Blink for every Chromium-based browser, WebKit for Safari and Gecko for Firefox. Some privacy browsers deliberately report themselves as Chrome.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Architecture, Bitness &amp; Detection Source</h4>
-            <p>Architecture (x86, ARM) and bitness (32 or 64-bit) are available through Client Hints on modern Chromium browsers. Detection source confirms whether data came from the structured Client Hints API or fell back to UA string parsing, so you know how much confidence to place in the version and architecture values.</p>
-          </div>
-        </div>
-
-        <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">Device & Hardware</h3>
-          <div class="ndic-explain-item">
-            <h4>Device Type &amp; Brand</h4>
-            <p>Type classifies the device as desktop, mobile, or tablet based on screen size, touch support, and pointer capabilities. Brand is extracted from Client Hints where available — this is the manufacturer name (Samsung, Apple, Google) that the device reports directly, not inferred from the UA string.</p>
-          </div>
-          <div class="ndic-explain-item">
-            <h4>CPU Cores &amp; RAM Estimate</h4>
-            <p>CPU core count comes from <code>navigator.hardwareConcurrency</code> — the number of logical processors available to JavaScript. RAM estimate comes from <code>navigator.deviceMemory</code>, which deliberately reports only coarse values (0.25, 0.5, 1, 2, 4, 8 GB) to limit its use as a fingerprinting signal. The real RAM may be higher than shown.</p>
+            <h4>Architecture, Bitness and Detection Source</h4>
+            <p>Architecture (such as x86 or ARM) and Bitness (32 or 64-bit) are available only through Client Hints, so they show a dash in Safari and Firefox and on most phones. Detection Source says which method produced the operating system and browser rows: Client Hints API, or UA String Parsing when the hints were not available. Client Hints need a secure (HTTPS) page and a Chromium-based browser.</p>
           </div>
         </div>
-
         <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">Screen & Display</h3>
+          <h3 class="ndic-explain-group-title">Device &amp; Hardware</h3>
           <div class="ndic-explain-item">
-            <h4>Screen Dimensions, Viewport &amp; Pixel Ratio</h4>
-            <p>Screen width and height are the physical resolution of the display. Viewport is the visible area your browser content actually occupies — smaller than screen size on desktop due to browser chrome, and often scaled differently on mobile. Pixel ratio shows the density of physical pixels per CSS pixel — high-DPI retina screens typically show 2 or 3 here.</p>
+            <h4>Device Type</h4>
+            <p>The type comes from the operating system and the User-Agent text: iPhone and Android phones are Mobile, an Android device without the Mobile marker is a Tablet, and iPads are Tablets. Windows, macOS and Linux computers are all Desktop, so a laptop reads Desktop, because a browser cannot tell a laptop from a desktop tower. ChromeOS reads Laptop. Screen size and touch are used only when the operating system is not recognized.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Color Depth, Color Gamut &amp; HDR Support</h4>
-            <p>Color depth is the bits used per pixel (almost always 24). Color gamut confirms whether the display can render wider-than-sRGB color spaces. HDR support indicates whether the display and browser combination can show high dynamic range content. These together describe the display's visual capability beyond raw resolution.</p>
+            <h4>Device Brand</h4>
+            <p>Brand is read from the User-Agent text first. Chrome on Android hides the maker there and reports only a model code through Client Hints, such as SM-S918B. Where the code or the name makes the maker certain, the panel shows both, for example Samsung SM-S918B or Google Pixel 7, and otherwise shows the model code alone. Windows and Linux computers read PC, and Macs read Apple Mac.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>CPU Cores and RAM Estimate</h4>
+            <p>CPU Cores is navigator.hardwareConcurrency, the number of logical processors available to the browser. A chip with simultaneous multithreading counts each thread, so the number can be twice the physical cores, and privacy browsers may report a rounded or fixed value. RAM Estimate is navigator.deviceMemory, which exists only in Chromium browsers on HTTPS pages. It is rounded down to a power of two and never above 8, so it can only be 0.25, 0.5, 1, 2, 4 or 8 GB. A 16 GB laptop reads 8, and Safari and Firefox show a dash.</p>
           </div>
         </div>
-
         <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">Input & Sensors</h3>
+          <h3 class="ndic-explain-group-title">Screen &amp; Display</h3>
           <div class="ndic-explain-item">
-            <h4>Touch Support, Max Touch Points &amp; Pointer Support</h4>
-            <p>Touch support confirms whether the screen is touch-enabled. Max touch points shows the maximum simultaneous touches detected — phones typically report 5 or 10; a non-touch laptop reports 0. Pointer support distinguishes between fine (mouse/trackpad) and coarse (touch/stylus) pointing devices, which matters for how interfaces should be sized.</p>
+            <h4>Screen Width, Screen Height, Viewport Width, Viewport Height and Pixel Ratio</h4>
+            <p>Screen Width and Screen Height are the display's size in CSS pixels, not physical pixels. A phone with a 1080-pixel-wide screen and a pixel ratio of 2.6 reports about 412 pixels wide. Multiply by Pixel Ratio for the physical resolution. Viewport Width and Viewport Height are the visible area of this page, which is smaller than the screen on a desktop and changes if you resize the window or zoom. Pixel Ratio is the number of physical pixels per CSS pixel, usually 2 or 3 on high-density phone screens.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Orientation Support, Current Orientation &amp; Vibration Support</h4>
-            <p>Orientation support confirms whether the device can detect and report physical rotation. Current orientation tells you whether you're in portrait or landscape right now. Vibration support is a simple check for the Vibration API — present on most Android devices, not available on iOS or desktop.</p>
+            <h4>Color Depth, Color Gamut and HDR Support</h4>
+            <p>Color Depth is the bits per pixel the browser reports, almost always 24. Color Gamut is srgb, p3 or rec2020, taken from the display's media queries. It reads srgb for an ordinary display and also when the browser does not report a wider gamut, so it means no wide gamut was reported. HDR Support says whether the browser reports a high dynamic range display.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">Input &amp; Sensors</h3>
+          <div class="ndic-explain-item">
+            <h4>Touch Support and Max Touch Points</h4>
+            <p>Touch Support is Yes when the browser reports a touch screen: one or more touch points, or touch events on the window. Max Touch Points is how many simultaneous touches the browser says the screen can register. Phones usually report 5 or 10, and a laptop without a touch screen reports 0. Desktop Chromium defines touch features in its code even with no touch screen, so the panel does not count that as touch.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Pointer Support</h4>
+            <p>Yes means the browser supports the Pointer Events interface, which nearly every current browser does, so almost everyone reads Yes. It does not say whether you use a mouse, a finger or a stylus. It is a capability check, not a description of your pointing device.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Orientation Support and Current Orientation</h4>
+            <p>Orientation Support is Yes for a device that can rotate: a mobile browser that reports its orientation, or a touch screen with the orientation interface. A desktop without a touch screen reads No. Current Orientation is portrait or landscape right now, with primary or secondary showing which way the device is turned. Desktops always report landscape.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Vibration Support</h4>
+            <p>Yes means the browser has the Vibration function and a touch screen is present. Android Chrome has it, and iPhone Safari does not. Desktop Chromium has the function in its code but no motor, so it counts only together with a touch screen. A touch-screen laptop can therefore read Yes even though it cannot vibrate. The row reports what the browser exposes, not the hardware.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">Header Score and Capability Tier</h3>
+          <div class="ndic-explain-item">
+            <h4>The score in the panel header and the Capability Tier</h4>
+            <p>The header score has four parts: CPU cores (up to 35 points: 35 from 16 cores, 32 from 12, 30 from 10, 28 from 8, 22 from 6, 15 from 4, 8 from 2), RAM (up to 35: 35 for 8 GB, 28 for 4, 18 for 2, 10 for 1), the capability tier (up to 20) and pixel ratio (up to 10). Where the browser reports no RAM, that part is left out and the rest is scaled to 100, not guessed. The tier is Flagship from 8 cores and 8 GB, High from 6 cores and 4 GB, Mid from 4 cores and 2 GB and Low below that, with phones and tablets one tier lower. With no RAM reported, the tier uses cores alone. It is a rough class of device, not a benchmark.</p>
           </div>
         </div>
       </section>
@@ -251,14 +328,40 @@
           <h2 class="ndic-explain-title">Why Device Data Matters Beyond Just Knowing Your Specs</h2>
         </div>
         <div class="ndic-explain-item">
-          <h4>It's a major component of your fingerprint</h4>
-          <p>Screen resolution, pixel ratio, CPU core count, and RAM estimate together are among the most distinctive combinations in fingerprinting databases. Unlike network-level data, this information doesn't change when you use a VPN — it's tied to the physical device, not the network path.</p>
+          <h4>It is a major component of your fingerprint</h4>
+          <p>Screen size, pixel ratio, core count and RAM together are among the more distinctive combinations in fingerprinting research. Unlike network data, they do not change when you use a VPN, because they describe the device and the browser, not the network path.</p>
         </div>
         <div class="ndic-explain-item">
-          <h4>Browser privacy features are closing some of these gaps</h4>
-          <p>The deliberate coarsening of <code>deviceMemory</code> to only a few possible values is an example of browsers actively reducing fingerprint surface. Firefox's strict mode randomizes screen dimensions. Brave normalizes several hardware-concurrent values. The trend is toward browsers deliberately limiting what device intelligence is available to pages — which makes the values shown here more meaningful to check now rather than later.</p>
+          <h4>Browsers are closing some of these gaps</h4>
+          <p>The coarse values of device memory are one example of browsers reducing what pages can learn. Chrome now freezes much of the User-Agent text, which is why a phone's maker has to come from Client Hints, and Safari freezes the macOS version. Some privacy browsers round window sizes or report a fixed core count. The trend is toward less detail, so a blank row often means the browser is protecting you, not that the panel failed.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>What this panel can and cannot tell you</h4>
+          <p>Everything here is a report from the browser, and a browser, extension or privacy mode can change it. The panel cannot confirm your real RAM, your exact chip, whether a laptop is a laptop, or whether the screen is really HDR. It shows what any website could read from this browser.</p>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Worked Examples</div>
+<h2 class="ndic-explain-title">What Typical Results Look Like</h2>
+<p class="ndic-explain-lead">Typical readings for four common setups. Sample hardware: a Windows laptop with 8 cores and 16 GB, an Android phone with 8 cores and 12 GB, an iPhone reporting 6 cores, and a Mac with 10 cores in Safari. The scores come from the panel's own formula.</p>
+</div>
+<div class="ndic-compare-wrap"><table class="ndic-compare-table">
+<thead><tr><th scope="col">Reading</th><th scope="col">Windows, Chrome</th><th scope="col">Android, Chrome</th><th scope="col">iPhone, Safari</th><th scope="col">Mac, Safari</th></tr></thead>
+<tbody>
+<tr><th scope="row">Detection Source</th><td>Client Hints API</td><td>Client Hints API</td><td>UA String Parsing</td><td>UA String Parsing</td></tr>
+<tr><th scope="row">Operating System</th><td>Windows 11</td><td>Android 14</td><td>iOS 17.5</td><td>macOS</td></tr>
+<tr><th scope="row">Device Type</th><td>Desktop</td><td>Mobile</td><td>Mobile</td><td>Desktop</td></tr>
+<tr><th scope="row">Device Brand</th><td>PC</td><td>Samsung SM-S918B</td><td>Apple</td><td>Apple Mac</td></tr>
+<tr><th scope="row">CPU Cores</th><td>8 cores</td><td>8 cores</td><td>6 cores</td><td>10 cores</td></tr>
+<tr><th scope="row">RAM Estimate</th><td>8 GB</td><td>8 GB</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">Touch Support</th><td>No</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">Vibration Support</th><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">Capability Tier</th><td>Flagship</td><td>High</td><td>Mid</td><td>Flagship</td></tr>
+<tr><th scope="row">Header score</th><td>85</td><td>88</td><td>65</td><td>88</td></tr>
+</tbody></table></div>
+</section>
 
       <section class="ndic-faq-section">
         <div class="ndic-faq-section-header">
@@ -271,28 +374,55 @@
               <span>Why does RAM show a lower value than my device actually has?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The browser's device memory API deliberately returns only coarse values (0.25, 0.5, 1, 2, 4, or 8 GB) regardless of your actual RAM, to limit its usefulness as a fingerprinting signal. A device with 16GB RAM reports 8GB through this API.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The browser's device memory value is rounded down to a power of two and never reported above 8 GB, so a device with 16 GB shows 8. It exists only in Chromium-based browsers on HTTPS pages, so Safari and Firefox show a dash.</div></div>
           </div>
+
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
               <span>What is the difference between screen size and viewport?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Screen size is your display's physical resolution. Viewport is the usable content area inside your browser window — smaller on desktop because of the address bar, tabs, and bookmarks toolbar, and scaled on mobile because browsers zoom pages by default.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Screen size is the size of your display in CSS pixels. Viewport is the visible area of the page inside your browser window, which is smaller on a desktop because of the address bar and toolbars, and changes when you resize or zoom. Multiply screen size by the pixel ratio to get physical pixels.</div></div>
           </div>
+
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
               <span>Can websites use this data to track me?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Yes. The specific combination of screen resolution, pixel ratio, CPU cores, and platform is distinctive enough that many fingerprinting systems use it as a core signal. Unlike cookies, you can't clear it — it's derived from your physical hardware and browser configuration.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Yes. The combination of screen size, pixel ratio, core count and platform is distinctive enough that many fingerprinting systems use it as a signal. Unlike cookies, you cannot clear it, because it comes from your device and browser. A privacy browser or a fingerprinting-protection setting can reduce what is exposed.</div></div>
           </div>
+
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
-              <span>What is Client Hints and why does it matter?</span>
+              <span>What are Client Hints and why do they matter?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Client Hints is a structured API where the browser explicitly sends specific device properties to the server in response to a request. Unlike the User-Agent string — which is an unstructured text blob that browsers and privacy tools often modify — Client Hints data is more accurate and harder to accidentally break through UA spoofing.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Client Hints are a structured way for Chromium-based browsers to share device details, such as the exact platform version and architecture. They are more reliable than the User-Agent text, which browsers now freeze and shorten on purpose. Safari and Firefox do not provide them, so those browsers show fewer details here.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does my laptop show as Desktop?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">A browser can tell the operating system but not whether the computer is a laptop or a tower. Every Windows, macOS and Linux computer reads Desktop here. Only ChromeOS reads Laptop.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does Device Brand show a model code?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Chrome on Android hides the phone maker in the User-Agent text and reports only a model code through Client Hints, such as SM-S918B. The panel names the maker where the code makes it certain, for example Samsung or Google, and shows the code alone otherwise.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What do the header score and Capability Tier mean?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The score adds points for CPU cores, RAM, the tier and screen pixel ratio. The tier is a rough class (Low, Mid, High or Flagship) from cores and RAM, one step lower for phones and tablets. Where the browser reports no RAM, only the other parts count. It describes the class of device, not its speed.</div></div>
           </div>
         </div>
       </section>
@@ -300,10 +430,39 @@
       <section class="ndic-citation-section">
         <div class="ndic-citation-label">Methodology Sources</div>
         <div class="ndic-citation-list">
-          <div class="ndic-citation-item"><span class="ndic-citation-num">01</span><span class="ndic-citation-link">W3C User Agent Client Hints specification</span></div>
-          <div class="ndic-citation-item"><span class="ndic-citation-num">02</span><span class="ndic-citation-link">W3C Screen Orientation, DeviceMemory and HardwareConcurrency specifications</span></div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">01</span>
+            <span class="ndic-citation-link">W3C Device Memory specification</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">02</span>
+            <span class="ndic-citation-link">W3C User-Agent Client Hints specification</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">03</span>
+            <span class="ndic-citation-link">W3C Screen Orientation and Pointer Events specifications</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">04</span>
+            <span class="ndic-citation-link">IntelReap's own rules for device type, brand and the header score</span>
+          </div>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Keep Exploring</div>
+<h2 class="ndic-explain-title">Related reading</h2>
+</div>
+<ul class="ndic-related-list">
+<li><a href="/learn/what-is-device-fingerprinting">What device fingerprinting is</a></li>
+<li><a href="/learn/how-to-protect-your-privacy-online">How to protect your privacy online</a></li>
+<li><a href="/learn/what-is-a-gpu">What a GPU is</a></li>
+<li><a href="/intelligence/fingerprinting">Fingerprinting panel: how easily you can be tracked</a></li>
+<li><a href="/intelligence/graphics">Graphics panel: what your GPU can do</a></li>
+<li><a href="/intelligence/capability">Capability panel: what your browser supports</a></li>
+</ul>
+</section>
 
       <div id="dynamic-internal-links"></div>
     </div>

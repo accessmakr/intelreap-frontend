@@ -160,21 +160,30 @@ const ScoringEngine = (() => {
     let score = 0
 
     // CPU cores (35 points)
-    const cpuScores = {
-      16: 35, 12: 32, 10: 30,
-      8: 28, 6: 22, 4: 15,
-      2: 8,  1: 4
-    }
-    const cpuKey = d.cpuCores || 0
-    score += cpuScores[cpuKey] ||
-      (cpuKey > 16 ? 35 : 4)
+    // A ladder (this many cores or more), so an in-between count such
+    // as 11 or 14 scores between its neighbors. It used to be a lookup of
+    // exact counts, where 11 or 14 cores fell through to 4 points.
+    const cores = d.cpuCores || 0
+    const cpuPoints =
+      cores >= 16 ? 35 :
+      cores >= 12 ? 32 :
+      cores >= 10 ? 30 :
+      cores >= 8  ? 28 :
+      cores >= 6  ? 22 :
+      cores >= 4  ? 15 :
+      cores >= 2  ? 8  : 4
+    score += cpuPoints
 
     // RAM (35 points)
+    // RAM is only reported by Chromium browsers. Where it is not
+    // reported there is nothing to score, so the other parts are scaled
+    // to 100 instead of giving a made-up 15 points.
+    const ramKnown = d.ram !== null && d.ram !== undefined && d.ram > 0
     const ramScores = {
       8: 35, 4: 28, 2: 18,
       1: 10, 0.5: 5, 0.25: 2
     }
-    score += ramScores[d.ram] || 15
+    if (ramKnown) score += ramScores[d.ram] || 15
 
     // Capability tier (20 points)
     const tierScores = {
@@ -190,6 +199,9 @@ const ScoringEngine = (() => {
     else if (d.pixelRatio >= 2) score += 7
     else if (d.pixelRatio >= 1.5) score += 4
     else score += 2
+
+    // 35 (cores) + 20 (tier) + 10 (pixel ratio) = 65 when RAM is unknown
+    if (!ramKnown) score = Math.round(score / 65 * 100)
 
     return Math.min(100, Math.max(0, score))
   }
