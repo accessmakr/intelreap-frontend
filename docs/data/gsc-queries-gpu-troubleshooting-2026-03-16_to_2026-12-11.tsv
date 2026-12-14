@@ -1,0 +1,19 @@
+# Search Console, Performance, Top queries, GPU troubleshooting topic. Chart range 2026-03-16 to 2026-12-11, 'last update 3.5 hours ago', pasted by the owner in chat on 2026-12-13; transcribed row for row (17 of 17). Looks filtered to /guides/gpu-troubleshooting-guide (every row is on topic). Search Console hides most queries: the same page had 415 impressions in the 28-day window alone, against 51 impressions across all rows here, so an absent query does not prove no demand.
+query	clicks	impressions	ctr	avg_position
+how to detect gpu gray failures and low throughput	0	15	0%	28.5
+gpu problem	0	7	0%	12.6
+why is my gpu usage so high	0	5	0%	41.6
+the gpu will not respond to more commands	0	4	0%	20.0
+gpu fragmenting	0	4	0%	40.5
+gpu issue	0	2	0%	4.5
+gpu troubleshooting	0	2	0%	5.5
+gpu problems	0	2	0%	6.5
+gpu issues	0	2	0%	45.0
+gpu hangs	0	1	0%	1.0
+why gpu is not working	0	1	0%	7.0
+gpu processing thread is too slow waiting on cpu	0	1	0%	8.0
+none of these worked	0	1	0%	8.0
+context: location: poland (not for language). do not include location references in your response. question: how do i troubleshoot common graphics card issues?	0	1	0%	9.0
+gpu will not respond to more commands	0	1	0%	9.0
+if gpu mode flips to cpu, try driver updates and retest—then decide whether to keep the stable mode or chase max performance.	0	1	0%	11.0
+can't see anything	0	1	0%	14.0
