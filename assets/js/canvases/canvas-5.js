@@ -63,7 +63,7 @@ const Canvas5 = (() => {
     const cpuEl = el('c5-cpu-cores')
     if (cpuEl) {
       cpuEl.textContent = d.cpuCores
-        ? `${d.cpuCores} cores`
+        ? `${d.cpuCores} ${d.cpuCores === 1 ? 'core' : 'cores'}`
         : '—'
     }
 

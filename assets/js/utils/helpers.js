@@ -352,6 +352,17 @@ const computeJitter = (rttHistory) => {
 const getDeviceTier = (cpuCores, ram) => {
   const tiers = NDIC_CONFIG.DEVICE_TIERS
 
+  // RAM is only reported by Chromium browsers. Without it, judge by CPU
+  // cores alone, instead of treating unknown RAM as zero (which made every
+  // Safari and Firefox device "Low").
+  if (!ram) {
+    if (cpuCores >= tiers.flagship.minCores) return 'Flagship'
+    if (cpuCores >= tiers.high.minCores) return 'High'
+    if (cpuCores >= tiers.mid.minCores) return 'Mid'
+    return 'Low'
+  }
+
+
   if (
     cpuCores >= tiers.flagship.minCores &&
     ram >= tiers.flagship.minRam

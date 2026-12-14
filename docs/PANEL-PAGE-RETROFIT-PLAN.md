@@ -77,7 +77,7 @@ Already done and merged (2026-11 to 12): real Address Block (page 1), the WebRTC
 | 2 | `network-identity` | Retrofitted and merged 2026-11-23 (`cb0e451`); labels and VPN panel restored | Text refresh: location order, Other Address rows, Data Source |
 | 3 | `vpn-proxy` | Retrofitted 2026-12-12 on review branch `page-vpn-proxy` (not merged): template blocks, every row named, text matches the code; backend row fixes on `fix-page3-signals` (not merged) | Merge backend, then frontend, then verify on a phone |
 | 4 | `live-network` | Not started | Audit |
-| 5 | `device` | Not started | Audit; add FAQPage data |
+| 5 | `device` | Retrofitted 2026-12-14 on review branch `page-device` (not merged): template blocks, all 26 rows explained from the code, FAQ with schema (the page had none). Code fixes in the same branch: Touch, Vibration and Orientation Support no longer read Yes on desktops without a touch screen; the CPU core score is a ladder (11 and 14 cores no longer score 4 points); unknown RAM no longer invents 15 points or forces the Low tier; Chrome's decoy brand name is filtered by pattern; macOS and Windows naming no longer claims Catalina or Windows 10 for Safari and Firefox; Device Brand shows the maker with the model code | Merge, then verify on a phone |
 | 6 | `graphics` | Not started | Audit; add FAQPage data |
 | 7 | `security` | Not started | Audit; add FAQPage data |
 | 8 | `capability` | Not started | Audit; add FAQPage data |
