@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Graphics Engine Panel | IntelReap</title>
-  <meta name="description" content="Live GPU, WebGL, WebGPU, and graphics tier analysis — your rendering capability explained parameter by parameter.">
+  <meta name="description" content="See what your browser reports about your GPU: vendor, WebGL, WebGPU, acceleration and limits, with a score that checks capabilities, not speed.">
   <meta name="keywords" content="GPU detection, WebGL, WebGPU, shader precision, hardware acceleration, graphics tier, GLSL version, texture size">
   <meta name="robots" content="index, follow">
   <meta name="author" content="IntelReap">
@@ -19,14 +19,14 @@
   <link rel="alternate" hreflang="x-default" href="https://intelreap.com/intelligence/graphics">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Graphics Engine Panel — IntelReap">
-  <meta property="og:description" content="Live GPU, WebGL, WebGPU, and graphics tier analysis — your rendering capability explained parameter by parameter.">
+  <meta property="og:description" content="Your GPU and WebGL profile as your browser reports it, with every row explained and its limits stated.">
   <meta property="og:url" content="https://intelreap.com/intelligence/graphics">
   <meta property="og:site_name" content="IntelReap">
   <meta property="og:image" content="https://intelreap.com/assets/images/og-image.png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Graphics Engine Panel — IntelReap">
-  <meta name="twitter:description" content="Live GPU, WebGL, WebGPU, and graphics tier analysis — your rendering capability explained parameter by parameter.">
+  <meta name="twitter:description" content="See what your browser tells websites about your graphics, explained row by row.">
   <meta name="twitter:image" content="https://intelreap.com/assets/images/og-image.png">
   <meta name="twitter:site" content="@intelreap">
   <link rel="manifest" href="../manifest.json">
@@ -60,7 +60,7 @@
       "headline": "Graphics Engine Panel",
       "url": "https://intelreap.com/intelligence/graphics",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-15",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -86,6 +86,67 @@
           "position": 3,
           "name": "Graphics Engine Panel",
           "item": "https://intelreap.com/intelligence/graphics"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does my GPU show as \"Google\" instead of my real GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most often your browser is drawing with a software renderer such as SwiftShader, which reports itself as Google. That usually means hardware acceleration is off or the graphics driver is blocked, and the Hardware Acceleration row will read Disabled. Some privacy browsers and fingerprinting protections also return generic names on purpose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is WebGPU and is it available now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WebGPU is the newer graphics and compute interface that follows WebGL. It is on by default in Chrome and Edge, Safari 26 and Firefox on Windows and Apple-silicon Macs, with Linux support still limited. Older browsers, systems and drivers read Not Supported."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does hardware acceleration affect browser performance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, a lot. Hardware acceleration moves drawing, animation and video work from the CPU to the GPU, which gives smoother pages and uses less power. Without it the browser falls back to software rendering, which is slower and drains a phone battery faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the GPU be used to fingerprint me across sites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The GPU vendor, renderer, limits and extension list are stable across sites, and a rendered test scene can differ slightly between GPU models and drivers. That makes them a strong identifier without cookies, and you cannot clear them like cookies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Rendering Score a benchmark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It adds points for capabilities such as WebGL 2, hardware acceleration and WebGPU, so a current mid-range phone and a high-end graphics card both score high. What it separates are software rendering, WebGL 1 only devices and very old hardware."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the extension count differ between browsers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The list depends on the browser, GPU, driver and WebGL version. WebGL 2 builds in several features that WebGL 1 lists as extensions, so the same GPU can show a lower count there. Compare counts only on similar setups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I turn hardware acceleration back on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for a setting named something like use hardware acceleration when available, usually under System or Performance in your browser's settings, and restart the browser after changing it. If it turns itself off or the row stays Disabled, an outdated or blocked graphics driver is the usual cause, and updating the driver helps."
+          }
         }
       ]
     }
@@ -127,11 +188,12 @@
         <span class="ndic-breadcrumb-current" data-i18n="canvas6.heading_technical">Graphics Engine Panel</span>
       </nav>
       <div class="ndic-deepdive-hero">
-        <div class="ndic-deepdive-eyebrow">Deep Dive · Canvas 6</div>
+        <div class="ndic-deepdive-eyebrow">Deep Dive · Panel 6 of 13</div>
         <h1 class="ndic-deepdive-title" data-i18n="canvas6.heading_technical">Graphics Engine Panel</h1>
         <p class="ndic-deepdive-subtitle" data-i18n="canvas6.heading_plain">How Powerful Is Your Device?</p>
         <p class="ndic-deepdive-intro">GPU vendor, WebGL support, shader precision, and hardware acceleration — detected live the moment this page loads.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 5 November 2026</div>
+        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel asks your browser what graphics it can do: which GPU it reports, which WebGL and WebGPU versions it supports, whether rendering is done in hardware, and the limits and features of the graphics context. Nothing is a speed test. The Rendering Score checks capabilities, so it shows what your device supports, not how fast it draws.</p>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 15 December 2026</div>
       </div>
           <div class="ndic-canvas ndic-canvas-loading" id="canvas-6">
             <div class="ndic-canvas-header">
@@ -187,42 +249,67 @@
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Parameter by Parameter</div>
           <h2 class="ndic-explain-title">Understanding Every Signal</h2>
-          <p class="ndic-explain-lead">What each graphics parameter reveals about your device's rendering capability.</p>
+          <p class="ndic-explain-lead">What each row above means, where it comes from, and which values are inferred or limited by the browser.</p>
         </div>
-
         <div class="ndic-explain-group">
           <h3 class="ndic-explain-group-title">GPU Identity</h3>
           <div class="ndic-explain-item">
-            <h4>GPU Vendor &amp; GPU Renderer</h4>
-            <p>Detected via WebGL's <code>WEBGL_debug_renderer_info</code> extension. Vendor identifies the GPU manufacturer — NVIDIA, AMD, Apple, ARM, Qualcomm, or Intel. Renderer is the specific GPU model string. Privacy note: some browsers (Firefox with resistFingerprinting, Tor Browser) return generic strings here deliberately — "Google Inc." and "ANGLE" instead of real hardware names — to reduce fingerprint surface. Those browsers correctly show those generic values rather than real hardware.</p>
+            <h4>GPU Vendor and GPU Renderer</h4>
+            <p>Read through the browser's debug renderer information. Vendor is the maker, such as NVIDIA, AMD, Intel, Apple, Qualcomm or ARM, and Renderer is the model with technical noise removed, for example Adreno 740 or Apple M2. Chrome reports GPUs through ANGLE, a translation layer, and the panel reads through it. A software renderer shows up as Google or Mesa, with names like SwiftShader or llvmpipe. Some browsers and privacy modes return a generic name on purpose, so the row shows what the browser chooses to say, not a hardware test. On laptops with two GPUs it shows whichever one the browser used for this test.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>WebGL Version &amp; Support Level</h4>
-            <p>WebGL 2.0 is the current standard and unlocks instanced rendering, multiple render targets, and improved shader support. WebGL 1.0 is the legacy version. Support level summarises the tier — WebGL 2 full support, WebGL 1 only, or not supported at all, which only applies to very old devices or browsers with WebGL disabled.</p>
+            <h4>WebGL Version and WebGL Support Level</h4>
+            <p>The panel asks for a WebGL 2 context first and falls back to WebGL 1. WebGL Version shows which one the browser provided. WebGL Support Level reads Full WebGL 2.0 Support, WebGL 1.0 Support Only, or No WebGL Support. A browser with WebGL turned off, or no working graphics driver, reads the last one. WebGL 2 adds built-in instanced drawing, multiple render targets, depth textures and a newer shading language.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>GLSL Version &amp; WebGPU</h4>
-            <p>GLSL version identifies the shading language version your GPU's driver supports. WebGPU is the next-generation graphics API succeeding WebGL, offering lower CPU overhead and compute shader support. It's currently available in Chrome and Edge on modern hardware; Safari has partial support; Firefox is still implementing it.</p>
+            <h4>GLSL Version</h4>
+            <p>The version string of the shading language the browser reports for its graphics context, for example GLSL ES 3.00 for WebGL 2 and GLSL ES 1.00 for WebGL 1. If the browser gives no value, the panel shows the standard version for the WebGL version it got.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>WebGPU Supported, WebGPU Vendor and WebGPU Architecture</h4>
+            <p>WebGPU is the newer graphics and compute interface that follows WebGL. Supported means the browser handed back a GPU adapter. As of late 2026 it is on by default in Chrome and Edge on desktop and on Android 12 and later with Qualcomm or ARM GPUs, in Safari 26 on macOS, iOS and iPadOS, and in Firefox on Windows and Apple-silicon Macs, with Linux still limited. Not Supported can therefore mean an older browser, an unsupported system or a driver problem. Vendor and Architecture come from the adapter's information, which browsers often shorten or leave blank, in which case the row shows a dash.</p>
           </div>
         </div>
-
         <div class="ndic-explain-group">
           <h3 class="ndic-explain-group-title">Rendering Capabilities</h3>
           <div class="ndic-explain-item">
-            <h4>Hardware Acceleration, Antialiasing &amp; Shader Precision</h4>
-            <p>Hardware acceleration confirms rendering is GPU-driven rather than software fallback. Antialiasing (MSAA) tells you whether the GPU is performing multi-sample anti-aliasing by default. Shader precision indicates whether the GPU supports full 32-bit float precision in fragment shaders — lower precision on mobile hardware causes subtle rendering differences that some WebGL applications can use as a fingerprinting signal.</p>
+            <h4>Hardware Acceleration</h4>
+            <p>Enabled when the GPU vendor and renderer names do not point to software drawing, and Disabled when they name a software renderer such as SwiftShader, llvmpipe or Microsoft's Basic Render Driver. It is inferred from those names, not timed. When graphics acceleration is off, or the driver is blocked, the browser draws pages on the CPU, which is slower and uses more power. A Disabled result takes 25 points off the Rendering Score.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Max Texture Size &amp; Max Viewport Size</h4>
-            <p>Max texture size is the largest single texture dimension the GPU supports — higher values indicate more powerful hardware. Consumer GPUs typically support 8192 or 16384; mobile hardware often maxes at 4096. Max viewport is the largest framebuffer the GPU can render into simultaneously.</p>
+            <h4>Antialiasing</h4>
+            <p>Yes means the browser granted antialiasing for the test canvas, which the panel requests. It describes the browser's default setting for new canvases, not a measure of how smooth your games will look.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Depth Buffer Bits, Stencil Buffer Bits &amp; Max Anisotropy</h4>
-            <p>Depth buffer bits controls the precision of depth testing in 3D scenes. Stencil buffer bits are used for masking and special rendering effects. Max anisotropy is the maximum level of anisotropic texture filtering supported — higher values improve texture clarity at oblique viewing angles. These together characterise the GPU's 3D rendering precision ceiling.</p>
+            <h4>Shader Precision</h4>
+            <p>High when the GPU supports full-precision floating-point math in shaders, Medium when only half precision is available, and Low otherwise. Most current GPUs report High. Older or small mobile GPUs may report Medium, which can cause visible differences in how some 3D scenes render.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Extension Count &amp; Key Extensions</h4>
-            <p>WebGL extensions add capabilities beyond the core specification. The total count, combined with which specific extensions are present, is a fingerprinting signal — the exact combination varies significantly across GPU vendors, driver versions, and operating systems. Float textures, depth textures, draw buffers, instancing, and compressed textures are the most diagnostic extensions shown here.</p>
+            <h4>Max Texture Size and Max Viewport Size</h4>
+            <p>Max Texture Size is the largest single image dimension the GPU accepts, such as 16384 pixels. Max Viewport Size is the largest drawing area it reports, often 32767 by 32767. Both are limits the driver advertises, not a measure of speed. Most current devices report 8192 or 16384, and small or older mobile GPUs often report 4096.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Depth Buffer Bits and Stencil Buffer Bits</h4>
+            <p>Precision of the depth and stencil buffers on the test canvas, as the browser granted them when asked for both. Nearly every device reports 24 and 8. These are the browser's choice for a default canvas, not the largest the GPU could do.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Max Anisotropy and Anisotropic Filtering</h4>
+            <p>Anisotropic Filtering is Yes when the browser lists the anisotropic filtering extension, which keeps textures sharp at steep viewing angles. Max Anisotropy is the highest level it reports, commonly 16, and shows a dash when the extension is missing.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>WebGL Extensions Count</h4>
+            <p>How many optional WebGL extensions the browser lists for this context. The number depends on the browser, the GPU, the driver and the WebGL version. The same GPU can list fewer extensions in WebGL 2 than in WebGL 1, because features such as instancing become built in and drop off the list. Compare it only between like setups. It is also one of the more distinctive values for fingerprinting.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Float Textures, Depth Textures, Multiple Draw Buffers, Instanced Rendering and Compressed Textures</h4>
+            <p>Yes or No for five features that 3D engines depend on. In WebGL 2, floating-point textures, depth textures, multiple draw buffers and instanced rendering are built in, so they read Yes. In WebGL 1 each reads Yes only if the browser lists its extension. Compressed Textures is Yes when any texture compression format is listed, such as S3TC, ETC or ASTC. A No on a WebGL 1 device usually means older hardware or a restricted driver.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">Rendering Score and Graphics Tier</h3>
+          <div class="ndic-explain-item">
+            <h4>Rendering Score</h4>
+            <p>A 100-point checklist of capabilities. WebGL version gives 30 points for WebGL 2 or 15 for WebGL 1. Hardware Acceleration gives 25. Shader Precision gives 15 for High or 8 for Medium. Max Texture Size gives 10 for 16384 or more, 7 for 8192, 4 for 4096 and 2 for 2048. Extension count gives 10 for 40 or more, 7 for 25, 4 for 15 and 2 for 5. Max Anisotropy gives 5 for 16, 3 for 8 and 1 for any. WebGPU gives 5. The Graphics Tier is Ultra from 90, Advanced from 70, Standard from 40 and Basic below. The same score is shown in the panel header.</p>
           </div>
         </div>
       </section>
@@ -230,13 +317,42 @@
       <section class="ndic-explain-section">
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Bigger Picture</div>
-          <h2 class="ndic-explain-title">Why Your GPU Is One of the Most Identifying Things About Your Browser</h2>
+          <h2 class="ndic-explain-title">What Graphics Data Reveals Beyond Your Specs</h2>
         </div>
         <div class="ndic-explain-item">
-          <h4>GPU strings are highly unique and hard to spoof without breaking rendering</h4>
-          <p>The WebGL renderer string is one of the most identifying pieces of data a browser can expose. Unlike a screen resolution or timezone, which millions of devices share, the specific combination of GPU vendor, renderer string, GLSL version, and extension set is often unique to a narrow set of hardware configurations. Spoofing it requires either blocking WebGL entirely or substituting a generic string — both of which are themselves distinctive signals.</p>
+          <h4>It is a strong part of your fingerprint</h4>
+          <p>The combination of GPU vendor, renderer, shading-language version, limits and extension list narrows a browser down to a small group of devices. Hiding it means blocking WebGL or substituting a generic string, and both are distinctive in their own way. A rendered test scene can also differ slightly between GPU models and drivers, which fingerprinting scripts use as well.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>What the score can and cannot tell you</h4>
+          <p>The Rendering Score checks capabilities, so almost any current GPU with hardware acceleration scores 85 or more. The real differences it separates are software rendering, WebGL 1 only and very old devices. It cannot tell a mid-range phone from a high-end graphics card, and it is not a benchmark of speed.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>Why a laptop can show a different GPU than you expect</h4>
+          <p>Laptops with an integrated and a separate GPU share the work. The panel asks the browser for its high-performance option, but the operating system and browser choose which GPU serves the test. The row shows the one actually used, which is not always the one you would pick.</p>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Worked Examples</div>
+<h2 class="ndic-explain-title">What Typical Results Look Like</h2>
+<p class="ndic-explain-lead">Typical readings for four setups. Sample values: an NVIDIA desktop with 16384-pixel textures and 38 extensions, a mid-range Android phone with 4096-pixel textures and 28 extensions, a software renderer, and an older phone limited to WebGL 1. The scores come from the panel's own formula.</p>
+</div>
+<div class="ndic-compare-wrap"><table class="ndic-compare-table">
+<thead><tr><th scope="col">Reading</th><th scope="col">NVIDIA desktop</th><th scope="col">Mid-range Android</th><th scope="col">Software renderer</th><th scope="col">Older phone, WebGL 1</th></tr></thead>
+<tbody>
+<tr><th scope="row">WebGL Version</th><td>WebGL 2.0</td><td>WebGL 2.0</td><td>WebGL 2.0</td><td>WebGL 1.0</td></tr>
+<tr><th scope="row">Hardware Acceleration</th><td>Enabled</td><td>Enabled</td><td>Disabled</td><td>Enabled</td></tr>
+<tr><th scope="row">Shader Precision</th><td>High</td><td>High</td><td>High</td><td>Medium</td></tr>
+<tr><th scope="row">Max Texture Size</th><td>16384px</td><td>4096px</td><td>8192px</td><td>4096px</td></tr>
+<tr><th scope="row">Extensions Count</th><td>38</td><td>28</td><td>30</td><td>20</td></tr>
+<tr><th scope="row">WebGPU Supported</th><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><th scope="row">Instanced Rendering</th><td>Yes</td><td>Yes</td><td>Yes</td><td>If listed</td></tr>
+<tr><th scope="row">Rendering Score</th><td>97</td><td>86</td><td>64</td><td>56</td></tr>
+<tr><th scope="row">Graphics Tier</th><td>Ultra</td><td>Advanced</td><td>Standard</td><td>Standard</td></tr>
+</tbody></table></div>
+</section>
 
       <section class="ndic-faq-section">
         <div class="ndic-faq-section-header">
@@ -246,31 +362,58 @@
         <div class="ndic-faq-list">
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
-              <span>Why does my GPU show as "Google Inc." instead of my real GPU?</span>
+              <span>Why does my GPU show as "Google" instead of my real GPU?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Some browsers deliberately return generic vendor and renderer strings to reduce fingerprint surface. Firefox with resistFingerprinting enabled and Tor Browser both do this. Seeing a generic string confirms those privacy protections are working as intended.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Most often your browser is drawing with a software renderer such as SwiftShader, which reports itself as Google. That usually means hardware acceleration is off or the graphics driver is blocked, and the Hardware Acceleration row will read Disabled. Some privacy browsers and fingerprinting protections also return generic names on purpose.</div></div>
           </div>
+
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
               <span>What is WebGPU and is it available now?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">WebGPU is the modern successor to WebGL, offering better performance and compute shader support. It's available in Chrome 113 and later on Windows, macOS, and ChromeOS; Safari has partial support; Firefox is still implementing it. Older devices or browsers will show "Not Supported."</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">WebGPU is the newer graphics and compute interface that follows WebGL. It is on by default in Chrome and Edge, Safari 26 and Firefox on Windows and Apple-silicon Macs, with Linux support still limited. Older browsers, systems and drivers read Not Supported.</div></div>
           </div>
+
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
               <span>Does hardware acceleration affect browser performance?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Yes, significantly. Hardware acceleration offloads compositing, animations, and video decoding from the CPU to the GPU, reducing CPU usage and enabling smoother rendering. When it's absent or disabled, the browser falls back to software rendering which is much slower and uses more battery on mobile devices.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Yes, a lot. Hardware acceleration moves drawing, animation and video work from the CPU to the GPU, which gives smoother pages and uses less power. Without it the browser falls back to software rendering, which is slower and drains a phone battery faster.</div></div>
           </div>
+
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
               <span>Can the GPU be used to fingerprint me across sites?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Yes. WebGL canvas fingerprinting uses the GPU's rendering output — not just its name — and the exact pixel output of a test scene varies per GPU model and driver version. Combined with the vendor string and extension list, GPU data is one of the most stable cross-site identifiers available without cookies.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Yes. The GPU vendor, renderer, limits and extension list are stable across sites, and a rendered test scene can differ slightly between GPU models and drivers. That makes them a strong identifier without cookies, and you cannot clear them like cookies.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Is the Rendering Score a benchmark?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. It adds points for capabilities such as WebGL 2, hardware acceleration and WebGPU, so a current mid-range phone and a high-end graphics card both score high. What it separates are software rendering, WebGL 1 only devices and very old hardware.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does the extension count differ between browsers?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The list depends on the browser, GPU, driver and WebGL version. WebGL 2 builds in several features that WebGL 1 lists as extensions, so the same GPU can show a lower count there. Compare counts only on similar setups.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>How do I turn hardware acceleration back on?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Look for a setting named something like use hardware acceleration when available, usually under System or Performance in your browser's settings, and restart the browser after changing it. If it turns itself off or the row stays Disabled, an outdated or blocked graphics driver is the usual cause, and updating the driver helps.</div></div>
           </div>
         </div>
       </section>
@@ -278,11 +421,35 @@
       <section class="ndic-citation-section">
         <div class="ndic-citation-label">Methodology Sources</div>
         <div class="ndic-citation-list">
-          <div class="ndic-citation-item"><span class="ndic-citation-num">01</span><span class="ndic-citation-link">Khronos Group WebGL 1.0 and 2.0 specifications</span></div>
-          <div class="ndic-citation-item"><span class="ndic-citation-num">02</span><span class="ndic-citation-link">W3C WebGPU specification</span></div>
-          <div class="ndic-citation-item"><span class="ndic-citation-num">03</span><span class="ndic-citation-link">Published research on WebGL-based canvas and GPU fingerprinting</span></div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">01</span>
+            <span class="ndic-citation-link">Khronos WebGL specification and extension registry</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">02</span>
+            <span class="ndic-citation-link">W3C WebGPU specification</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">03</span>
+            <span class="ndic-citation-link">IntelReap's own rules for hardware acceleration, the Rendering Score and the Graphics Tier</span>
+          </div>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Keep Exploring</div>
+<h2 class="ndic-explain-title">Related reading</h2>
+</div>
+<ul class="ndic-related-list">
+<li><a href="/learn/what-is-a-gpu">What a GPU is</a></li>
+<li><a href="/guides/how-to-enable-webgl">How to enable WebGL</a></li>
+<li><a href="/guides/gpu-troubleshooting-guide">GPU troubleshooting guide</a></li>
+<li><a href="/intelligence/device">Device panel: what your browser says about your device</a></li>
+<li><a href="/intelligence/rendering-speed">Rendering Speed panel: how fast your device draws pages</a></li>
+<li><a href="/intelligence/capability">Capability panel: what your browser supports</a></li>
+</ul>
+</section>
 
       <div id="dynamic-internal-links"></div>
     </div>
