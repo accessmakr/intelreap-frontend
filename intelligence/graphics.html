@@ -255,7 +255,7 @@
           <h3 class="ndic-explain-group-title">GPU Identity</h3>
           <div class="ndic-explain-item">
             <h4>GPU Vendor and GPU Renderer</h4>
-            <p>Read through the browser's debug renderer information. Vendor is the maker, such as NVIDIA, AMD, Intel, Apple, Qualcomm or ARM, and Renderer is the model with technical noise removed, for example Adreno 740 or Apple M2. Chrome reports GPUs through ANGLE, a translation layer, and the panel reads through it. A software renderer shows up as Google or Mesa, with names like SwiftShader or llvmpipe. Some browsers and privacy modes return a generic name on purpose, so the row shows what the browser chooses to say, not a hardware test. On laptops with two GPUs it shows whichever one the browser used for this test.</p>
+            <p>Read through the browser's debug renderer information. Vendor is the maker, such as NVIDIA, AMD, Intel, Apple, Qualcomm or ARM, and Renderer is the model with technical noise removed, for example Adreno 740 or Apple M2. Chrome reports GPUs through ANGLE, a translation layer, and the panel reads through it. A software renderer shows up as Google or Mesa, with names like SwiftShader or llvmpipe. Some browsers and privacy modes return a generic name on purpose, so the row shows what the browser chooses to say, not a hardware test. Older Chrome versions report only Google as the vendor, so the panel then takes the maker from the renderer name. On laptops with two GPUs it shows whichever one the browser used for this test.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>WebGL Version and WebGL Support Level</h4>

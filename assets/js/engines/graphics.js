@@ -87,8 +87,19 @@ const GraphicsEngine = (() => {
       rendererRaw = gl.getParameter(gl.RENDERER)
     }
 
+    // Older Chrome reports only "Google Inc." as the vendor and names the
+    // maker in the renderer, for example ANGLE (NVIDIA GeForce GTX 1050 Ti,
+    // OpenGL 4.5). Use the renderer then. A software renderer (Google
+    // SwiftShader) still reads Google.
+    let vendorName = normalizeGPUVendor(vendorRaw)
+    if (vendorName === 'Google' && rendererRaw) {
+      const fromRenderer = normalizeGPUVendor(rendererRaw)
+      const known = ['NVIDIA', 'AMD', 'Intel', 'Apple', 'Qualcomm', 'ARM',
+        'Imagination Technologies', 'Vivante', 'Broadcom']
+      if (known.includes(fromRenderer)) vendorName = fromRenderer
+    }
     return {
-      gpuVendor: normalizeGPUVendor(vendorRaw),
+      gpuVendor: vendorName,
       gpuRenderer: normalizeGPURenderer(
         rendererRaw
       ),
@@ -171,7 +182,12 @@ const GraphicsEngine = (() => {
       }
       parts.push(current)
 
-      let model = (parts[1] || parts[0] || '').trim()
+      // Older Chrome writes ANGLE (Model, API version) with no separate
+      // vendor part; then the model is the first part, not the second.
+      const apiOnly = (t) => /^(OpenGL|Direct3D|D3D|Vulkan|Metal)/i.test(String(t || '').trim())
+      let model = (parts.length === 2 && apiOnly(parts[1])
+        ? parts[0]
+        : (parts[1] || parts[0] || '')).trim()
       model = model.replace(/^ANGLE Metal Renderer:\s*/i, '')
       const vulkan = model.match(
         /^Vulkan\s+[\d.]+\s*\((.*)\)$/i
@@ -413,7 +429,6 @@ const GraphicsEngine = (() => {
     // Software renderers
     const softwareIndicators = [
       'microsoft basic render',
-      'warp',
       'llvmpipe',
       'softpipe',
       'mesa offscreen',
@@ -423,7 +438,7 @@ const GraphicsEngine = (() => {
 
     const isSoftware = softwareIndicators.some(
       indicator => v.includes(indicator)
-    )
+    ) || /\bwarp\b/.test(v)
 
     return isSoftware ? 'Disabled' : 'Enabled'
   }
