@@ -87,8 +87,19 @@ const GraphicsEngine = (() => {
       rendererRaw = gl.getParameter(gl.RENDERER)
     }
 
+    // Older Chrome reports only "Google Inc." as the vendor and names the
+    // maker in the renderer, for example ANGLE (NVIDIA GeForce GTX 1050 Ti,
+    // OpenGL 4.5). Use the renderer then. A software renderer (Google
+    // SwiftShader) still reads Google.
+    let vendorName = normalizeGPUVendor(vendorRaw)
+    if (vendorName === 'Google' && rendererRaw) {
+      const fromRenderer = normalizeGPUVendor(rendererRaw)
+      const known = ['NVIDIA', 'AMD', 'Intel', 'Apple', 'Qualcomm', 'ARM',
+        'Imagination Technologies', 'Vivante', 'Broadcom']
+      if (known.includes(fromRenderer)) vendorName = fromRenderer
+    }
     return {
-      gpuVendor: normalizeGPUVendor(vendorRaw),
+      gpuVendor: vendorName,
       gpuRenderer: normalizeGPURenderer(
         rendererRaw
       ),
@@ -103,14 +114,14 @@ const GraphicsEngine = (() => {
     const r = raw.toLowerCase()
 
     if (r.includes('nvidia')) return 'NVIDIA'
-    if (r.includes('amd') ||
-        r.includes('ati')) return 'AMD'
+    // whole words only: "ati" is inside "Corporation" and "Imagination",
+    // which made Intel, Microsoft, Broadcom, Vivante and Imagination read AMD
+    if (/\bamd\b|\bati\b|advanced micro devices|radeon/.test(r)) return 'AMD'
     if (r.includes('intel')) return 'Intel'
     if (r.includes('apple')) return 'Apple'
     if (r.includes('qualcomm') ||
         r.includes('adreno')) return 'Qualcomm'
-    if (r.includes('arm') ||
-        r.includes('mali')) return 'ARM'
+    if (/\barm\b|\bmali\b/.test(r)) return 'ARM'
     if (r.includes('imagination') ||
         r.includes('powervr')) {
       return 'Imagination Technologies'
@@ -171,7 +182,12 @@ const GraphicsEngine = (() => {
       }
       parts.push(current)
 
-      let model = (parts[1] || parts[0] || '').trim()
+      // Older Chrome writes ANGLE (Model, API version) with no separate
+      // vendor part; then the model is the first part, not the second.
+      const apiOnly = (t) => /^(OpenGL|Direct3D|D3D|Vulkan|Metal)/i.test(String(t || '').trim())
+      let model = (parts.length === 2 && apiOnly(parts[1])
+        ? parts[0]
+        : (parts[1] || parts[0] || '')).trim()
       model = model.replace(/^ANGLE Metal Renderer:\s*/i, '')
       const vulkan = model.match(
         /^Vulkan\s+[\d.]+\s*\((.*)\)$/i
@@ -307,7 +323,7 @@ const GraphicsEngine = (() => {
   // EXTENSION DETECTION
   // ───────────────────────────────────────
 
-  const collectExtensions = (gl) => {
+  const collectExtensions = (gl, version) => {
     if (!gl) return { count: 0, list: [] }
 
     try {
@@ -319,19 +335,21 @@ const GraphicsEngine = (() => {
         hasAnisotropy: extensions.some(e =>
           e.includes('texture_filter_anisotropic')
         ),
-        hasFloatTextures: extensions.some(e =>
+        // WebGL2 has these built in, so its extension list does not
+        // include them. Without this they read No on every WebGL2 device.
+        hasFloatTextures: version === 2 || extensions.some(e =>
           e.includes('OES_texture_float')
         ),
-        hasDepthTextures: extensions.some(e =>
+        hasDepthTextures: version === 2 || extensions.some(e =>
           e.includes('WEBGL_depth_texture')
         ),
-        hasDrawBuffers: extensions.some(e =>
+        hasDrawBuffers: version === 2 || extensions.some(e =>
           e.includes('WEBGL_draw_buffers')
         ),
-        hasInstancing: extensions.some(e =>
+        hasInstancing: version === 2 || extensions.some(e =>
           e.includes('ANGLE_instanced_arrays')
         ),
-        hasVAO: extensions.some(e =>
+        hasVAO: version === 2 || extensions.some(e =>
           e.includes('OES_vertex_array_object')
         ),
         hasCompressedTextures: extensions.some(e =>
@@ -399,16 +417,18 @@ const GraphicsEngine = (() => {
   // ───────────────────────────────────────
 
   const detectHardwareAcceleration = (
-    vendorRaw
+    vendorRaw,
+    rendererRaw
   ) => {
-    if (!vendorRaw) return 'Unknown'
-
-    const v = vendorRaw.toLowerCase()
+    if (!vendorRaw && !rendererRaw) return 'Unknown'
+    // Software renderers are named in the renderer string (for example
+    // SwiftShader or llvmpipe); the vendor alone is often just "Google"
+    // or "Mesa". Both are checked.
+    const v = `${vendorRaw || ''} ${rendererRaw || ''}`.toLowerCase()
 
     // Software renderers
     const softwareIndicators = [
       'microsoft basic render',
-      'warp',
       'llvmpipe',
       'softpipe',
       'mesa offscreen',
@@ -418,7 +438,7 @@ const GraphicsEngine = (() => {
 
     const isSoftware = softwareIndicators.some(
       indicator => v.includes(indicator)
-    )
+    ) || /\bwarp\b/.test(v)
 
     return isSoftware ? 'Disabled' : 'Enabled'
   }
@@ -514,10 +534,10 @@ const GraphicsEngine = (() => {
       return {
         webgpuSupported: true,
         webgpuAdapter: {
-          vendor: info?.vendor || 'Unknown',
+          vendor: info?.vendor || null,
           architecture:
-            info?.architecture || 'Unknown',
-          device: info?.device || 'Unknown',
+            info?.architecture || null,
+          device: info?.device || null,
           description:
             info?.description || null
         }
@@ -638,7 +658,7 @@ const GraphicsEngine = (() => {
       detectShaderPrecision(gl)
 
     // Extensions
-    const extensions = collectExtensions(gl)
+    const extensions = collectExtensions(gl, version)
 
     // Anisotropy
     const maxAnisotropy =
@@ -652,7 +672,8 @@ const GraphicsEngine = (() => {
     // Hardware acceleration
     const hardwareAcceleration =
       detectHardwareAcceleration(
-        gpuInfo.gpuVendorRaw
+        gpuInfo.gpuVendorRaw,
+        gpuInfo.gpuRendererRaw
       )
 
     // Antialiasing
