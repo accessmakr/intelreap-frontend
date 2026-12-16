@@ -68,8 +68,10 @@ const Canvas7 = (() => {
         : 'var(--color-success)'
     )
 
+    // The real comparison is made by the VPN engine (the public addresses
+    // WebRTC reports against the addresses this site sees)
     setText('c7-webrtc-ip-match',
-      sec.webrtcIpMatch || '—'
+      (STATE.vpn && STATE.vpn.webrtcMatch) || sec.webrtcIpMatch || '—'
     )
 
     // Storage access

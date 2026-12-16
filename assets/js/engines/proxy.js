@@ -477,6 +477,9 @@ const ProxyEngine = (() => {
     if (typeof Canvas3 !== 'undefined') {
       Canvas3.render()
     }
+    if (typeof Canvas7 !== 'undefined' && Canvas7.render) {
+      try { Canvas7.render() } catch (e) { /* the panel may not be ready */ }
+    }
   }
 
   // ───────────────────────────────────────

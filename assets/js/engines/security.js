@@ -119,7 +119,7 @@ const SecurityEngine = (() => {
         webrtcExposure: 'Safe',
         localIp: null,
         publicIpViaWebRTC: null,
-        webrtcIpMatch: 'Unknown',
+        webrtcIpMatch: null,
         localIPs: [],
         publicIPs: [],
         webrtcPublicIPs: []
@@ -228,6 +228,72 @@ const SecurityEngine = (() => {
   // STORAGE ACCESS DETECTION
   // ───────────────────────────────────────
 
+  // A page cannot test third-party cookies without loading something from
+  // another site, which this panel does not do. So the answer comes from
+  // the browser's own default: Safari and every iPhone browser (WebKit)
+  // block them, Brave blocks them, and Firefox gives each site its own
+  // separate cookie jar so they cannot follow you. Chrome, Edge and the
+  // others allow them unless you changed the setting (Chrome blocks them in
+  // Incognito, which a page cannot see).
+  const inferThirdPartyCookies = () => {
+    if (!navigator.cookieEnabled) return 'Blocked'
+    const ua = navigator.userAgent || ''
+    const isBrave = typeof navigator.brave !== 'undefined'
+    const isFirefox = /Firefox\/|FxiOS\//.test(ua)
+    const isWebKitOnly = /Safari\//.test(ua) &&
+      !/Chrome\/|Chromium\/|CriOS\/|Edg\/|EdgA\/|OPR\/|SamsungBrowser\//.test(ua)
+    const isIOS = /iPhone|iPad|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    if (isBrave || isFirefox || isWebKitOnly || isIOS) return 'Blocked'
+    return 'Likely Enabled'
+  }
+
+  // IndexedDB: opening a database is the real test. The API existing is not
+  // enough, because with cookies blocked or in some private modes it exists
+  // but refuses to open.
+  const probeIndexedDB = () => new Promise((resolve) => {
+    if (!('indexedDB' in window)) return resolve('Unavailable')
+    let done = false
+    const finish = (v) => { if (!done) { done = true; resolve(v) } }
+    const timer = setTimeout(() => finish('Blocked'), 2000)
+    try {
+      const req = indexedDB.open('__ndic_idb_test')
+      req.onsuccess = () => {
+        clearTimeout(timer)
+        try { req.result.close(); indexedDB.deleteDatabase('__ndic_idb_test') } catch (e) { /* ignore */ }
+        finish('Available')
+      }
+      req.onerror = () => { clearTimeout(timer); finish('Blocked') }
+      req.onblocked = () => { clearTimeout(timer); finish('Blocked') }
+    } catch (e) {
+      clearTimeout(timer); finish('Blocked')
+    }
+  })
+
+  // The page's own response headers. JavaScript cannot read the headers of
+  // the page it is running on, but one same-origin HEAD request for the page
+  // returns them, so Referrer Policy and Content Security Policy can be
+  // reported as the site really sends them. Fails quietly to the old checks.
+  const readOwnHeaders = async () => {
+    try {
+      const ctl = new AbortController()
+      const timer = setTimeout(() => ctl.abort(), 2500)
+      const res = await fetch(window.location.href, {
+        method: 'HEAD',
+        credentials: 'omit',
+        signal: ctl.signal
+      })
+      clearTimeout(timer)
+      return {
+        read: true,
+        referrerPolicy: res.headers.get('referrer-policy'),
+        csp: res.headers.get('content-security-policy')
+      }
+    } catch (e) {
+      return { read: false }
+    }
+  }
+
   const detectStorageAccess = () => {
     // localStorage
     let localStorageAccess = 'Unavailable'
@@ -284,10 +350,7 @@ const SecurityEngine = (() => {
     // Cannot directly test without
     // cross-origin iframe
     // We infer from browser/context
-    const thirdPartyCookies =
-      navigator.cookieEnabled
-        ? 'Likely Enabled'
-        : 'Blocked'
+    const thirdPartyCookies = inferThirdPartyCookies()
 
     return {
       localStorageAccess,
@@ -399,7 +462,11 @@ const SecurityEngine = (() => {
   // REFERRER POLICY DETECTION
   // ───────────────────────────────────────
 
-  const detectReferrerPolicy = () => {
+  const detectReferrerPolicy = (headers) => {
+    // The header the page was served with comes first
+    if (headers && headers.read && headers.referrerPolicy) {
+      return { referrerPolicy: headers.referrerPolicy }
+    }
     // Check meta tag
     const metaReferrer = document.querySelector(
       'meta[name="referrer"]'
@@ -428,7 +495,10 @@ const SecurityEngine = (() => {
   // CSP DETECTION
   // ───────────────────────────────────────
 
-  const detectCSP = () => {
+  const detectCSP = (headers) => {
+    if (headers && headers.read && headers.csp) {
+      return { cspPresence: 'Present (Header)', cspType: 'header' }
+    }
     // Check meta tag CSP
     const metaCSP = document.querySelector(
       'meta[http-equiv="Content-Security-Policy"]'
@@ -441,8 +511,11 @@ const SecurityEngine = (() => {
       }
     }
 
-    // Cannot read CSP headers from JavaScript
-    // We can only check meta tag
+    // The headers were read and none is a CSP: the page sends none.
+    // If they could not be read, say so.
+    if (headers && headers.read) {
+      return { cspPresence: 'Not Set', cspType: null }
+    }
     return {
       cspPresence: 'Not Detectable via JS',
       cspType: null
@@ -492,6 +565,13 @@ const SecurityEngine = (() => {
 
   const computeSecurityScore = (data) => {
     let score = 0
+    // Points that could be earned on this browser. A check the browser
+    // cannot answer is left out of both sides, so it neither helps nor hurts.
+    let possible = 20 + 10 + 20 + 10 + 5 + 5
+    const decided = (v) => v === 'granted' || v === 'denied' || v === 'prompt'
+    if (decided(data.cameraPermission)) possible += 5
+    if (decided(data.microphonePermission)) possible += 5
+    if (decided(data.locationPermission)) possible += 5
     const flags = []
     const warnings = []
 
@@ -530,15 +610,10 @@ const SecurityEngine = (() => {
       score += 5
     }
 
-    // Storage access controlled (10 points)
-    // Full access is expected and fine
-    // Blocked suggests privacy mode
-    if (data.localStorageAccess === 'Available') {
-      score += 5
-    }
-    if (data.cookieAccess === 'Available') {
-      score += 5
-    }
+    // Storage access is shown on its own rows but does not score:
+    // blocking cookies or storage is not a security weakness, and it
+    // used to cost 10 points.
+
 
     // Camera not granted (5 points)
     if (
@@ -581,10 +656,9 @@ const SecurityEngine = (() => {
       score += 5
     }
 
-    // The signals above add up to 95 raw points.
-    // Scale to a 0-100 score so a clean scan
-    // can reach 100.
-    score = Math.round((score / 95) * 100)
+    // Scale the points earned to the points that could be earned
+    // here, so a clean scan can reach 100.
+    score = Math.round((score / possible) * 100)
 
     // Determine risk level
     let riskLevel = 'Low'
@@ -615,10 +689,13 @@ const SecurityEngine = (() => {
     const mixedContentData = detectMixedContent()
     const storageData = detectStorageAccess()
     const dntData = detectDoNotTrack()
-    const referrerData = detectReferrerPolicy()
-    const cspData = detectCSP()
+    const ownHeaders = await readOwnHeaders()
+    const referrerData = detectReferrerPolicy(ownHeaders)
+    const cspData = detectCSP(ownHeaders)
     const fingerprintData =
       detectFingerprintSurface()
+    storageData.indexedDbAccess = await probeIndexedDB()
+
 
     // Run async checks in parallel
     const [webrtcData, permissionsData] =
@@ -701,7 +778,11 @@ const SecurityEngine = (() => {
     detectHTTPS,
     detectWebRTCExposure,
     parseWebRTCPublicAddress,
-    detectStorageAccess,
+        detectStorageAccess,
+    probeIndexedDB,
+    readOwnHeaders,
+    inferThirdPartyCookies,
+    computeSecurityScore,
     detectPermissions,
     detectMixedContent,
     detectDoNotTrack,
