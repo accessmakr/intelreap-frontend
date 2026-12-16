@@ -214,7 +214,7 @@ Metrics are from the audit. "Defects" come from headings, structure and metrics;
 - **Retrofit work:** Add: GPU vs CPU parallelism, integrated vs dedicated memory, live "what GPU does my browser see" via the Graphics panel engine. Verify technical claims.
 - **Diagrams (purpose of each):** Teaches: many simple workers vs few complex ones; Teaches: integrated shares system RAM, dedicated has VRAM
 
-### A9 GPU troubleshooting
+### A9 GPU troubleshooting (REDONE 2026-12-16, queue item 9)
 - **URL:** `/guides/gpu-troubleshooting-guide`
 - **Current state:** 2914 words, 10 sections, 3 table(s), 0 diagrams, 12 FAQs, 4 in-text links, no TOC
 - **Mapped keywords:** no Semrush data supplied
@@ -222,6 +222,7 @@ Metrics are from the audit. "Defects" come from headings, structure and metrics;
 - **Defects found:** A question dump: 9+ unrelated intents on one page, long (2,914 words).
 - **Retrofit work:** Decision D-3: split into focused pages or keep as a short index with each answer linking out. Needs keyword data to choose.
 - **Diagrams (purpose of each):** Teaches: diagnosis flow for high GPU usage
+- **Status:** REDONE 2026-12-16 (queue item 9), built from `specs/gpu_fix.py`, `gputs_figs.py` and `mobile/gpu_troubleshooting_guide.py`. Every old topic kept; nothing cut (D-3: one symptom-to-fix guide, no split). Title "GPU Troubleshooting: Fix Common GPU Problems" (56 with suffix); description 152 (was 188); quick answer 59 words. 9 sections, 18 FAQs, 15 cited sources, 4 diagrams (desktop and phone drawn separately), tool = browser-only symptom picker (8 symptoms, steps checked in a real browser: 4,5,4,5,4,4,4,3), panel pointer = Graphics panel, 4 inline links (what-is-a-gpu twice, how-to-enable-webgl, device fingerprinting). Generator count 4,135 words (old page 2,914 by the queue's method, so not comparable; no words were removed for length). Three page-1 leaders read in full (RigSync, ITU Online, Make Tech Easier): all use an ordered rule-out-look-alikes path, none cite primary sources, none has a tool or diagrams. Claims corrected from sources: HAGS hardware list and input-lag claim removed (Microsoft's 2020 post lists neither); 'Ti = a larger die' removed (RTX 4070, 4070 SUPER and 4070 Ti share the AD104 chip per TechPowerUp, a secondary source); Resource Monitor GPU tab removed (Microsoft documents Task Manager's Processes and Details tabs); 'reset shortcut loses no work' removed (Microsoft does not say that); 'undervolting causes no permanent damage' removed (AMD's article warns about use outside factory settings); Minecraft section rewritten to Mojang's 21 July 2026 requirements. Sources opened and read: Microsoft TDR, black-screen, Task Manager and HAGS pages, Wagnardsoft DDU tutorial, AMD DH3-020, NVIDIA RTX 4070 family, Mojang, Corsair, NZXT, Engadget, TechPowerUp. Dropped because it could not be opened or verified: the Chromium bug-tracker comment about WebGL contexts, and Microsoft's shortcuts page. NOT done: AMD XT/XTX and laptop suffix rows (old table, unsourced, removed; restore with sources), NVIDIA undervolting steps, Bedrock and shader-pack claims, the 'gray failures' and 'fragmenting' queries (no primary source found). Not tested on a real PC.
 
 ### A10 How to enable WebGL
 - **URL:** `/guides/how-to-enable-webgl`
