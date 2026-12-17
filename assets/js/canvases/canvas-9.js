@@ -64,7 +64,11 @@ const Canvas9 = (() => {
       p.tlsHandshake !== null
         ? (p.tlsHandshake > 0
             ? formatTime(p.tlsHandshake)
-            : 'N/A (HTTP)')
+            // no handshake happened: on an HTTPS page the connection was
+            // reused or the page came from a cache, so it is not "HTTP"
+            : (window.location.protocol === 'https:'
+                ? 'Reused connection'
+                : 'N/A (HTTP)'))
         : '—'
     )
     setText('c9-request-time',

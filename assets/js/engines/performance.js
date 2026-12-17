@@ -30,8 +30,12 @@ const PerformanceEngine = (() => {
       nav.domainLookupStart
     )
 
+    // connectStart to connectEnd also covers the TLS handshake on HTTPS,
+    // which is reported separately below, so TCP stops where TLS starts
     const tcpConnection = Math.round(
-      nav.connectEnd -
+      (nav.secureConnectionStart > 0
+        ? nav.secureConnectionStart
+        : nav.connectEnd) -
       nav.connectStart
     )
 
@@ -44,9 +48,14 @@ const PerformanceEngine = (() => {
           )
         : 0
 
+    // Time To First Byte as the web defines it (and as DevTools, PageSpeed
+    // and CrUX report it): from the start of navigation to the first byte
+    // of the response, so it includes redirects, DNS, the connection, TLS
+    // and the wait for the server. It used to be only the wait after the
+    // request was sent, which made it identical to Request Time.
     const ttfb = Math.round(
       nav.responseStart -
-      nav.requestStart
+      nav.startTime
     )
 
     const requestTime = Math.round(
@@ -164,7 +173,9 @@ const PerformanceEngine = (() => {
         timing.domainLookupStart
       )),
       tcpConnection: Math.max(0, Math.round(
-        timing.connectEnd -
+        (timing.secureConnectionStart > 0
+          ? timing.secureConnectionStart
+          : timing.connectEnd) -
         timing.connectStart
       )),
       tlsHandshake: timing.secureConnectionStart > 0
@@ -175,7 +186,7 @@ const PerformanceEngine = (() => {
         : 0,
       ttfb: Math.max(0, Math.round(
         timing.responseStart -
-        timing.requestStart
+        start
       )),
       requestTime: Math.max(0, Math.round(
         timing.responseStart -
@@ -211,7 +222,7 @@ const PerformanceEngine = (() => {
   // Analyses all loaded resources
   // ───────────────────────────────────────
 
-  const analyzeResources = () => {
+  const analyzeResources = (documentSize = 0) => {
     const resources =
       performance.getEntriesByType('resource')
 
@@ -250,22 +261,35 @@ const PerformanceEngine = (() => {
     let slowestDuration = 0
     let largestSize = 0
 
+        let measurable = 0
+    let firstStart = Infinity
+    let lastEnd = 0
+
+    // What a resource is comes from its address first. initiatorType says
+    // what asked for it: "css" means a stylesheet asked for it (a font or a
+    // background image), not that it is a stylesheet, and fonts are
+    // reported as "css" as well.
+    const kindOf = (r) => {
+      const path = r.name.split('?')[0].split('#')[0].toLowerCase()
+      if (/\.(woff2?|ttf|otf|eot)$/.test(path) || r.initiatorType === 'font') return 'font'
+      if (/\.css$/.test(path)) return 'stylesheet'
+      if (/\.(m?js)$/.test(path) || r.initiatorType === 'script') return 'script'
+      if (/\.(png|jpe?g|gif|webp|avif|svg|ico|bmp)$/.test(path) ||
+          r.initiatorType === 'img' || r.initiatorType === 'image') return 'image'
+      if (r.initiatorType === 'fetch') return 'fetch'
+      if (r.initiatorType === 'xmlhttprequest') return 'xhr'
+      return 'other'
+    }
+
     for (const resource of resources) {
       // Count by type
-      switch (resource.initiatorType) {
+      switch (kindOf(resource)) {
         case 'script':
           scriptCount++
           break
-        case 'css':
-        case 'link':
-          if (
-            resource.name.includes('.css') ||
-            resource.initiatorType === 'css'
-          ) {
-            stylesheetCount++
-          }
+        case 'stylesheet':
+          stylesheetCount++
           break
-        case 'img':
         case 'image':
           imageCount++
           break
@@ -275,12 +299,20 @@ const PerformanceEngine = (() => {
         case 'fetch':
           fetchCount++
           break
-        case 'xmlhttprequest':
+        case 'xhr':
           xhrCount++
           break
         default:
           otherCount++
       }
+      // Cross-origin resources that do not allow timing report both sizes
+      // as 0, so they cannot be judged as cached or not
+      if (resource.transferSize > 0 || resource.decodedBodySize > 0) {
+        measurable++
+      }
+      if (resource.startTime < firstStart) firstStart = resource.startTime
+      if (resource.responseEnd > lastEnd) lastEnd = resource.responseEnd
+
 
       // Cache detection
       // transferSize 0 with decodedBodySize > 0
@@ -324,18 +356,21 @@ const PerformanceEngine = (() => {
       }
     }
 
-    const cacheHitRate = resources.length > 0
+    const cacheHitRate = measurable > 0
       ? Math.round(
-          (cacheHitCount / resources.length) * 100
+          (cacheHitCount / measurable) * 100
         )
       : 0
-
-    const pageWeight = totalDecodedSize > 0
+    // Uncompressed size of the page as the browser handled it: the HTML
+    // document plus everything it loaded. It used to leave out the document.
+    const pageWeight = (totalDecodedSize > 0
       ? totalDecodedSize
-      : totalTransferSize
+      : totalTransferSize) + (documentSize || 0)
 
     return {
       resourceCount: resources.length,
+      // time from the first sub-resource starting to the last one finishing
+      fetchWindow: Math.max(0, Math.round(lastEnd - firstStart)),
       pageWeight: pageWeight,
       pageWeightKB: Math.round(
         pageWeight / 1024
@@ -435,7 +470,9 @@ const PerformanceEngine = (() => {
     if (!timing.pageLoadTime) return 0
 
     const loadTime = timing.pageLoadTime
-    const ttfb = timing.ttfb || 0
+    // the 30-point part judges the wait for the server (Request Time),
+    // on the same scale as before TTFB was corrected
+    const ttfb = timing.requestTime || 0
     const domReady = timing.domContentLoaded || 0
 
     // Load time score (40 points)
@@ -515,7 +552,7 @@ const PerformanceEngine = (() => {
 
     // Collect all performance data
     const timingData = collectNavigationTiming()
-    const resourceData = analyzeResources()
+    const resourceData = analyzeResources(timingData.decodedBodySize)
     const memoryData = detectMemoryUsage()
     const runtimeData =
       await measureRuntimePerformance()
@@ -541,8 +578,11 @@ const PerformanceEngine = (() => {
       requestTime: timingData.requestTime,
       responseTime: timingData.responseTime,
       domProcessing: timingData.domProcessing,
-      resourceFetchTime:
-        timingData.resourceFetchTime,
+      // the window in which this page's sub-resources loaded (it used to be
+      // the fetch time of the HTML document alone)
+      resourceFetchTime: resourceData.resourceCount > 0
+        ? resourceData.fetchWindow
+        : 0,
       redirectTime: timingData.redirectTime,
       serviceWorkerTime:
         timingData.serviceWorkerTime,
