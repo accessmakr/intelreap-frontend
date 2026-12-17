@@ -769,6 +769,186 @@ const D3DiagramsViz = (() => {
         label: 'Payment Request',
         category: 'System',
         value: caps.paymentRequest
+      },
+      {
+        id: 'wasmSIMD',
+        label: 'WASM SIMD',
+        category: 'AI & Compute',
+        value: caps.wasmSIMD
+      },
+      {
+        id: 'webNfc',
+        label: 'Web NFC',
+        category: 'Communication',
+        value: caps.webNfc
+      },
+      {
+        id: 'webSerial',
+        label: 'Web Serial',
+        category: 'Communication',
+        value: caps.webSerial
+      },
+      {
+        id: 'broadcastChannel',
+        label: 'Broadcast Channel',
+        category: 'Communication',
+        value: caps.broadcastChannel
+      },
+      {
+        id: 'localStorage',
+        label: 'localStorage',
+        category: 'Storage',
+        value: caps.localStorage
+      },
+      {
+        id: 'sessionStorage',
+        label: 'sessionStorage',
+        category: 'Storage',
+        value: caps.sessionStorage
+      },
+      {
+        id: 'cookieAccess',
+        label: 'Cookies',
+        category: 'Storage',
+        value: caps.cookieAccess
+      },
+      {
+        id: 'cssPaintApi',
+        label: 'CSS Paint API',
+        category: 'Rendering',
+        value: caps.cssPaintApi
+      },
+      {
+        id: 'webAnimations',
+        label: 'Web Animations',
+        category: 'Rendering',
+        value: caps.webAnimations
+      },
+      {
+        id: 'cssCustomProperties',
+        label: 'CSS Variables',
+        category: 'Rendering',
+        value: caps.cssCustomProperties
+      },
+      {
+        id: 'cssContainerQueries',
+        label: 'Container Queries',
+        category: 'Rendering',
+        value: caps.cssContainerQueries
+      },
+      {
+        id: 'backgroundSync',
+        label: 'Background Sync',
+        category: 'System',
+        value: caps.backgroundSync
+      },
+      {
+        id: 'backgroundFetch',
+        label: 'Background Fetch',
+        category: 'System',
+        value: caps.backgroundFetch
+      },
+      {
+        id: 'webShare',
+        label: 'Web Share',
+        category: 'System',
+        value: caps.webShare
+      },
+      {
+        id: 'credentialManagement',
+        label: 'Credentials',
+        category: 'System',
+        value: caps.credentialManagement
+      },
+      {
+        id: 'gamepad',
+        label: 'Gamepad',
+        category: 'System',
+        value: caps.gamepad
+      },
+      {
+        id: 'battery',
+        label: 'Battery',
+        category: 'System',
+        value: caps.battery
+      },
+      {
+        id: 'deviceOrientation',
+        label: 'Device Orientation',
+        category: 'System',
+        value: caps.deviceOrientation
+      },
+      {
+        id: 'deviceMotion',
+        label: 'Device Motion',
+        category: 'System',
+        value: caps.deviceMotion
+      },
+      {
+        id: 'ambientLight',
+        label: 'Ambient Light',
+        category: 'System',
+        value: caps.ambientLight
+      },
+      {
+        id: 'proximitySensor',
+        label: 'Proximity Sensor',
+        category: 'System',
+        value: caps.proximitySensor
+      },
+      {
+        id: 'screenOrientation',
+        label: 'Screen Orientation',
+        category: 'System',
+        value: caps.screenOrientation
+      },
+      {
+        id: 'fullscreen',
+        label: 'Fullscreen',
+        category: 'System',
+        value: caps.fullscreen
+      },
+      {
+        id: 'pictureInPicture',
+        label: 'Picture in Picture',
+        category: 'System',
+        value: caps.pictureInPicture
+      },
+      {
+        id: 'screenCapture',
+        label: 'Screen Capture',
+        category: 'System',
+        value: caps.screenCapture
+      },
+      {
+        id: 'clipboardAPI',
+        label: 'Clipboard API',
+        category: 'System',
+        value: caps.clipboardAPI
+      },
+      {
+        id: 'webOTP',
+        label: 'Web OTP',
+        category: 'System',
+        value: caps.webOTP
+      },
+      {
+        id: 'contactPicker',
+        label: 'Contact Picker',
+        category: 'System',
+        value: caps.contactPicker
+      },
+      {
+        id: 'eyeDropper',
+        label: 'Eye Dropper',
+        category: 'System',
+        value: caps.eyeDropper
+      },
+      {
+        id: 'fileHandling',
+        label: 'File Handling',
+        category: 'System',
+        value: caps.fileHandling
       }
     ]
 
