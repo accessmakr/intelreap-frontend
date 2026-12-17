@@ -53,35 +53,37 @@ const CapabilityEngine = (() => {
 
     // WebAssembly threads
     // Requires SharedArrayBuffer + Atomics
+    // These two modules are the standard feature tests (wasm-feature-detect):
+    // the browser only accepts them if it really supports the feature.
+    // The old SIMD test compiled an empty module, which every browser with
+    // WebAssembly accepts, so it said Yes everywhere. The old threads test
+    // looked for SharedArrayBuffer, which browsers only define on pages that
+    // are cross-origin isolated, so it said No on ordinary sites even in
+    // browsers that fully support threads.
+    const WASM_THREADS_MODULE = new Uint8Array([
+      0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,5,4,1,3,1,1,10,11,1,9,0,65,0,254,16,2,0,26,11
+    ])
+    const WASM_SIMD_MODULE = new Uint8Array([
+      0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11
+    ])
     const wasmThreads = supports(
-      () => typeof SharedArrayBuffer === 'function' &&
-        typeof Atomics === 'object'
+      () => typeof WebAssembly === 'object' &&
+        typeof Atomics === 'object' &&
+        WebAssembly.validate(WASM_THREADS_MODULE)
     )
 
-    // SharedArrayBuffer
+    // SharedArrayBuffer is part of the same support. A page can only use it
+    // when it is cross-origin isolated, so the constructor itself can be
+    // missing on a browser that supports it.
     const sharedArrayBuffer = supports(
-      () => typeof SharedArrayBuffer === 'function'
+      () => typeof SharedArrayBuffer === 'function' || wasmThreads === true
     )
 
     // WebAssembly SIMD
     // Single instruction multiple data
-    const wasmSIMD = await supportsAsync(
-      async () => {
-        if (!WebAssembly) return false
-        // SIMD test via small WASM binary
-        const simdBytes = new Uint8Array([
-          0x00, 0x61, 0x73, 0x6d,
-          0x01, 0x00, 0x00, 0x00
-        ])
-        try {
-          await WebAssembly.compile(
-            simdBytes.buffer
-          )
-          return true
-        } catch {
-          return false
-        }
-      }
+    const wasmSIMD = supports(
+      () => typeof WebAssembly === 'object' &&
+        WebAssembly.validate(WASM_SIMD_MODULE)
     )
 
     // WebNN — Web Neural Network API
@@ -212,7 +214,7 @@ const CapabilityEngine = (() => {
                 estimate.quota / 1024 / 1024
               )
             : null,
-          usageMB: estimate.usage
+          usageMB: typeof estimate.usage === 'number'
             ? Math.round(
                 estimate.usage / 1024 / 1024
               )
@@ -372,10 +374,7 @@ const CapabilityEngine = (() => {
       () => 'share' in navigator
     )
 
-    // Web Share Target
-    const webShareTarget = supports(
-      () => 'serviceWorker' in navigator
-    )
+    
 
     // Payment Request API
     const paymentRequest = supports(
@@ -506,7 +505,7 @@ const CapabilityEngine = (() => {
     )
 
     // Notification permission
-    let notificationPermission = 'unknown'
+    let notificationPermission = 'unavailable'
     if (notifications) {
       notificationPermission =
         Notification.permission
@@ -517,7 +516,6 @@ const CapabilityEngine = (() => {
       backgroundSync,
       backgroundFetch,
       webShare,
-      webShareTarget,
       paymentRequest,
       credentialManagement,
       geolocation,
@@ -610,10 +608,16 @@ const CapabilityEngine = (() => {
       (earnedWeight / totalWeight) * 100
     )
 
+    // The score weights 28 key checks. The count shown beside it covers
+    // every yes-or-no capability the engine reports, which is what the grid
+    // shows (it used to count only the 28 weighted ones).
+    const allFlags = Object.keys(caps).filter(
+      k => typeof caps[k] === 'boolean'
+    )
     return {
       capabilityScore: Math.min(100, score),
-      capabilityCount: supportedCount,
-      totalChecked: totalChecked
+      capabilityCount: allFlags.filter(k => caps[k] === true).length,
+      totalChecked: allFlags.length
     }
   }
 

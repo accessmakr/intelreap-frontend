@@ -42,7 +42,7 @@
   },
   "intelligence/capability.html": {
    "kind": "panel",
-   "modified": "2026-11-05",
+   "modified": "2026-12-17",
    "published": "2026-06-24"
   },
   "intelligence/device.html": {
@@ -62,7 +62,7 @@
   },
   "intelligence/index.html": {
    "kind": "hub",
-   "modified": "2026-11-05",
+   "modified": "2026-12-17",
    "published": "2026-06-24"
   },
   "intelligence/live-feed.html": {

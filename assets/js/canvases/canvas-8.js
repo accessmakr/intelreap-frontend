@@ -23,7 +23,7 @@ const Canvas8 = (() => {
 
     setText('c8-capability-count',
       c.capabilityCount !== null
-        ? `${c.capabilityCount} of ${c.totalChecked || 28}`
+        ? `${c.capabilityCount} of ${c.totalChecked || 58}`
         : '—'
     )
 

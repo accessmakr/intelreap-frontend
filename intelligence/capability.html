@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Capability Matrix | IntelReap</title>
-  <meta name="description" content="Live browser capability detection across 56 features — AI, storage, graphics, and connectivity support explained.">
+  <meta name="description" content="See which of 58 modern web features your browser supports, from WebGPU to storage and sensors, and how the capability score weights them.">
   <meta name="keywords" content="browser capabilities, Web Bluetooth, WebXR, WebGPU, WebAssembly, Web Workers, storage quota, battery API, notification permission">
   <meta name="robots" content="index, follow">
   <meta name="author" content="IntelReap">
@@ -19,14 +19,14 @@
   <link rel="alternate" hreflang="x-default" href="https://intelreap.com/intelligence/capability">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Capability Matrix — IntelReap">
-  <meta property="og:description" content="Live browser capability detection across 56 features — AI, storage, graphics, and connectivity support explained.">
+  <meta property="og:description" content="Which of 58 web features your browser supports, with every row and the score weights explained.">
   <meta property="og:url" content="https://intelreap.com/intelligence/capability">
   <meta property="og:site_name" content="IntelReap">
   <meta property="og:image" content="https://intelreap.com/assets/images/og-image.png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Capability Matrix — IntelReap">
-  <meta name="twitter:description" content="Live browser capability detection across 56 features — AI, storage, graphics, and connectivity support explained.">
+  <meta name="twitter:description" content="See what your browser can do, from WebGPU to storage and sensors, explained.">
   <meta name="twitter:image" content="https://intelreap.com/assets/images/og-image.png">
   <meta name="twitter:site" content="@intelreap">
   <link rel="manifest" href="../manifest.json">
@@ -60,7 +60,7 @@
       "headline": "Capability Matrix",
       "url": "https://intelreap.com/intelligence/capability",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-17",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -86,6 +86,67 @@
           "position": 3,
           "name": "Capability Matrix",
           "item": "https://intelreap.com/intelligence/capability"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does my browser show fewer capabilities than Chrome?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chrome implements more experimental and hardware-facing APIs than any other browser. Safari and Firefox deliberately skip some of them for privacy or security reasons, or because they are not yet standardized. Fewer capabilities does not make a worse browser. It reflects different priorities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is WebAssembly SIMD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SIMD stands for Single Instruction Multiple Data, a processor feature that does one operation on several values at once. WebAssembly SIMD exposes it to web applications for faster image processing, audio and in-browser machine learning. The panel tests it by asking the browser to validate a module that uses a SIMD instruction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why was the Battery API removed from Firefox?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Research showed that battery level and discharge time could be combined into a fingerprint that identifies a device over time. Mozilla made the API unavailable to web pages in Firefox 52 in 2017. Safari never supported it. It is an example of a privacy concern removing a browser capability."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a higher capability score mean a more secure browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The score measures feature support, not security. A browser with more features is generally more capable, but each extra API is also more surface to protect. The Security panel measures configuration separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the count say 58 but the score uses 28 checks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The grid and the count cover all 58 features the panel tests. The score weights only 28 of them, the ones modern web applications depend on most, so that niche features such as Web NFC do not change it much."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do SharedArrayBuffer and WebAssembly Threads mean here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both read Yes when the browser supports threads. A page can only use SharedArrayBuffer when it is cross-origin isolated, which most sites are not, so Yes shows what the browser can do and not that this page can use it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Supported mean my device has the hardware?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Supported means the browser provides the interface. A desktop can report Device Orientation without a motion sensor, and some features also need HTTPS or your permission before they work."
+          }
         }
       ]
     }
@@ -127,11 +188,12 @@
         <span class="ndic-breadcrumb-current" data-i18n="canvas8.heading_technical">Capability Matrix</span>
       </nav>
       <div class="ndic-deepdive-hero">
-        <div class="ndic-deepdive-eyebrow">Deep Dive · Canvas 8</div>
+        <div class="ndic-deepdive-eyebrow">Deep Dive · Panel 8 of 13</div>
         <h1 class="ndic-deepdive-title" data-i18n="canvas8.heading_technical">Capability Matrix</h1>
         <p class="ndic-deepdive-subtitle" data-i18n="canvas8.heading_plain">What Can Your Browser Do?</p>
-        <p class="ndic-deepdive-intro">56 browser capabilities across AI, storage, compute, and connectivity — tested live the moment this page loads.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 5 November 2026</div>
+        <p class="ndic-deepdive-intro">58 browser capabilities across AI, storage, compute, rendering and system features, tested live the moment this page loads.</p>
+        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel tests whether your browser provides 58 modern web features and shows each one in a grid as supported or not supported. The score gives weight to 28 of them, by how much modern web applications depend on them. Supported means the browser provides the feature, not that your device has the hardware, so a desktop can show features that need a phone's sensors.</p>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 17 December 2026</div>
       </div>
           <div class="ndic-canvas ndic-canvas-loading" id="canvas-8">
             <div class="ndic-canvas-header">
@@ -170,38 +232,43 @@
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Parameter by Parameter</div>
           <h2 class="ndic-explain-title">Understanding Every Signal</h2>
-          <p class="ndic-explain-lead">What each capability check confirms about your browser's actual real-time support.</p>
+          <p class="ndic-explain-lead">What the score and count mean, what each row reads, and what a supported tile does and does not tell you.</p>
         </div>
-
         <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">Scores & Storage</h3>
+          <h3 class="ndic-explain-group-title">Score &amp; Count</h3>
           <div class="ndic-explain-item">
-            <h4>Capability Score &amp; Capabilities Detected</h4>
-            <p>The score is calculated from the 56 capabilities tested, weighted by how relevant each is to modern web application functionality. The detected count is how many of those 56 returned a positive result in your current browser — a browser with 50/56 is significantly more capable than one with 30/56 for advanced web applications.</p>
+            <h4>Capability Score and Capabilities Detected</h4>
+            <p>Capabilities Detected counts every tile in the grid that is supported, out of all 58. The Capability Score is separate: it weights 28 key checks and adds the weights of those the browser supports, divided by the total of 93. AI and compute carries 21 points (WebAssembly 8, WebGPU 6, WebAssembly threads 4, SharedArrayBuffer 3), communication 19 (WebRTC 6, WebSockets 5, Server-Sent Events 3, Push 3, Broadcast Channel 2), storage 16 (IndexedDB 5, Cache API 4, Storage Manager 3, File System Access 2, localStorage 2), rendering 17 (WebGL 2 6, WebGL 4, Canvas 2D 3, OffscreenCanvas 2, CSS Grid 2) and system 20 (Service Worker 4, Media Devices 3, and 2 each for Geolocation, Notifications, Clipboard, Fullscreen, Payment Request and Screen Capture, and 1 for Wake Lock). It measures feature support only, not speed or security.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Storage Quota &amp; Storage Usage</h4>
-            <p>Storage quota is the maximum space the browser will allow this origin to use across all storage mechanisms combined — IndexedDB, Cache API, and localStorage. Usage is how much of that quota is currently consumed. In private browsing, quota is typically reduced to a small fraction of the normal allocation.</p>
-          </div>
-        </div>
-
-        <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">Device APIs</h3>
-          <div class="ndic-explain-item">
-            <h4>Battery Charging &amp; Battery Level</h4>
-            <p>Reported by the Battery Status API where available. This API was removed from Firefox over fingerprinting concerns — the combination of battery level and charging state over time is a surprisingly effective cross-site tracking signal. Chrome still exposes it on Android; iOS Safari reports it partially. A "—" here means the API is unavailable in this browser.</p>
-          </div>
-          <div class="ndic-explain-item">
-            <h4 data-i18n="canvas7.params.notification_permission">Notification Permission</h4>
-            <p>The current notification permission state for this origin. Shown here because notification permission is one of the permissions most commonly requested without a clear user benefit, and knowing whether it was previously granted (or denied) to IntelReap is useful context.</p>
+            <h4>WebAssembly SIMD, WebAssembly Threads and SharedArrayBuffer</h4>
+            <p>WASM SIMD and WebAssembly Threads are tested by asking the browser to validate a small WebAssembly module that uses the feature, which the browser only accepts if it really supports it. SharedArrayBuffer reads Yes when the browser supports threads. A page can only use it when it is cross-origin isolated, which most sites, including this one, are not, so Yes means the browser is capable, not that this page can use it.</p>
           </div>
         </div>
-
         <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">What the Grid Shows</h3>
+          <h3 class="ndic-explain-group-title">Storage &amp; Battery</h3>
           <div class="ndic-explain-item">
-            <h4>The 56 capabilities across AI, compute, connectivity, storage, and graphics</h4>
-            <p>The grid above each maps a single modern browser API to a green (supported) or red (not supported) tile. The categories cover: AI inference (WebNN, ONNX), graphics acceleration (WebGL2, WebGPU, OffscreenCanvas), compute (WebAssembly SIMD, SharedArrayBuffer, Web Workers), connectivity (WebSockets, WebRTC, Bluetooth, USB, Serial, NFC), storage (IndexedDB, Cache API, OPFS, File System Access), sensors (Geolocation, DeviceMotion, Ambient Light), and a miscellaneous tier including Speech Recognition, Web Share, Badging, and others. The exact combination of what's supported is browser- and platform-specific — Safari, Firefox, and Chrome differ significantly on Bluetooth, NFC, and several AI-related APIs.</p>
+            <h4>Storage Quota and Storage Usage</h4>
+            <p>The browser's estimate of how much space this site may use across IndexedDB, the Cache API and other storage, and how much it is using now. Both are estimates in megabytes. Browsers round them and cap them in private windows, so they are rough, and a first visit often shows 0 MB used.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Battery Charging and Battery Level</h4>
+            <p>From the Battery Status API, which Chrome, Edge, Opera and Samsung Internet provide. Firefox removed it from web pages in version 52 in 2017 because battery level and charging state can help identify a device, and Safari, including on iPhone, has never supported it. Where it is unavailable these rows show a dash, and a desktop without a battery may report fully charged.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Notification Permission</h4>
+            <p>The current notification state for this site: granted, denied or default (not asked yet). It is read without asking, so no prompt appears. It reads unavailable where the browser lacks notifications, for example iPhone Safari outside an installed web app.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">The 58-Capability Grid</h3>
+          <div class="ndic-explain-item">
+            <h4>What the grid shows</h4>
+            <p>Each tile is one browser feature, colored when supported and gray when not. The grid has five groups. AI and Compute: WebGPU, WebAssembly, WebAssembly Threads, SharedArrayBuffer, WASM SIMD and WebNN. Communication: WebRTC, WebSockets, Server-Sent Events, Push, Web Bluetooth, Web USB, WebTransport, Web NFC, Web Serial and Broadcast Channel. Storage: IndexedDB, Cache API, File System Access, Storage Manager, localStorage, sessionStorage, cookies and the Origin Private File System. Rendering: Canvas 2D, WebGL, WebGL 2, OffscreenCanvas, CSS Paint API, Web Animations, CSS variables, CSS Grid and container queries. System: the remaining 25, including Service Worker, notifications, geolocation, media devices, sensors, clipboard, screen capture, Web Share and Payment Request.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>What Supported means</h4>
+            <p>A tile checks that the browser provides the interface, usually by looking for it or, for WebAssembly features, by testing it. It does not check that your device has the hardware. A desktop browser can report Device Orientation or Device Motion without any sensors, and a feature may also need HTTPS or your permission before it works. Each check is a live test of this browser, so it can differ between browsers on the same device.</p>
           </div>
         </div>
       </section>
@@ -212,14 +279,37 @@
           <h2 class="ndic-explain-title">Why Browser Capabilities Vary So Much</h2>
         </div>
         <div class="ndic-explain-item">
-          <h4>Different browsers implement different parts of the web platform</h4>
-          <p>There is no single browser that supports every modern web API. Chrome leads on hardware APIs (Bluetooth, USB, NFC, Serial) through its Project Fugu initiative. Safari leads on some iOS-specific integration. Firefox prioritises privacy and standards compliance, which means some APIs available in Chrome are deliberately not implemented. The capability matrix makes these differences concrete rather than abstract.</p>
+          <h4>Why browser capabilities vary so much</h4>
+          <p>There is no browser that supports every modern web API. Chromium browsers lead on hardware features such as Bluetooth, USB, Serial and NFC through Google's Project Fugu work. Safari prioritizes its own platform integration. Firefox puts privacy and standards first, so it leaves out some APIs Chrome has. The grid makes these differences concrete.</p>
         </div>
         <div class="ndic-explain-item">
-          <h4>Missing capabilities explain application failures</h4>
-          <p>When a web application doesn't work in your browser, the capability matrix is often the fastest way to understand why — a missing API tiles up immediately as a red cell in the relevant category, correlating directly with the broken feature.</p>
+          <h4>Missing capabilities explain failures</h4>
+          <p>When a web app does not work in your browser, the grid is often the quickest way to see why: the missing feature shows as a gray tile in the matching group.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>Features can be removed for privacy</h4>
+          <p>The Battery Status API is the clearest example. Several browsers removed or limited it after research showed battery level and discharge time could help identify a device. A missing capability is therefore sometimes a deliberate protection.</p>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Worked Examples</div>
+<h2 class="ndic-explain-title">What Typical Results Look Like</h2>
+<p class="ndic-explain-lead">How the score is built, with a worked example. The example browser supports everything except WebGPU, File System Access and Screen Capture, so it loses 6, 2 and 2 points and scores 83 of 93, which is 89.</p>
+</div>
+<div class="ndic-compare-wrap"><table class="ndic-compare-table">
+<thead><tr><th scope="col">Area</th><th scope="col">Checks</th><th scope="col">Points</th><th scope="col">Example browser</th></tr></thead>
+<tbody>
+<tr><th scope="row">AI &amp; Compute</th><td>4</td><td>21</td><td>15</td></tr>
+<tr><th scope="row">Communication</th><td>5</td><td>19</td><td>19</td></tr>
+<tr><th scope="row">Storage</th><td>5</td><td>16</td><td>14</td></tr>
+<tr><th scope="row">Rendering</th><td>5</td><td>17</td><td>17</td></tr>
+<tr><th scope="row">System</th><td>9</td><td>20</td><td>18</td></tr>
+<tr><th scope="row">Total</th><td>28</td><td>93</td><td>83</td></tr>
+<tr><th scope="row">Capability Score</th><td></td><td></td><td>89</td></tr>
+</tbody></table></div>
+</section>
 
       <section class="ndic-faq-section">
         <div class="ndic-faq-section-header">
@@ -232,28 +322,55 @@
               <span>Why does my browser show fewer capabilities than Chrome?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Chrome implements more experimental and hardware-facing APIs than any other browser through Google's Project Fugu initiative. Safari and Firefox intentionally don't implement some of these APIs due to privacy or security concerns, or because they're not yet standardised. Fewer capabilities doesn't mean a worse browser — it reflects different implementation priorities.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Chrome implements more experimental and hardware-facing APIs than any other browser. Safari and Firefox deliberately skip some of them for privacy or security reasons, or because they are not yet standardized. Fewer capabilities does not make a worse browser. It reflects different priorities.</div></div>
           </div>
+
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
               <span>What is WebAssembly SIMD?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">SIMD stands for Single Instruction Multiple Data — a CPU feature allowing one operation to process multiple data values simultaneously. WebAssembly SIMD exposes this to browser applications, enabling significantly faster image processing, audio synthesis, and machine learning inference in-browser.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">SIMD stands for Single Instruction Multiple Data, a processor feature that does one operation on several values at once. WebAssembly SIMD exposes it to web applications for faster image processing, audio and in-browser machine learning. The panel tests it by asking the browser to validate a module that uses a SIMD instruction.</div></div>
           </div>
+
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
               <span>Why was the Battery API removed from Firefox?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Research published in 2015 demonstrated that battery level and discharge time could be used as a fingerprinting signal, since the combination changes over time in ways that correlate strongly to a specific device. Firefox removed the API in 2019 as a result. This is an example of privacy concerns actively removing browser capabilities.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Research showed that battery level and discharge time could be combined into a fingerprint that identifies a device over time. Mozilla made the API unavailable to web pages in Firefox 52 in 2017. Safari never supported it. It is an example of a privacy concern removing a browser capability.</div></div>
           </div>
+
           <div class="ndic-faq-item">
             <button class="ndic-faq-question" aria-expanded="false">
               <span>Does a higher capability score mean a more secure browser?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. Capability score measures feature support, not security posture — those are measured separately on the Security panel. A browser with more APIs is generally more capable for modern web applications, but each additional API is also a potential attack surface. Security score and capability score often move in opposite directions.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. The score measures feature support, not security. A browser with more features is generally more capable, but each extra API is also more surface to protect. The Security panel measures configuration separately.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does the count say 58 but the score uses 28 checks?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The grid and the count cover all 58 features the panel tests. The score weights only 28 of them, the ones modern web applications depend on most, so that niche features such as Web NFC do not change it much.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What do SharedArrayBuffer and WebAssembly Threads mean here?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Both read Yes when the browser supports threads. A page can only use SharedArrayBuffer when it is cross-origin isolated, which most sites are not, so Yes shows what the browser can do and not that this page can use it.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Does Supported mean my device has the hardware?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. Supported means the browser provides the interface. A desktop can report Device Orientation without a motion sensor, and some features also need HTTPS or your permission before they work.</div></div>
           </div>
         </div>
       </section>
@@ -261,10 +378,39 @@
       <section class="ndic-citation-section">
         <div class="ndic-citation-label">Methodology Sources</div>
         <div class="ndic-citation-list">
-          <div class="ndic-citation-item"><span class="ndic-citation-num">01</span><span class="ndic-citation-link">W3C and WHATWG web platform API specifications</span></div>
-          <div class="ndic-citation-item"><span class="ndic-citation-num">02</span><span class="ndic-citation-link">Google Project Fugu API capability tracker</span></div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">01</span>
+            <span class="ndic-citation-link">WebAssembly specification and the wasm-feature-detect test modules</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">02</span>
+            <span class="ndic-citation-link">Browser compatibility data for the web APIs tested</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">03</span>
+            <span class="ndic-citation-link">W3C Battery Status API specification and the 2016 Firefox removal discussion</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">04</span>
+            <span class="ndic-citation-link">IntelReap's own weights for the Capability Score</span>
+          </div>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Keep Exploring</div>
+<h2 class="ndic-explain-title">Related reading</h2>
+</div>
+<ul class="ndic-related-list">
+<li><a href="/guides/how-to-enable-webgl">How to enable WebGL</a></li>
+<li><a href="/learn/what-is-device-fingerprinting">What device fingerprinting is</a></li>
+<li><a href="/learn/webrtc-leak-test-and-shield">WebRTC leak test and how to shield your address</a></li>
+<li><a href="/intelligence/graphics">Graphics panel: what your GPU can do</a></li>
+<li><a href="/intelligence/device">Device panel: what your browser says about your device</a></li>
+<li><a href="/intelligence/security">Security panel: how your browser is set up</a></li>
+</ul>
+</section>
 
       <div id="dynamic-internal-links"></div>
     </div>
