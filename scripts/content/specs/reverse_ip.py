@@ -20,7 +20,7 @@ if(!a&&!h){show(null,'Enter a valid IPv4 address such as 8.8.4.4 or an IPv6 addr
 if(a){fam=4;ip=a.join('.');name=a.slice().reverse().join('.')+'.in-addr.arpa'}else{fam=6;ip=h;name=h.split('').reverse().join('.')+'.ip6.arpa'}
 go.disabled=true;show(null,'Looking up...');
 try{var j=await ask(name,'PTR'),host=ans(j,12).map(function(x){return x.replace(/\.$/,'')}),card=el('div','ir-rip-card'),i,fwd,ok=false;
-row(card,'Address',fam===4?ip:s);row(card,'Reverse name asked',name);
+row(card,'Address',fam===4?ip:s);row(card,'Address type',fam===4?'IPv4':'IPv6');row(card,'Reverse name asked',name);
 if(!host.length){var pv=fam===4&&priv4(a);row(card,'PTR record','none found');show(card,pv?'This is a private or reserved address. Those ranges are not published in public DNS, so no hostname is expected.':(j.Status===3?'No PTR record exists for this address. That is normal and not an error: many addresses never get one.':'No PTR record was returned. That is normal and not an error: many addresses never get one.'));go.disabled=false;return}
 for(i=0;i<host.length&&i<5;i++){row(card,'PTR hostname',host[i]);
 try{var A=await ask(host[i],fam===4?'A':'AAAA');fwd=ans(A,fam===4?1:28).map(function(x){return fam===4?x:(v6(x)||x)});var hit=fwd.some(function(x){return x===(fam===4?ip:h)});if(hit)ok=true;row(card,'Resolves back to',hit?'this address (match)':(fwd.length?'a different address':'no '+(fam===4?'A':'AAAA')+' record'))}catch(e){row(card,'Resolves back to','could not be checked')}}
