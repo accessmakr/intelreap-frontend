@@ -9,18 +9,18 @@
   <script>(function(){var s=localStorage.getItem("ndic_theme");if(s==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Performance Intelligence Panel Explained — IntelReap</title>
-  <meta name="description" content="Live page load time, TTFB, DNS lookup, TCP connection, TLS handshake, DOM processing, memory usage, and resource stats — your browser performance explained parameter by parameter.">
+  <meta name="description" content="See how this page loaded in your browser: DNS, connection, first byte, resources and memory, with every row explained and the score weights shown.">
   <meta name="keywords" content="page load time, TTFB, DNS lookup, TCP connection, TLS handshake, DOM processing, JS heap, resource timing, browser performance, cache hit rate">
   <meta name="robots" content="index, follow"><meta name="author" content="IntelReap">
   <link rel="canonical" href="https://intelreap.com/intelligence/performance">
   <link rel="alternate" hreflang="en" href="https://intelreap.com/intelligence/performance">
   <link rel="alternate" hreflang="x-default" href="https://intelreap.com/intelligence/performance">
   <meta property="og:type" content="article"><meta property="og:title" content="Performance Intelligence Panel Explained — IntelReap">
-  <meta property="og:description" content="Live TTFB, DNS, TCP, TLS, DOM, and memory stats — your browser performance explained in plain English.">
+  <meta property="og:description" content="How this page loaded for you, step by step, with every timing explained and the score formula shown.">
   <meta property="og:url" content="https://intelreap.com/intelligence/performance"><meta property="og:site_name" content="IntelReap">
   <meta property="og:image" content="https://intelreap.com/assets/images/og-image.png"><meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Performance Intelligence Panel Explained — IntelReap">
-  <meta name="twitter:description" content="Live page performance stats, explained parameter by parameter.">
+  <meta name="twitter:description" content="See how fast this page loaded in your browser, explained row by row.">
   <meta name="twitter:image" content="https://intelreap.com/assets/images/og-image.png"><meta name="twitter:site" content="@intelreap">
   <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#10141b">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,7 +49,7 @@
       "headline": "Performance Intelligence Panel",
       "url": "https://intelreap.com/intelligence/performance",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-17",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -86,7 +86,7 @@
           "name": "What is TTFB?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Time To First Byte is the time from when a browser sends a request to when it receives the first byte of the response. It measures server response time plus network latency. A high TTFB means the server is slow to respond, which delays everything else — even a fast connection can't overcome a slow server."
+            "text": "Time To First Byte is the time from the start of navigation to the first byte of the response. It includes redirects, DNS, the connection, TLS and the wait for the server. A high value means something before the page arrives is slow, which delays everything after it. Request Time is the last part alone, from sending the request to the first byte."
           }
         },
         {
@@ -94,7 +94,7 @@
           "name": "What does DOM processing time measure?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "DOM processing is the time the browser spends parsing the HTML and building the Document Object Model after the response has been received. Long DOM processing times usually indicate very large HTML documents or render-blocking scripts that delay the parser."
+            "text": "It is the time from the end of the response until the browser considers the document complete. That includes waiting for the scripts, stylesheets and images the page needs, so a long value often points to heavy or blocking files, not only a large HTML document."
           }
         },
         {
@@ -102,7 +102,7 @@
           "name": "What is cache hit rate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cache hit rate is the percentage of page resources served from your browser's local cache rather than fetched from the network. A high cache hit rate on repeat visits means the site is well-optimised for caching, reducing load time significantly on subsequent visits."
+            "text": "The share of the page's files that came from your browser's cache or offline cache instead of the network, among files whose size the browser reports. A high rate on a repeat visit means the site is configured well for caching, which reduces load time."
           }
         },
         {
@@ -110,7 +110,31 @@
           "name": "Why does JS heap usage matter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "JavaScript heap usage shows how much memory your browser has allocated to JavaScript on this page. High heap usage, especially when it grows over time, can indicate a memory leak that will eventually slow or crash the tab."
+            "text": "It shows how much memory JavaScript on this page uses. High use, especially use that keeps growing, can point to a memory leak that will eventually slow or crash the tab. Only Chromium-based browsers report it, and in coarse steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is TLS Handshake zero or Reused connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No new handshake was needed. Your browser already had a secure connection open to the server, or the page came from a cache, so there was nothing to set up. That is normal and is faster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Percentile Rating compared with other websites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It compares this page's load time with four fixed cut-offs of 1, 2, 3 and 5 seconds chosen by IntelReap. It tells you whether the load was fast, ordinary or slow, not where it stands among real sites."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my Runtime Score always 100?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The test is a small loop that nearly every current computer and phone finishes in under 10 ms, which scores 100. Only a genuinely slow device drops below it. It is a check for slow devices, not a precise benchmark."
           }
         }
       ]
@@ -140,11 +164,12 @@
         <span class="ndic-breadcrumb-current" data-i18n="canvas9.heading_technical">Performance Intelligence Panel</span>
       </nav>
       <div class="ndic-deepdive-hero">
-        <div class="ndic-deepdive-eyebrow">Deep Dive · Canvas 9</div>
+        <div class="ndic-deepdive-eyebrow">Deep Dive · Panel 9 of 13</div>
         <h1 class="ndic-deepdive-title" data-i18n="canvas9.heading_technical">Performance Intelligence Panel</h1>
         <p class="ndic-deepdive-subtitle" data-i18n="canvas9.heading_plain">How Fast Is Your Browser?</p>
         <p class="ndic-deepdive-intro">Live page load waterfall — TTFB, DNS, TCP, TLS, DOM, memory, and resource stats — measured the moment this page loads.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 5 November 2026</div>
+        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel shows how this page loaded in your browser, step by step: connecting, waiting for the server, receiving the page, building it and loading its files. It measures this one page load, so the numbers depend on your connection, your cache and the server as well as your browser. The score and the rating compare the load with fixed cut-offs, not with other sites.</p>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 17 December 2026</div>
       </div>
           <div class="ndic-canvas ndic-canvas-loading" id="canvas-9">
             <div class="ndic-canvas-header">
@@ -202,40 +227,66 @@
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Parameter by Parameter</div>
           <h2 class="ndic-explain-title">Understanding Every Signal</h2>
-          <p class="ndic-explain-lead">What each timing and resource measurement above actually captures.</p>
+          <p class="ndic-explain-lead">What each timing and measurement means, how it is worked out, and where a number can mislead.</p>
         </div>
         <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">Load Timing Waterfall</h3>
+          <h3 class="ndic-explain-group-title">Load Timing</h3>
           <div class="ndic-explain-item">
-            <h4>Page Load Time &amp; DOM Content Loaded</h4>
-            <p>Page load time is when the browser fires the window load event — every resource (images, fonts, scripts) has finished. DOM Content Loaded fires earlier, when the HTML is parsed and the DOM is ready but external resources may still be loading. The gap between the two reveals how many heavy external resources are delaying the page from being fully ready.</p>
+            <h4>Page Load Time, DOM Content Loaded and DOM Interactive</h4>
+            <p>All three are measured from the start of navigation. DOM Interactive is when the browser has parsed the HTML and the page can start responding. DOM Content Loaded is a little later, when the scripts that run at that point have finished. Page Load Time is when the browser's load event ends, after every image, font and script the page needs has arrived. The gap between DOM Content Loaded and Page Load Time shows how much of the load is waiting on files.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Time To First Byte (TTFB) &amp; DNS Lookup</h4>
-            <p>TTFB is the time from request to the first byte of response — it's the sum of DNS lookup, TCP connection, TLS handshake, and server processing. DNS lookup is just the portion spent resolving the domain name to an IP address. A high DNS time on first load often drops dramatically on repeat visits once the result is cached.</p>
+            <h4>Time To First Byte and Request Time</h4>
+            <p>Time To First Byte is how long it took from the start of navigation to the first byte of the page arriving. It includes any redirects, DNS, the connection, TLS and the wait for the server, which is how DevTools and PageSpeed report it. Request Time is only the last part: from the moment the request was sent to the first byte coming back, which is the network round trip plus the server's thinking time. The difference between the two is the connection setup. Time To First Byte is colored good up to 800 ms and poor above 1800 ms.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>TCP Connection &amp; TLS Handshake</h4>
-            <p>TCP connection is the time to establish the raw socket connection to the server. TLS handshake is the cryptographic negotiation that follows on HTTPS connections — this is where the certificate is verified and session keys are exchanged. HTTP/2 and HTTP/3 both reduce repeated TLS overhead through connection reuse and 0-RTT resumption.</p>
+            <h4>DNS Lookup, TCP Connection and TLS Handshake</h4>
+            <p>The three steps before a request can be sent. DNS Lookup finds the server's address. TCP Connection opens the connection. TLS Handshake sets up encryption on HTTPS, and it is measured on its own, so it is not counted inside TCP Connection. All three are often 0 when your browser already had a connection open or the address cached, and on a repeat visit. On an HTTPS page with no handshake the row reads Reused connection, and N/A (HTTP) appears only on a plain HTTP page.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Request Time, Response Time &amp; DOM Processing</h4>
-            <p>Request time is from sending the HTTP request to the first byte of response body — equivalent to TTFB minus the connection setup. Response time is the time to receive the complete response body after the first byte arrived. DOM processing is the time the browser spent parsing HTML and constructing the DOM tree from the complete response.</p>
+            <h4>Response Time and DOM Processing</h4>
+            <p>Response Time is how long it took to receive the page after the first byte arrived. DOM Processing is the time from the end of the response until the browser considers the document complete. That includes waiting for the scripts, stylesheets and images the page needs before it counts as complete, not only parsing the HTML.</p>
           </div>
         </div>
         <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">Resources &amp; Memory</h3>
+          <h3 class="ndic-explain-group-title">Resources</h3>
           <div class="ndic-explain-item">
-            <h4>Resource Fetch Time, Count, Page Weight &amp; Cache Hit Rate</h4>
-            <p>Resource fetch time covers all sub-resource loading after the main document. Count, weight, and the breakdown by type (scripts, stylesheets, images, fonts) describe the page's resource profile. Cache hit rate measures what percentage came from local cache versus the network — a high rate on repeat visits means the site is well-configured for caching.</p>
+            <h4>Resource Fetch Time</h4>
+            <p>The time window in which this page's other files loaded: from the moment the first one started to the moment the last one finished. They load in parallel, so it is not a sum. It shows 0 if the page loaded nothing else. It used to report the fetch time of the HTML page alone.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>JS Heap Used, Total &amp; Limit</h4>
-            <p>JS heap used is how much memory JavaScript has currently allocated. Total is the total heap size the engine has reserved. Limit is the maximum the browser will allow before throwing an out-of-memory error. Heap used growing over time without declining suggests a memory leak. These values are only available in Chromium-based browsers — Firefox doesn't expose them.</p>
+            <h4>Resource Count, Page Weight, Script Count, Stylesheet Count, Image Count and Font Count</h4>
+            <p>Resource Count is every file the page loaded after the HTML. The type counts sort them by what they are, using the file address first. A font or image requested from inside a stylesheet is counted as a font or an image, not as a stylesheet. Page Weight is the uncompressed size of the HTML plus everything it loaded, so it is not the number of bytes sent over the network, which is smaller with compression. Files from other sites that do not allow timing report a size of 0, so the weight and counts can be a little low.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Next Hop Protocol, Runtime Score &amp; Percentile Rating</h4>
-            <p>Next hop protocol shows whether your connection to this server used HTTP/1.1, HTTP/2, or HTTP/3 — newer protocols generally reduce latency for multi-resource pages through multiplexing. Runtime score and percentile rating are composite judgements of the overall performance profile, contextualised against typical values for this type of measurement.</p>
+            <h4>Cache Hit Rate</h4>
+            <p>The share of files that came from your browser's cache or from the page's own offline cache instead of the network, judged only on files whose size the browser reports. It is high on a repeat visit and low on a first visit. A first visit is expected to show a low number.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">Memory &amp; Runtime</h3>
+          <div class="ndic-explain-item">
+            <h4>JS Heap Used, JS Heap Total and JS Heap Limit</h4>
+            <p>Memory used by JavaScript on this page, in megabytes, from the browser's memory report. Used is what is allocated now, Total is what the engine has reserved and Limit is the most it will allow. Only Chromium-based browsers provide it, and Chrome reports it in coarse steps to protect privacy, so it is an approximation. It describes this tab's JavaScript, not your device's memory.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Runtime Score</h4>
+            <p>A fixed small test: the browser runs a loop of 100,000 math operations and the panel times it. Under 10 ms scores 100 and over 100 ms scores 0, with a straight line between. It runs once while the page is busy with other checks, and the first run is the slowest because the JavaScript engine is still warming up. On a server-class processor it took 2 to 9 ms and scored 100, so almost every current computer and phone scores 100, and only a genuinely slow device drops below it. It is a rough check for slow devices and not a speed benchmark.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Percentile Rating</h4>
+            <p>A label from the page load time compared with four fixed cut-offs chosen by IntelReap: Top 10% up to 1 second, Top 30% up to 2 seconds, Top 50% up to 3 seconds, Bottom 30% up to 5 seconds and Bottom 10% above that. It is not measured against a dataset of other sites, so read it as fast, ordinary or slow.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Next Hop Protocol and Timing Source</h4>
+            <p>Next Hop Protocol is the web protocol your connection used for this page: h3 for HTTP/3, h2 for HTTP/2 or http/1.1. The newer ones load many files at once over one connection. Timing Source says which version of the browser's timing interface supplied the numbers: Level 2 on every current browser, and Level 1 only on very old ones.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">Header Score</h3>
+          <div class="ndic-explain-item">
+            <h4>The score in the panel header</h4>
+            <p>Three parts add up to 100. Page Load Time gives 40 points at 500 ms or less, 35 up to 1 s, 28 up to 2 s, 20 up to 3 s, 12 up to 5 s and 5 above. The server wait gives 30 points at 100 ms or less, 25 up to 200 ms, 18 up to 400 ms, 12 up to 800 ms, 6 up to 1800 ms and 2 above, and it judges Request Time, not Time To First Byte, so connecting to the server does not lower it. DOM Content Loaded gives 30 points at 500 ms or less, 25 up to 1 s, 18 up to 2 s, 12 up to 3 s, 6 up to 5 s and 2 above.</p>
           </div>
         </div>
       </section>
@@ -247,9 +298,35 @@
         </div>
         <div class="ndic-explain-item">
           <h4>This is your real load, not a controlled test</h4>
-          <p>Synthetic speed tests measure download bandwidth under ideal conditions. The Performance panel measures how your actual browser loaded this actual page — including your cache state, DNS resolver speed, geographic distance to the server, and the overhead of running all the other intelligence engines simultaneously. It's a real-world measurement, not a synthetic benchmark.</p>
+          <p>Synthetic speed tests measure under ideal conditions. This panel measures how your browser actually loaded this page, including your cache, your DNS resolver, the distance to the server and everything else the page was doing at the same time. The same page can read very differently on a first visit and a repeat visit.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>A fast result describes this page, not your device</h4>
+          <p>The load times depend on this page's size, the server and your connection, not only your browser. A very fast score means this page loaded quickly for you. It does not say how fast your device would load a heavy site.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>Why the first visit scores lower</h4>
+          <p>On a first visit the browser has to look up the server, connect, set up encryption and download every file. On a repeat visit much of that is skipped and files come from the cache, so times and the cache hit rate improve a lot.</p>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Worked Examples</div>
+<h2 class="ndic-explain-title">What Typical Results Look Like</h2>
+<p class="ndic-explain-lead">How the score reacts to four typical situations. The inputs are example timings and the scores come from the panel's own formula.</p>
+</div>
+<div class="ndic-compare-wrap"><table class="ndic-compare-table">
+<thead><tr><th scope="col">Reading</th><th scope="col">Repeat visit, cached</th><th scope="col">First visit, good connection</th><th scope="col">Slow mobile connection</th><th scope="col">Slow server</th></tr></thead>
+<tbody>
+<tr><th scope="row">Page Load Time</th><td>300 ms</td><td>1.2 s</td><td>3.5 s</td><td>2.5 s</td></tr>
+<tr><th scope="row">DOM Content Loaded</th><td>200 ms</td><td>700 ms</td><td>2.4 s</td><td>1.5 s</td></tr>
+<tr><th scope="row">Request Time</th><td>20 ms</td><td>90 ms</td><td>350 ms</td><td>1200 ms</td></tr>
+<tr><th scope="row">Time To First Byte</th><td>25 ms</td><td>210 ms</td><td>1100 ms</td><td>1500 ms</td></tr>
+<tr><th scope="row">Percentile Rating</th><td>Top 10%</td><td>Top 30%</td><td>Bottom 30%</td><td>Top 50%</td></tr>
+<tr><th scope="row">Header score</th><td>100</td><td>83</td><td>42</td><td>44</td></tr>
+</tbody></table></div>
+</section>
 
       <section class="ndic-faq-section">
         <div class="ndic-faq-section-header">
@@ -258,20 +335,59 @@
         </div>
         <div class="ndic-faq-list">
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What is TTFB?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Time To First Byte is the time from when a browser sends a request to when it receives the first byte of the response. It measures server response time plus network latency. A high TTFB means the server is slow to respond, which delays everything else.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What is TTFB?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Time To First Byte is the time from the start of navigation to the first byte of the response. It includes redirects, DNS, the connection, TLS and the wait for the server. A high value means something before the page arrives is slow, which delays everything after it. Request Time is the last part alone, from sending the request to the first byte.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What does DOM processing time measure?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">DOM processing is the time the browser spends parsing the HTML and building the Document Object Model after the response has been received. Long DOM processing times usually indicate very large HTML documents or render-blocking scripts.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What does DOM processing time measure?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It is the time from the end of the response until the browser considers the document complete. That includes waiting for the scripts, stylesheets and images the page needs, so a long value often points to heavy or blocking files, not only a large HTML document.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What is cache hit rate?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Cache hit rate is the percentage of page resources served from your browser's local cache rather than fetched from the network. A high rate on repeat visits means the site is well-optimised for caching, reducing load time significantly.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What is cache hit rate?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The share of the page's files that came from your browser's cache or offline cache instead of the network, among files whose size the browser reports. A high rate on a repeat visit means the site is configured well for caching, which reduces load time.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>Why does JS heap usage matter?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">JavaScript heap usage shows how much memory your browser has allocated to JavaScript on this page. High heap usage, especially when it grows over time, can indicate a memory leak that will eventually slow or crash the tab.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does JS heap usage matter?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It shows how much memory JavaScript on this page uses. High use, especially use that keeps growing, can point to a memory leak that will eventually slow or crash the tab. Only Chromium-based browsers report it, and in coarse steps.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why is TLS Handshake zero or Reused connection?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No new handshake was needed. Your browser already had a secure connection open to the server, or the page came from a cache, so there was nothing to set up. That is normal and is faster.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Is the Percentile Rating compared with other websites?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. It compares this page's load time with four fixed cut-offs of 1, 2, 3 and 5 seconds chosen by IntelReap. It tells you whether the load was fast, ordinary or slow, not where it stands among real sites.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why is my Runtime Score always 100?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The test is a small loop that nearly every current computer and phone finishes in under 10 ms, which scores 100. Only a genuinely slow device drops below it. It is a check for slow devices, not a precise benchmark.</div></div>
           </div>
         </div>
       </section>
@@ -279,11 +395,39 @@
       <section class="ndic-citation-section">
         <div class="ndic-citation-label">Methodology Sources</div>
         <div class="ndic-citation-list">
-          <div class="ndic-citation-item"><span class="ndic-citation-num">01</span><span class="ndic-citation-link">W3C Navigation Timing Level 2 specification</span></div>
-          <div class="ndic-citation-item"><span class="ndic-citation-num">02</span><span class="ndic-citation-link">W3C Resource Timing Level 2 specification</span></div>
-          <div class="ndic-citation-item"><span class="ndic-citation-num">03</span><span class="ndic-citation-link">W3C Performance Observer specification</span></div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">01</span>
+            <span class="ndic-citation-link">W3C Navigation Timing and Resource Timing specifications</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">02</span>
+            <span class="ndic-citation-link">web.dev guidance on Time To First Byte</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">03</span>
+            <span class="ndic-citation-link">W3C Performance Timeline and the Chromium memory report</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">04</span>
+            <span class="ndic-citation-link">IntelReap's own score weights and rating cut-offs</span>
+          </div>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Keep Exploring</div>
+<h2 class="ndic-explain-title">Related reading</h2>
+</div>
+<ul class="ndic-related-list">
+<li><a href="/learn/why-does-my-internet-speed-fluctuate">Why your internet speed fluctuates</a></li>
+<li><a href="/learn/how-to-fix-slow-dns-lookup">How to fix slow DNS lookups</a></li>
+<li><a href="/learn/what-is-an-ip-address">What an IP address is</a></li>
+<li><a href="/intelligence/live-network">Live Network panel: how fast your connection is</a></li>
+<li><a href="/intelligence/rendering-speed">Rendering Speed panel: how fast your device draws pages</a></li>
+<li><a href="/intelligence/network-route">Network Route panel: which network carries your connection</a></li>
+</ul>
+</section>
       <div id="dynamic-internal-links"></div>
     </div>
   </main>
