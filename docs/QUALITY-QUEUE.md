@@ -510,6 +510,31 @@ Built already: What is an IP address, Printer IP, Router IP, Slow DNS. Keyword c
 - **Diagrams (purpose of each):** none planned; use tables
 - **Notes:** Deprioritise: head terms are unwinnable.
 
+## 5b. New-title check against Ahrefs and the November Search Console export (done 2026-12-18)
+
+**Why.** Section 5 was built from the Semrush harvest (`keyword-map-v2.md`) and the October Search Console export. The Ahrefs file and the 28-day November query list were stored but never used to test the plan. This check does that. Method: `scripts/analysis/match_queries.py` matches every listed query to the topic of an existing rebuilt page or a planned title (first-match keyword rules, so buckets are approximate) and writes `docs/data/query-page-match-2026-12-18.tsv`.
+
+**Result in one line.** No title in section 5 is added or removed. One planned title (D6) is strengthened, two candidates (C1, C2) are recorded, and seven fixes belong inside existing pages.
+
+**What each source can and cannot do.**
+- **Ahrefs** (188 rows, 65 distinct keywords, 7 URLs): only lists keywords the site already ranks for, so it cannot reveal a new title. Every keyword is a variant of an existing page's topic (two-ISPs 78 rows, concentrator 49, reverse IP 28, slow DNS 21, WebRTC 6, VPN and MAC 5, router 1). Do not add volumes across rows. Two modelled volumes of 15K (concentrator, slow DNS) conflict with Search Console and are directional only. One row is useful: "webrtc leak shield" 800 (best position 6).
+- **Search Console, 6 Nov to 3 Dec:** 1,000 listed queries, 13,166 impressions, against 40.5K reported, so about two thirds are hidden. 90% of the listed impressions (11,907) sit on topics the 17 rebuilt pages already cover. No query in the list matches S1, S2, P5, P6, P9, P10, D2 or W1, which is expected because Search Console only shows queries the site already appears for. Demand for those planned titles therefore rests on the Semrush volumes alone.
+
+| Finding | Evidence (28 days unless stated) | Action |
+|---|---|---|
+| **Restore "Shield" on A3 is the highest-value fix found** | "webrtc leak shield" 788 impressions at position 10.3, 0 clicks; "webleak" 5; "webtrc leak shield" 3; Ahrefs "webrtc leak shield" 800 | Strengthens O3 (WebRTC title with "Shield"). Needs the owner's title approval, as recorded in O3 |
+| **D6 reverse DNS is validated** | 30 queries, 233 impressions, weighted position 29.9, 0 clicks, no page targets them (the reverse IP page mentions "reverse dns" 12 times but is titled around IP). Semrush: 4,400, KD 61 | Build D6 early in the new-article stretch. Order in section 3 unchanged |
+| **C1 candidate: default IP and default gateway** | 23 queries, 147 impressions, position 26.5. Best: "what is my default gateway" 6 at 5.5, "how to find default gateway on phone" 18 at 8.8. Zero mentions in `keyword-map-v2.md`. The router page has "default gateway" 19 times and "default ip" 0 times | First add the "default IP address" wording to the router page at its next touch. Make it a new article only if a Semrush volume export supports it |
+| **C2 candidate: what a private address like 192.168.x.x means** | 11 queries, 198 impressions, position 9.4, 0 clicks. 109 of them are one query that looks like pasted network output ("fe80::1%wlan0 192.168.1.1") | Watch only. The IP address page already covers private ranges. Do not build on this evidence |
+| Multi-ISP business wording | 6 queries, 59 impressions. 23 at position 1.0 for "multi isp management for logistics, fmcg, manufacturing". The Two-ISPs page has "business" once | Part of the O3 Two-ISPs restoration: a short sourced business section if sources are found. Not a new article |
+| Concentrator synonyms | 5 queries, 35 impressions, position 11.1: "vpn aggregator", "vpn tunnel concentrator", a hardware-aggregator question (15 at 4.3). The page has "aggregator" 0 times | Add an "also called" line at the next touch |
+| Printer wording | "find printer uri" 24 at 18.5 (page has "uri" 4 times), "printer hardware address" 11 (phrase absent) | Wording at the next touch |
+| WebGL | "layers.acceleration.disabled" 8 at 5.3; dropped earlier as unsourced | Restore only with a Mozilla source |
+| IP lookup (P19) | Of 840 impressions in the lookup bucket, 681 are "reverse ip lookup" itself; the rest is small | P19 stays blocked on the backend |
+| Non-English demand | 16 queries, 96 impressions, position 53 (Dutch, French, German: printer IP, router IP, two ISPs) | Nothing built here. Translations belong to the i18n work |
+
+**Limits.** Top 1,000 queries only, no page-to-query mapping, rules approximate, Ahrefs modelled, Semrush out of units so the candidates cannot be sized. Re-run the script when a new export arrives.
+
 ## 6. Cannibalisation map (one owner per query family)
 
 | Query family | Owner page | Others must link, not compete |
