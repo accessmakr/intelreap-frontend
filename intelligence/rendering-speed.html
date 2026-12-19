@@ -9,18 +9,18 @@
   <script>(function(){var s=localStorage.getItem("ndic_theme");if(s==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Browser and Rendering Speed Panel Explained — IntelReap</title>
-  <meta name="description" content="Live Core Web Vitals — LCP, FCP, CLS, INP, TTFB — plus JS execution, DOM manipulation, canvas render, and memory benchmark scores, explained parameter by parameter.">
+  <meta name="description" content="See how fast this page responds and how fast your device runs small tests, with every row explained, every formula shown and the limits stated.">
   <meta name="keywords" content="Core Web Vitals, LCP, FCP, CLS, INP, TTFB, JS benchmark, rendering speed, browser benchmark, CSS animation FPS, event loop latency">
   <meta name="robots" content="index, follow"><meta name="author" content="IntelReap">
   <link rel="canonical" href="https://intelreap.com/intelligence/rendering-speed">
   <link rel="alternate" hreflang="en" href="https://intelreap.com/intelligence/rendering-speed">
   <link rel="alternate" hreflang="x-default" href="https://intelreap.com/intelligence/rendering-speed">
   <meta property="og:type" content="article"><meta property="og:title" content="Browser and Rendering Speed Panel Explained — IntelReap">
-  <meta property="og:description" content="Live Core Web Vitals and JS/DOM/canvas benchmarks — your rendering speed explained in plain English.">
+  <meta property="og:description" content="Core Web Vitals and device benchmarks, with every score formula and limit explained.">
   <meta property="og:url" content="https://intelreap.com/intelligence/rendering-speed"><meta property="og:site_name" content="IntelReap">
   <meta property="og:image" content="https://intelreap.com/assets/images/og-image.png"><meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Browser and Rendering Speed Panel Explained — IntelReap">
-  <meta name="twitter:description" content="Live Core Web Vitals and rendering benchmarks, explained parameter by parameter.">
+  <meta name="twitter:description" content="See how fast your browser renders and responds, explained row by row.">
   <meta name="twitter:image" content="https://intelreap.com/assets/images/og-image.png"><meta name="twitter:site" content="@intelreap">
   <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#10141b">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,7 +49,7 @@
       "headline": "Browser & Rendering Speed Intelligence",
       "url": "https://intelreap.com/intelligence/rendering-speed",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-19",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -86,7 +86,7 @@
           "name": "What are Core Web Vitals?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Core Web Vitals are Google's standardised measurements of real-world user experience: Largest Contentful Paint measures loading speed, Cumulative Layout Shift measures visual stability, and Interaction to Next Paint measures responsiveness. They're used as ranking signals in Google Search."
+            "text": "Core Web Vitals are Google's standard measurements of real-world user experience: Largest Contentful Paint for loading speed, Cumulative Layout Shift for visual stability and Interaction to Next Paint for responsiveness. Google uses page experience as one of many signals in search."
           }
         },
         {
@@ -94,7 +94,7 @@
           "name": "What is LCP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Largest Contentful Paint is the time until the largest visible element — usually a hero image or heading — finishes rendering. Google considers under 2.5 seconds good, 2.5-4 seconds needs improvement, and over 4 seconds poor."
+            "text": "Largest Contentful Paint is the time until the largest visible element, usually a heading or a large image, finishes drawing. Google treats 2.5 seconds or less as good, up to 4 seconds as needing improvement and more than 4 seconds as poor."
           }
         },
         {
@@ -102,7 +102,7 @@
           "name": "What is CLS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cumulative Layout Shift measures how much page content unexpectedly moves during loading — the kind of shift that causes you to tap the wrong button. A score under 0.1 is good; above 0.25 is poor."
+            "text": "Cumulative Layout Shift measures how much page content unexpectedly moves while it loads. A score of 0.1 or less is good and above 0.25 is poor. Common causes are images without set dimensions and content added above what you are reading."
           }
         },
         {
@@ -110,7 +110,31 @@
           "name": "What does the JS benchmark score measure?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The JavaScript benchmark runs a fixed set of computation tasks and measures how long they take. The score is relative to expected performance for this device tier — it reflects your CPU's JavaScript engine speed, not your network connection."
+            "text": "It times a fixed loop of one million square-root, sine and cosine calculations. The score reflects how fast your device runs JavaScript at that moment, not your network, and a busy browser or a cold start can lower it a little."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do INP and FID say Needs interaction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both only exist after you click, tap or press a key on the page. Until then there is nothing to measure. The panel no longer waits for them: it shows the rest of the results straight away and fills them in when you interact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the Vs. Average rows measured from real devices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They compare your Overall Benchmark Score with reference scores IntelReap chose (55 for a typical mid-range phone, 78 for a mid-range desktop and 95 for a top-end device). They are reference points, and the percentage is the difference in score, not in speed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does CSS Animation FPS show my screen's refresh rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The test counts how many frames the browser draws per second, and a browser can only draw as many as the screen can show, so on a healthy device it equals the refresh rate. The score stops at 60 FPS. A lower value means the browser was busy or saving power."
           }
         }
       ]
@@ -140,11 +164,12 @@
         <span class="ndic-breadcrumb-current" data-i18n="canvas10.heading_technical">Browser &amp; Rendering Speed Intelligence</span>
       </nav>
       <div class="ndic-deepdive-hero">
-        <div class="ndic-deepdive-eyebrow">Deep Dive · Canvas 10</div>
+        <div class="ndic-deepdive-eyebrow">Deep Dive · Panel 10 of 13</div>
         <h1 class="ndic-deepdive-title" data-i18n="canvas10.heading_technical">Browser &amp; Rendering Speed Intelligence</h1>
         <p class="ndic-deepdive-subtitle" data-i18n="canvas10.heading_plain">How Fast Does Your Device Render?</p>
         <p class="ndic-deepdive-intro">Live Core Web Vitals plus JS, DOM, canvas, and memory benchmarks — measured the moment this page loads.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 5 November 2026</div>
+        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel combines two different kinds of measurement. The Core Web Vitals describe how this page loaded and responded in your browser. The device benchmarks run small fixed tests on your device. The benchmarks run once while the page is busy and each score uses fixed cut-offs, and the comparison rows use reference scores chosen by IntelReap, not measured averages.</p>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 19 December 2026</div>
       </div>
           <div class="ndic-canvas ndic-canvas-loading" id="canvas-10">
             <div class="ndic-canvas-header">
@@ -223,56 +248,82 @@
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Parameter by Parameter</div>
           <h2 class="ndic-explain-title">Understanding Every Signal</h2>
-          <p class="ndic-explain-lead">What each Web Vital and benchmark score actually measures.</p>
+          <p class="ndic-explain-lead">What each vital and benchmark measures, how its score is worked out, and where a number can mislead.</p>
         </div>
         <div class="ndic-explain-group">
           <h3 class="ndic-explain-group-title">Core Web Vitals</h3>
           <div class="ndic-explain-item">
-            <h4>Largest Contentful Paint (LCP) &amp; Rating</h4>
-            <p>LCP measures how long until the largest visible element — typically a hero image or the main heading — finishes rendering. Under 2.5s is Good; 2.5–4s Needs Improvement; above 4s Poor. It's Google's primary measure of perceived loading speed and is used as a search ranking signal.</p>
+            <h4>Largest Contentful Paint and LCP Rating</h4>
+            <p>How long until the largest visible element, usually the main heading or a large image, finished drawing. The panel takes the largest candidate seen in the first five seconds. Good is 2.5 seconds or less, Needs Improvement up to 4 seconds and Poor above that. It describes this page's load in your browser, so your connection and cache affect it.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>First Contentful Paint (FCP) &amp; Rating</h4>
-            <p>FCP is when the browser first renders any content at all — text, an image, or a background. It's the moment the page stops feeling blank. Under 1.8s is Good. FCP can be significantly faster than LCP if small text renders before a large image finishes loading.</p>
+            <h4>First Contentful Paint and FCP Rating</h4>
+            <p>When the browser first drew any content at all, such as text or an image, the moment the page stops looking blank. Good is 1.8 seconds or less and Poor is above 3 seconds. It is often earlier than Largest Contentful Paint.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Cumulative Layout Shift (CLS) &amp; Rating</h4>
-            <p>CLS measures unexpected visual movement — elements shifting position after they've appeared, causing accidental taps and disorienting reads. Under 0.1 is Good; above 0.25 is Poor. Common causes include images without declared dimensions and content injected above existing content after the initial render.</p>
+            <h4>Cumulative Layout Shift and CLS Rating</h4>
+            <p>How much visible content jumped around unexpectedly. Shifts are grouped into windows that end after a one-second gap or at five seconds, and the worst window counts. The panel watches the first five seconds, so late shifts after that are not seen. Good is 0.1 or less and Poor is above 0.25. It has no units.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Interaction to Next Paint (INP) &amp; Rating</h4>
-            <p>INP replaced First Input Delay as a Core Web Vital in March 2024. Where FID only measured the first interaction, INP measures the worst-case responsiveness across all interactions during a session. Under 200ms is Good. High INP usually indicates heavy JavaScript blocking the main thread.</p>
+            <h4>Interaction to Next Paint and INP Rating</h4>
+            <p>How quickly the page responds when you click, tap or press a key. It is the longest interaction seen, or the 98th percentile once there are 50 or more. Only real interactions count: hovering and scrolling do not. Until you interact the value is a dash and the rating reads Needs interaction. When you do, the panel updates by itself and no longer holds up the rest of the scan. Good is 200 ms or less and Poor is above 500 ms.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>TTFB Rating &amp; First Input Delay (FID)</h4>
-            <p>TTFB and FID ratings contextualise the raw values from the Performance panel. FID is the legacy predecessor to INP — still useful for understanding first-interaction responsiveness on devices where INP hasn't yet been observed.</p>
+            <h4>First Input Delay and FID Rating</h4>
+            <p>The wait between your first click, tap or key press and the moment the browser could start handling it, not the time the handling takes. Google retired it as a Core Web Vital in March 2024 in favor of INP, and it is kept here for older comparisons. It also reads Needs interaction until you interact. Good is 100 ms or less and Poor is above 300 ms.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Time To First Byte and TTFB Rating</h4>
+            <p>Time from the start of navigation to the first byte of this page, the same value as on the Performance panel, including redirects, DNS, the connection and TLS. Good is 800 ms or less and Poor is above 1800 ms. It is shown for context and is not part of the header score. A metric the browser does not provide reads Not supported.</p>
           </div>
         </div>
         <div class="ndic-explain-group">
           <h3 class="ndic-explain-group-title">Device Benchmarks</h3>
           <div class="ndic-explain-item">
-            <h4>JS Execution Score &amp; Time</h4>
-            <p>A fixed computational workload — sorting, arithmetic, string manipulation — timed in milliseconds. The score normalises this against expected performance for this device class. It reflects raw CPU and JS engine speed, entirely independent of network conditions.</p>
+            <h4>JS Execution Score and JS Execution Time</h4>
+            <p>The time to run a loop of one million square-root, sine and cosine calculations. 50 ms or less scores 100 and 500 ms or more scores 0, with a straight line between. It runs once, cold, so it includes the time the JavaScript engine takes to warm up, and it runs while the page is busy, so the same device can score a little differently on each scan. It reflects raw JavaScript speed and not your network.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>DOM Manipulation Score &amp; Time</h4>
-            <p>Times a fixed sequence of DOM operations — creating nodes, modifying attributes, measuring layout. Slow DOM manipulation is often what makes pages feel sluggish in interaction even when they load quickly.</p>
+            <h4>DOM Manipulation Score and DOM Manipulation Time</h4>
+            <p>Creates 1,000 elements in a hidden container, sets attributes and styles on them, reads them back and removes them. 20 ms or less scores 100 and 200 ms or more scores 0. Because the container is hidden, the browser does no layout or drawing, so it tests how fast the page can build and change elements and not how fast it can show them.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Canvas Render Score &amp; Time</h4>
-            <p>Times a series of 2D canvas drawing operations. This benchmark reflects the combined speed of your CPU and GPU for 2D graphics — relevant for canvas-heavy applications, data visualisation, and image editing tools.</p>
+            <h4>Canvas Render Score and Canvas Render Time</h4>
+            <p>Draws 1,000 circles, 1,000 rectangles and 50 pieces of text on a 500 by 500 canvas, then reads one pixel back so the browser has to finish the drawing before the clock stops. 10 ms or less scores 100 and 100 ms or more scores 0. Before the readback was added, the test timed only the drawing commands and not the rendering.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Memory Access Score &amp; Time</h4>
-            <p>Times large array allocation and traversal to measure memory bandwidth and cache efficiency. Low scores here often indicate constrained memory on low-end devices where even well-written code hits performance ceilings.</p>
+            <h4>Memory Access Score and Memory Access Time</h4>
+            <p>Fills a one-million-number array and reads it back. 20 ms or less scores 100 and 200 ms or more scores 0. It is a rough check of memory speed, and most current devices finish it well inside the top of the scale.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>CSS Animation Score &amp; FPS</h4>
-            <p>Measures frames per second during a CSS animation workload. 60 FPS is the target for smooth animation on most displays; 90+ FPS is ideal on high-refresh-rate screens. Values below 30 FPS produce visibly janky animation.</p>
+            <h4>CSS Animation Score and CSS Animation FPS</h4>
+            <p>Fifty small elements animate with CSS while the panel times the gaps between the browser's frame callbacks for about half a second, after waiting for the browser to go quiet. FPS is the frames per second, and 60 FPS scores 100. It mainly reflects your screen's refresh rate (60, 90 or 120) and how busy the browser is, so it is the same on any device that draws a full 60 frames. It cannot run in a hidden tab, where the rows show a dash. It used to measure one frame only and could report a negative value.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Event Loop Score &amp; Average, Overall Benchmark &amp; Percentile Rankings</h4>
-            <p>Event loop average measures how long tasks wait before executing — high values indicate a blocked main thread. The overall benchmark combines all scores into a single number. Percentile rankings contextualise that number against typical values for average mobile and desktop devices, and against top-tier devices, giving a relative position rather than just an absolute score.</p>
+            <h4>Event Loop Score and Event Loop Average</h4>
+            <p>Once the browser is idle, the panel sends itself ten messages one after another and averages how long each takes to come back around the event loop. An average of 1 ms or less scores 100 and 20 ms or more scores 0. A high value means the main thread is blocked by other work. It no longer uses timers, which browsers hold to at least 4 ms and which capped the score for every device.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">Overall &amp; Comparisons</h3>
+          <div class="ndic-explain-item">
+            <h4>Overall Benchmark Score</h4>
+            <p>A weighted average of the six benchmark scores: JavaScript 30, DOM 20, canvas 20, memory 15, CSS animation 10 and event loop 5. A benchmark that could not run is left out and the others are rescaled.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Vs. Average Mobile, Vs. Average Desktop and Vs. Top Tier Devices</h4>
+            <p>These compare the Overall Benchmark Score with three reference scores that IntelReap chose: 55 for a typical mid-range Android phone, 78 for a typical mid-range desktop and 95 for a top-end device. They are reference points, not averages measured from real devices. The figure is how far your score is above or below the reference score, not how much faster the device is. Vs. Top Tier Devices reads Top tier performance at 95 or more.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Percentile Ranking</h4>
+            <p>A label from fixed cut-offs on the Overall Benchmark Score: Top 5% from 90, Top 25% from 78, Top 50% from 55, Bottom 30% from 35 and Bottom 10% below that. It is not a ranking among real devices, so read it as high, ordinary or low.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">Header Score</h3>
+          <div class="ndic-explain-item">
+            <h4>The score in the panel header</h4>
+            <p>60 percent of the score is the average of the vitals that exist: LCP, FCP, CLS, INP and FID. Each scores 100 at Good or better and 0 at Poor or worse, with a straight line between, and CLS moves in steps of 100, 50 and 0. INP and FID are left out until you interact. The other 40 percent is the Overall Benchmark Score. Time To First Byte is not part of it.</p>
           </div>
         </div>
       </section>
@@ -280,13 +331,45 @@
       <section class="ndic-explain-section">
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Bigger Picture</div>
-          <h2 class="ndic-explain-title">Why Core Web Vitals Are Now a Search Ranking Signal</h2>
+          <h2 class="ndic-explain-title">What These Numbers Tell You and What They Don't</h2>
         </div>
         <div class="ndic-explain-item">
-          <h4>Google made user experience measurable and consequential</h4>
-          <p>Before Core Web Vitals, page speed was measured by technical metrics that didn't always correlate with actual user experience. LCP, CLS, and INP were chosen specifically because field data showed they predict whether users bounce from pages. Google's 2021 Page Experience update made them ranking signals, which created a direct financial incentive for site owners to optimise for real user experience rather than synthetic test scores.</p>
+          <h4>Why Core Web Vitals matter</h4>
+          <p>Google chose LCP, CLS and INP because field data showed they track whether people stay on a page, and it uses page experience as one of many signals in search. For a site owner they are the clearest numbers for how a page feels, as opposed to how it tests in a lab.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>Vitals describe the page, benchmarks describe the device</h4>
+          <p>LCP, FCP, CLS and TTFB depend on this page, the server and your connection. The six benchmarks depend on your device and on how busy it is at that moment. A fast score in one group does not predict the other.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>The benchmarks are a single run on a busy page</h4>
+          <p>Each benchmark runs once, with no warm-up, while the rest of the scan is working. Results can vary between scans, and a busy browser with many tabs scores lower. Treat them as a rough check, and run the scan again if a number looks odd.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>Reference scores are not rankings</h4>
+          <p>The Vs. rows and the Percentile Ranking compare your score with numbers set by IntelReap. They do not come from measuring other devices, so they show whether a result is high or low, not where it stands among real people.</p>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Worked Examples</div>
+<h2 class="ndic-explain-title">What Typical Results Look Like</h2>
+<p class="ndic-explain-lead">Four example setups with illustrative benchmark times. The scores, comparisons and percentile labels come from the panel's own functions, and the header score assumes every vital is Good.</p>
+</div>
+<div class="ndic-compare-wrap"><table class="ndic-compare-table">
+<thead><tr><th scope="col">Reading</th><th scope="col">Fast desktop</th><th scope="col">Mid-range phone</th><th scope="col">Slow phone</th><th scope="col">Busy browser</th></tr></thead>
+<tbody>
+<tr><th scope="row">JS Execution Time</th><td>40 ms</td><td>150 ms</td><td>380 ms</td><td>200 ms</td></tr>
+<tr><th scope="row">Canvas Render Time</th><td>6 ms</td><td>25 ms</td><td>70 ms</td><td>50 ms</td></tr>
+<tr><th scope="row">CSS Animation FPS</th><td>60</td><td>60</td><td>45</td><td>30</td></tr>
+<tr><th scope="row">Event Loop Average</th><td>0.1 ms</td><td>0.5 ms</td><td>3 ms</td><td>15 ms</td></tr>
+<tr><th scope="row">Overall Benchmark Score</th><td>100</td><td>89</td><td>45</td><td>67</td></tr>
+<tr><th scope="row">Vs. Average Mobile</th><td>82% above</td><td>62% above</td><td>18% below</td><td>22% above</td></tr>
+<tr><th scope="row">Percentile Ranking</th><td>Top 5%</td><td>Top 25%</td><td>Bottom 30%</td><td>Top 50%</td></tr>
+<tr><th scope="row">Header score</th><td>100</td><td>96</td><td>78</td><td>87</td></tr>
+</tbody></table></div>
+</section>
 
       <section class="ndic-faq-section">
         <div class="ndic-faq-section-header">
@@ -295,20 +378,59 @@
         </div>
         <div class="ndic-faq-list">
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What are Core Web Vitals?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Core Web Vitals are Google's standardised measurements of real-world user experience: Largest Contentful Paint measures loading speed, Cumulative Layout Shift measures visual stability, and Interaction to Next Paint measures responsiveness. They're used as ranking signals in Google Search.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What are Core Web Vitals?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Core Web Vitals are Google's standard measurements of real-world user experience: Largest Contentful Paint for loading speed, Cumulative Layout Shift for visual stability and Interaction to Next Paint for responsiveness. Google uses page experience as one of many signals in search.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What is LCP?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Largest Contentful Paint is the time until the largest visible element — usually a hero image or heading — finishes rendering. Google considers under 2.5 seconds good, 2.5–4 seconds needs improvement, and over 4 seconds poor.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What is LCP?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Largest Contentful Paint is the time until the largest visible element, usually a heading or a large image, finishes drawing. Google treats 2.5 seconds or less as good, up to 4 seconds as needing improvement and more than 4 seconds as poor.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What is CLS?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Cumulative Layout Shift measures how much page content unexpectedly moves during loading. A score under 0.1 is good; above 0.25 is poor. Common causes include images without declared dimensions and late-injected content.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What is CLS?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Cumulative Layout Shift measures how much page content unexpectedly moves while it loads. A score of 0.1 or less is good and above 0.25 is poor. Common causes are images without set dimensions and content added above what you are reading.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What does the JS benchmark score measure?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The JavaScript benchmark runs a fixed set of computation tasks and measures how long they take. The score reflects your CPU's JavaScript engine speed, not your network connection.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What does the JS benchmark score measure?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It times a fixed loop of one million square-root, sine and cosine calculations. The score reflects how fast your device runs JavaScript at that moment, not your network, and a busy browser or a cold start can lower it a little.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why do INP and FID say Needs interaction?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Both only exist after you click, tap or press a key on the page. Until then there is nothing to measure. The panel no longer waits for them: it shows the rest of the results straight away and fills them in when you interact.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Are the Vs. Average rows measured from real devices?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. They compare your Overall Benchmark Score with reference scores IntelReap chose (55 for a typical mid-range phone, 78 for a mid-range desktop and 95 for a top-end device). They are reference points, and the percentage is the difference in score, not in speed.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does CSS Animation FPS show my screen's refresh rate?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The test counts how many frames the browser draws per second, and a browser can only draw as many as the screen can show, so on a healthy device it equals the refresh rate. The score stops at 60 FPS. A lower value means the browser was busy or saving power.</div></div>
           </div>
         </div>
       </section>
@@ -316,10 +438,35 @@
       <section class="ndic-citation-section">
         <div class="ndic-citation-label">Methodology Sources</div>
         <div class="ndic-citation-list">
-          <div class="ndic-citation-item"><span class="ndic-citation-num">01</span><span class="ndic-citation-link">W3C Core Web Vitals and PerformanceObserver specifications</span></div>
-          <div class="ndic-citation-item"><span class="ndic-citation-num">02</span><span class="ndic-citation-link">W3C HTML Canvas 2D Context specification</span></div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">01</span>
+            <span class="ndic-citation-link">web.dev guidance on Core Web Vitals and their thresholds</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">02</span>
+            <span class="ndic-citation-link">W3C Largest Contentful Paint, Layout Instability and Event Timing specifications</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">03</span>
+            <span class="ndic-citation-link">IntelReap's own benchmark formulas, weights and reference scores</span>
+          </div>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Keep Exploring</div>
+<h2 class="ndic-explain-title">Related reading</h2>
+</div>
+<ul class="ndic-related-list">
+<li><a href="/learn/why-does-my-internet-speed-fluctuate">Why your internet speed fluctuates</a></li>
+<li><a href="/learn/what-is-a-gpu">What a GPU is</a></li>
+<li><a href="/guides/gpu-troubleshooting-guide">GPU troubleshooting guide</a></li>
+<li><a href="/intelligence/performance">Performance panel: how this page loaded</a></li>
+<li><a href="/intelligence/graphics">Graphics panel: what your GPU can do</a></li>
+<li><a href="/intelligence/device">Device panel: what your browser says about your device</a></li>
+</ul>
+</section>
       <div id="dynamic-internal-links"></div>
     </div>
   </main>

@@ -82,7 +82,7 @@ Already done and merged (2026-11 to 12): real Address Block (page 1), the WebRTC
 | 7 | `security` | Not started | Audit; add FAQPage data |
 | 8 | `capability` | Not started | Audit; add FAQPage data |
 | 9 | `performance` | Not started | Audit |
-| 10 | `rendering-speed` | Not started | Audit |
+| 10 | `rendering-speed` | Retrofitted 2026-12-19 on review branch `page-rendering-speed` (not merged): template blocks, all 29 rows explained from the code. Code fixes in the same branch (found by running the engine's own functions in Chromium): the panel and the scan no longer wait up to 15 seconds for INP and FID (it appeared after 16 s, now 5.7 s) and both update when the visitor interacts; INP counts real interactions only; Time To First Byte is the standard value; CSS Animation measured one frame and could report -400 FPS, now it averages about half a second of frame gaps; the Event Loop test used timers that browsers hold to 4 ms, now it uses a message channel; both wait for the browser to be idle so they do not measure the scan itself; the Canvas test includes the flush; the Vs. rows say above or below (score difference) and the page states that the reference scores 55, 78 and 95 and the percentile cut-offs are IntelReap's own, not measured. Missing vitals read Needs interaction or Not supported instead of Unknown. Tests: `node scripts/test-speed-signals.js` (14 cases) | Merge, then verify on a phone |
 | 11 | `scoreboard` | Not started | Audit |
 | 12 | `live-feed` | Not started | Audit |
 | 13 | `fingerprinting` | Not started | Audit |
