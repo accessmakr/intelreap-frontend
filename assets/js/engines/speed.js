@@ -213,100 +213,89 @@ const SpeedEngine = (() => {
           { once: true }
         )
 
-        // Resolve after 10 seconds
+        // Resolve after 5 seconds: the shifts that matter happen while
+        // the page is laid out, and the scan should not wait longer
         setTimeout(() => {
           observer.disconnect()
           resolve(
             parseFloat(clsValue.toFixed(4))
           )
-        }, 10000)
+        }, 5000)
 
       } catch {
         resolve(null)
       }
     })
+  }
+
+  // INP is the longest interaction (the 98th percentile once there are 50 or
+  // more). An interaction is a click, tap or key press, and the browser gives
+  // each one an interactionId. Events without one (hover, scroll, pointer
+  // moves) are not interactions. This used to take the longest event of any
+  // kind in the first 10 seconds.
+  const inpFromInteractions = (interactions) => {
+    const durations = [...interactions.values()].sort((a, b) => b - a)
+    if (durations.length === 0) return null
+    return Math.round(
+      durations[Math.min(durations.length - 1, Math.floor(durations.length / 50))]
+    )
+  }
+
+  // Watches for interactions for as long as the page is open and calls
+  // onUpdate whenever INP or FID gets a value or a new value. Nothing here
+  // blocks the scan: both only exist after a visitor interacts, and most
+  // visitors do not for a while.
+  const watchInteractions = (onUpdate) => {
+    const state = { inp: null, fid: null }
+    const interactions = new Map()
+    if (typeof PerformanceObserver === 'undefined') return state
+    try {
+      const evObserver = new PerformanceObserver((list) => {
+        let changed = false
+        for (const entry of list.getEntries()) {
+          if (!entry.interactionId) continue
+          const prev = interactions.get(entry.interactionId) || 0
+          if (entry.duration > prev) {
+            interactions.set(entry.interactionId, entry.duration)
+            changed = true
+          }
+        }
+        if (changed) {
+          state.inp = inpFromInteractions(interactions)
+          if (onUpdate) onUpdate(state)
+        }
+      })
+      evObserver.observe({ type: 'event', buffered: true, durationThreshold: 16 })
+      observers.push(evObserver)
+    } catch { /* not supported */ }
+    try {
+      const fidObserver = new PerformanceObserver((list) => {
+        const e = list.getEntries()[0]
+        if (e && state.fid === null) {
+          state.fid = Math.round(e.processingStart - e.startTime)
+          fidObserver.disconnect()
+          if (onUpdate) onUpdate(state)
+        }
+      })
+      fidObserver.observe({ type: 'first-input', buffered: true })
+      observers.push(fidObserver)
+    } catch { /* not supported */ }
+    return state
   }
 
   // Observe INP — Interaction to Next Paint
   const observeINP = () => {
     return new Promise((resolve) => {
-      if (!PerformanceObserver) {
-        resolve(null)
-        return
-      }
-
-      let inpValue = 0
-
-      try {
-        const observer = new PerformanceObserver(
-          (list) => {
-            for (const entry of list.getEntries()) {
-              if (entry.duration > inpValue) {
-                inpValue = entry.duration
-              }
-            }
-          }
-        )
-
-        observer.observe({
-          type: 'event',
-          buffered: true,
-          durationThreshold: 16
-        })
-
-        observers.push(observer)
-
-        // Resolve after 10 seconds
-        setTimeout(() => {
-          observer.disconnect()
-          resolve(
-            inpValue > 0
-              ? Math.round(inpValue)
-              : null
-          )
-        }, 10000)
-
-      } catch {
-        resolve(null)
-      }
+      const state = watchInteractions(null)
+      setTimeout(() => resolve(state.inp), 10000)
     })
   }
 
-  // Observe FID — First Input Delay
+  // Observe FID — First Input Delay (retired as a Core Web Vital in 2024)
   const observeFID = () => {
     return new Promise((resolve) => {
-      if (!PerformanceObserver) {
-        resolve(null)
-        return
-      }
-
-      try {
-        const observer = new PerformanceObserver(
-          (list) => {
-            const entries = list.getEntries()
-            if (entries.length > 0) {
-              const fid = entries[0]
-              observer.disconnect()
-              resolve(Math.round(
-                fid.processingStart -
-                fid.startTime
-              ))
-            }
-          }
-        )
-
-        observer.observe({
-          type: 'first-input',
-          buffered: true
-        })
-
-        observers.push(observer)
-
-        setTimeout(() => resolve(null), 15000)
-
-      } catch {
-        resolve(null)
-      }
+      const state = watchInteractions(null)
+      setTimeout(() => resolve(state.fid), 15000)
     })
   }
 
@@ -317,15 +306,18 @@ const SpeedEngine = (() => {
         performance.getEntriesByType('navigation')
       if (entries.length > 0) {
         const nav = entries[0]
+        // Time To First Byte as the web defines it: from the start of
+        // navigation to the first byte (it was only the wait after the
+        // request was sent, which made the rating too lenient)
         return Math.round(
-          nav.responseStart - nav.requestStart
+          nav.responseStart - nav.startTime
         )
       }
       // Legacy fallback
       if (performance.timing) {
         return Math.round(
           performance.timing.responseStart -
-          performance.timing.requestStart
+          performance.timing.navigationStart
         )
       }
     } catch {
@@ -341,7 +333,10 @@ const SpeedEngine = (() => {
 
   const rateVital = (metric, value) => {
     if (value === null || value === undefined) {
-      return 'Unknown'
+      // INP and FID only exist once someone clicks, taps or types
+      return (metric === 'inp' || metric === 'fid')
+        ? 'Needs interaction'
+        : 'Not supported'
     }
     return getVitalRating(metric, value)
   }
@@ -483,8 +478,11 @@ const SpeedEngine = (() => {
         )
       }
 
+      // Canvas drawing is queued; reading a pixel back makes the browser
+      // finish the work, so the time includes the rendering and not only
+      // the time to issue the drawing commands.
+      ctx.getImageData(0, 0, 1, 1)
       const duration = performance.now() - start
-
       // Score: under 10ms = 100, over 100ms = 0
       const score = Math.max(
         0,
@@ -546,19 +544,43 @@ const SpeedEngine = (() => {
     }
   }
 
-  // CSS animation performance
+    // The frame rate and event loop tests measure how busy the browser is, so
+  // they wait until it is idle. Starting them in the middle of the scan made
+  // them measure IntelReap's own checks running at the same moment. They wait
+  // at most 1.5 seconds, which is inside the time the page already waits for
+  // LCP.
+  const whenIdle = () => new Promise((resolve) => {
+    let done = false
+    const go = () => { if (!done) { done = true; resolve() } }
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(go, { timeout: 1500 })
+    }
+    setTimeout(go, 1500)
+  })
+
+  // CSS animation frame rate. 50 small elements animate with CSS while the
+  // browser's frame callbacks are timed. This used to compare a frame
+  // timestamp with a frame duration, so it ended after one frame and could
+  // report a negative frame rate. Now the gaps between frame timestamps are
+  // averaged over about half a second, after discarding the first frame.
   const benchmarkCSSAnimation = () => {
     return new Promise((resolve) => {
+      const none = {
+        cssAnimationScore: null,
+        cssAnimationFPS: null,
+        avgFrameTimeMs: null
+      }
+      // A hidden tab draws no frames, so there is nothing to measure
+      if (document.hidden) {
+        resolve(none)
+        return
+      }
       try {
-        const container =
-          document.createElement('div')
+        const container = document.createElement('div')
         container.style.cssText =
           'position:fixed;top:-9999px;' +
           'left:-9999px;width:100px;height:100px;' +
           'overflow:hidden;'
-
-        // Create animated elements
-        const elements = []
         for (let i = 0; i < 50; i++) {
           const el = document.createElement('div')
           el.style.cssText =
@@ -568,10 +590,7 @@ const SpeedEngine = (() => {
             `animation:ndic-bench-spin 0.1s ` +
             `linear infinite;`
           container.appendChild(el)
-          elements.push(el)
         }
-
-        // Inject animation keyframe
         const style = document.createElement('style')
         style.textContent =
           '@keyframes ndic-bench-spin {' +
@@ -580,112 +599,103 @@ const SpeedEngine = (() => {
         document.head.appendChild(style)
         document.body.appendChild(container)
 
-        // Measure frame rate over 500ms
-        let frameCount = 0
-        let lastTime = performance.now()
-        const frameTimes = []
-
-        const measureFrame = (timestamp) => {
-          frameCount++
-          frameTimes.push(
-            timestamp - lastTime
-          )
-          lastTime = timestamp
-
-          if (
-            timestamp - frameTimes[0] < 500 &&
-            frameCount < 60
-          ) {
-            requestAnimationFrame(measureFrame)
+        const stamps = []
+        let finished = false
+        const finish = () => {
+          if (finished) return
+          finished = true
+          try { document.body.removeChild(container) } catch { /* gone */ }
+          try { document.head.removeChild(style) } catch { /* gone */ }
+          // the first frame only measures the wait for the first frame
+          const t = stamps.slice(1)
+          if (t.length < 3) {
+            resolve(none)
+            return
+          }
+          let total = 0
+          for (let i = 1; i < t.length; i++) total += t[i] - t[i - 1]
+          const avgFrameTime = total / (t.length - 1)
+          const fps = Math.round(1000 / avgFrameTime)
+          resolve({
+            cssAnimationScore: Math.max(0, Math.min(100, Math.round((fps / 60) * 100))),
+            cssAnimationFPS: fps,
+            avgFrameTimeMs: Math.round(avgFrameTime)
+          })
+        }
+        const step = (timestamp) => {
+          stamps.push(timestamp)
+          if (stamps.length >= 32 || timestamp - stamps[0] >= 500) {
+            finish()
           } else {
-            // Cleanup
-            document.body.removeChild(container)
-            document.head.removeChild(style)
-
-            const avgFrameTime =
-              frameTimes.reduce(
-                (a, b) => a + b, 0
-              ) / frameTimes.length
-
-            const fps = Math.round(
-              1000 / avgFrameTime
-            )
-
-            // Score based on FPS
-            const score = Math.max(
-              0,
-              Math.min(
-                100,
-                Math.round((fps / 60) * 100)
-              )
-            )
-
-            resolve({
-              cssAnimationScore: score,
-              cssAnimationFPS: fps,
-              avgFrameTimeMs: Math.round(
-                avgFrameTime
-              )
-            })
+            requestAnimationFrame(step)
           }
         }
-
-        requestAnimationFrame(measureFrame)
-
+        requestAnimationFrame(step)
+        // never hold up the scan if frames stop coming
+        setTimeout(finish, 2500)
       } catch {
-        resolve({
-          cssAnimationScore: null,
-          cssAnimationFPS: null,
-          avgFrameTimeMs: null
-        })
+        resolve(none)
       }
     })
   }
 
-  // Event loop responsiveness
+  // Event loop responsiveness: how long a message takes to come back round
+  // the event loop. It used to use setTimeout(0) one after another, but
+  // browsers hold every timer from the sixth nested one to at least 4 ms, so
+  // an idle browser could never score above about 96.
   const benchmarkEventLoop = () => {
     return new Promise((resolve) => {
-      const measurements = []
-      let count = 0
-      const target = 10
-
-      const measure = () => {
-        const start = performance.now()
-        setTimeout(() => {
-          const delay =
-            performance.now() - start
-          measurements.push(delay)
-          count++
-
-          if (count < target) {
-            measure()
-          } else {
-            const avg = measurements.reduce(
-              (a, b) => a + b, 0
-            ) / measurements.length
-
-            // Score: under 1ms = 100, over 20ms = 0
-            const score = Math.max(
-              0,
-              Math.min(
-                100,
-                Math.round(
-                  100 - ((avg - 1) / 19) * 100
-                )
-              )
-            )
-
-            resolve({
-              eventLoopScore: score,
-              eventLoopAvgMs: Math.round(avg * 100)
-                / 100,
-              eventLoopMeasurements: measurements
-            })
-          }
-        }, 0)
+      const none = {
+        eventLoopScore: null,
+        eventLoopAvgMs: null,
+        eventLoopMeasurements: []
       }
-
-      measure()
+      if (typeof MessageChannel === 'undefined') {
+        resolve(none)
+        return
+      }
+      const measurements = []
+      const target = 10
+      const channel = new MessageChannel()
+      let start = 0
+      let done = false
+      const finish = () => {
+        if (done) return
+        done = true
+        try { channel.port1.close() } catch { /* closed */ }
+        if (measurements.length === 0) {
+          resolve(none)
+          return
+        }
+        const avg = measurements.reduce(
+          (a, b) => a + b, 0
+        ) / measurements.length
+        // Score: under 1ms = 100, over 20ms = 0
+        const score = Math.max(
+          0,
+          Math.min(
+            100,
+            Math.round(100 - ((avg - 1) / 19) * 100)
+          )
+        )
+        resolve({
+          eventLoopScore: score,
+          eventLoopAvgMs: Math.round(avg * 100) / 100,
+          eventLoopMeasurements: measurements
+        })
+      }
+      channel.port1.onmessage = () => {
+        measurements.push(performance.now() - start)
+        if (measurements.length < target) {
+          start = performance.now()
+          channel.port2.postMessage(0)
+        } else {
+          finish()
+        }
+      }
+      start = performance.now()
+      channel.port2.postMessage(0)
+      setTimeout(finish, 2000)
     })
   }
 
@@ -771,13 +781,13 @@ const SpeedEngine = (() => {
             DEVICE_BASELINES.averageMobile.overall) /
            DEVICE_BASELINES.averageMobile.overall)
           * 100
-        )}% faster`
+        )}% above`
       : `${Math.round(
           ((DEVICE_BASELINES.averageMobile.overall -
             benchmarkScore) /
            DEVICE_BASELINES.averageMobile.overall)
           * 100
-        )}% slower`
+        )}% below`
 
     const vsAvgDesktop = benchmarkScore >=
       DEVICE_BASELINES.averageDesktop.overall
@@ -786,13 +796,13 @@ const SpeedEngine = (() => {
             DEVICE_BASELINES.averageDesktop.overall) /
            DEVICE_BASELINES.averageDesktop.overall)
           * 100
-        )}% faster`
+        )}% above`
       : `${Math.round(
           ((DEVICE_BASELINES.averageDesktop.overall -
             benchmarkScore) /
            DEVICE_BASELINES.averageDesktop.overall)
           * 100
-        )}% slower`
+        )}% below`
 
     const vsTopTier = benchmarkScore >=
       DEVICE_BASELINES.topTier.overall
@@ -895,15 +905,47 @@ const SpeedEngine = (() => {
 
     // Start vital observers early
     // They need time to collect data
-    const [lcpPromise, fcpPromise,
-           clsPromise, inpPromise,
-           fidPromise] = [
+    const [lcpPromise, fcpPromise, clsPromise] = [
       observeLCP(),
       observeFCP(),
-      observeCLS(),
-      observeINP(),
-      observeFID()
+      observeCLS()
     ]
+    // INP and FID only exist once someone clicks, taps or types. They are
+    // not waited for (that held the whole scan for up to 15 seconds when
+    // nobody interacted). What they have when the scan finishes is shown,
+    // and the panel updates when they arrive.
+    let published = false
+    let lateTimer = null
+    const interactionState = watchInteractions(() => {
+      if (!published) return
+      clearTimeout(lateTimer)
+      lateTimer = setTimeout(applyLateVitals, 300)
+    })
+    const applyLateVitals = () => {
+      const sp = STATE.speed || {}
+      const inp = interactionState.inp
+      const fid = interactionState.fid
+      const patch = {
+        inp: inp,
+        inpRating: rateVital('inp', inp),
+        fid: fid,
+        fidRating: rateVital('fid', fid)
+      }
+      patch.speedScore = computeSpeedScore(
+        {
+          lcp: sp.lcp, fcp: sp.fcp, cls: sp.cls,
+          inp: inp, fid: fid
+        },
+        sp.benchmarkScore || 0
+      )
+      updateSpeed(patch)
+      if (typeof Canvas10 !== 'undefined' && Canvas10.render) {
+        try { Canvas10.render() } catch { /* panel not ready */ }
+      }
+      if (typeof ScoringEngine !== 'undefined' && ScoringEngine.compute) {
+        try { ScoringEngine.compute() } catch { /* scores not ready */ }
+      }
+    }
 
     // Get TTFB immediately from navigation
     const ttfbValue = getTTFB()
@@ -918,17 +960,16 @@ const SpeedEngine = (() => {
     // with vital collection
     const [
       lcpValue, fcpValue, clsValue,
-      inpValue, fidValue,
       cssResult, eventLoopResult
     ] = await Promise.all([
       lcpPromise,
       fcpPromise,
       clsPromise,
-      inpPromise,
-      fidPromise,
-      benchmarkCSSAnimation(),
-      benchmarkEventLoop()
+      whenIdle().then(() => benchmarkCSSAnimation()),
+      whenIdle().then(() => benchmarkEventLoop())
     ])
+    const inpValue = interactionState.inp
+    const fidValue = interactionState.fid
 
     // Compute vital ratings
     const lcpRating = rateVital('lcp', lcpValue)
@@ -1023,6 +1064,7 @@ const SpeedEngine = (() => {
 
     // Update STATE
     updateSpeed(speedData)
+    published = true
     markEngineComplete('speed')
 
     logPerformance(
@@ -1051,7 +1093,13 @@ const SpeedEngine = (() => {
     observeFCP,
     observeCLS,
     observeINP,
-    observeFID,
+        observeFID,
+        watchInteractions,
+        whenIdle,
+    computeDeviceComparisons,
+    inpFromInteractions,
+    rateVital,
+    getTTFB,
     benchmarkJSExecution,
     benchmarkDOMManipulation,
     benchmarkCanvasRender,
