@@ -222,8 +222,8 @@ const buildReportData = () => {
 
     events: {
       total: snapshot.events.length,
-      critical: getCriticalCount(),
-      warnings: getWarningCount(),
+      critical: getCriticalFlagCount(),
+      warnings: getWarningFlagCount(),
       recent: snapshot.events.slice(0, 20)
     }
   }
@@ -461,8 +461,8 @@ const buildPlainTextReport = (data) => {
   lines.push(divider)
   lines.push(`Global Score:        ${data.scores.globalScore}/100`)
   lines.push(`Health:              ${data.scores.healthClassification}`)
-  lines.push(`Strongest Area:      ${data.scores.strongestArea}`)
-  lines.push(`Weakest Area:        ${data.scores.weakestArea}`)
+  lines.push(`Strongest Area:      ${data.scores.strongestArea || '—'}`)
+  lines.push(`Weakest Area:        ${data.scores.weakestArea || '—'}`)
   lines.push('')
 
   lines.push('NETWORK INFRASTRUCTURE')

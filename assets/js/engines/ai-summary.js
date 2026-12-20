@@ -247,8 +247,8 @@ const AISummaryEngine = (() => {
       canvas12: () => {
         const events = STATE.events
         const meta = STATE.meta
-        const critical = getCriticalCount()
-        const warnings = getWarningCount()
+        const critical = getCriticalFlagCount()
+        const warnings = getWarningFlagCount()
         return say(
           `The scan is ${meta.isOnline ? 'online' : 'offline'} and has logged ${plural(events.length, 'event')}.`,
           critical > 0 ? `${plural(critical, 'critical flag')} detected.` : '',

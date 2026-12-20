@@ -9,18 +9,18 @@
   <script>(function(){var s=localStorage.getItem("ndic_theme");if(s==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Global Intelligence Scoreboard Explained — IntelReap</title>
-  <meta name="description" content="Your global intelligence score across nine weighted dimensions — network, identity, privacy, device, graphics, security, capability, performance, and speed — explained parameter by parameter.">
+  <meta name="description" content="See how nine scores combine into one global score: the weight of each, the formula behind each, and what the summary rows and health badge mean.">
   <meta name="keywords" content="global intelligence score, network score, security score, privacy score, device score, performance score, environment score, browser score">
   <meta name="robots" content="index, follow"><meta name="author" content="IntelReap">
   <link rel="canonical" href="https://intelreap.com/intelligence/scoreboard">
   <link rel="alternate" hreflang="en" href="https://intelreap.com/intelligence/scoreboard">
   <link rel="alternate" hreflang="x-default" href="https://intelreap.com/intelligence/scoreboard">
   <meta property="og:type" content="article"><meta property="og:title" content="Global Intelligence Scoreboard Explained — IntelReap">
-  <meta property="og:description" content="Your overall environment score across nine dimensions, explained in plain English.">
+  <meta property="og:description" content="Your global score from nine weighted scores, with every weight, formula and limit explained.">
   <meta property="og:url" content="https://intelreap.com/intelligence/scoreboard"><meta property="og:site_name" content="IntelReap">
   <meta property="og:image" content="https://intelreap.com/assets/images/og-image.png"><meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Global Intelligence Scoreboard Explained — IntelReap">
-  <meta name="twitter:description" content="Your overall intelligence score across nine dimensions, explained parameter by parameter.">
+  <meta name="twitter:description" content="See how your global score is built from nine scores, explained row by row.">
   <meta name="twitter:image" content="https://intelreap.com/assets/images/og-image.png"><meta name="twitter:site" content="@intelreap">
   <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#10141b">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,7 +49,7 @@
       "headline": "Global Intelligence Scoreboard",
       "url": "https://intelreap.com/intelligence/scoreboard",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-20",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -86,7 +86,7 @@
           "name": "How is the global intelligence score calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The global score is a weighted average of nine dimension scores: security carries the highest weight at 20%, reflecting its outsized real-world impact. Network, privacy, and performance each carry 12%. Device, graphics, capability, and speed each carry 10%. Identity carries 8%. Each dimension score comes directly from the corresponding intelligence panel."
+            "text": "It is a weighted average of nine scores, one from each of the other panels. Security carries 20 percent, Network and Device 15 percent each, Privacy, Capability, Performance and Speed 10 percent each, and Identity and Graphics 5 percent each. A score with no data is left out and the rest are rescaled."
           }
         },
         {
@@ -94,7 +94,7 @@
           "name": "Why does security have the highest weight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Security issues like WebRTC leaks, open permissions, and mixed content have direct, immediate consequences for user exposure. A misconfigured security posture can undermine every other positive aspect of an environment — a fast, capable device on a secure connection is still compromised if WebRTC is leaking the real IP through a VPN."
+            "text": "A weakness in security, such as a connection that is not encrypted or a camera permission left open, can undo other good results. The weights are IntelReap's own judgment and not an industry standard."
           }
         },
         {
@@ -102,7 +102,7 @@
           "name": "What does the health badge mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The health badge summarises the global score as a label: Excellent (90-100), Good (75-89), Fair (55-74), Poor (35-54), or Critical (below 35). It's a quick human-readable verdict for the overall environment quality."
+            "text": "It labels the global score: Excellent from 90, Healthy from 70, Fair from 50, Poor from 30 and Critical below 30."
           }
         },
         {
@@ -110,7 +110,31 @@
           "name": "Can I improve my score?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, for security and privacy dimensions specifically. Disabling WebRTC when not needed, reviewing permissions, and ensuring HTTPS have the most direct impact on the security score. Network and performance scores reflect your ISP and hardware, which are harder to change. Device, graphics, and capability scores are fixed to your current hardware and browser."
+            "text": "Yes, in some areas. Security improves by reviewing granted permissions, and Privacy by using a VPN or keeping your timezone and language consistent. Device, Graphics and Capability are set mostly by your hardware and browser, and Network and Identity by your internet provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is one of my scores shown as a dash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That panel has no result yet, or its check could not run, for example when the backend did not answer or the browser lacks a feature. A score with no data is left out of the global score and nothing is made up for it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do critical flags and warnings change my score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They are counts of events about your browser and connection that were logged during your visit, and they are not an input to the global score. Events about the scan itself, such as a request that failed, are not counted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my global score change between scans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some panels finish later than others, INP and FID appear only after you interact, and the device benchmarks run once while the page is busy. A few points of movement between scans is normal."
           }
         }
       ]
@@ -140,11 +164,12 @@
         <span class="ndic-breadcrumb-current" data-i18n="canvas11.heading_technical">Global Intelligence Scoreboard</span>
       </nav>
       <div class="ndic-deepdive-hero">
-        <div class="ndic-deepdive-eyebrow">Deep Dive · Canvas 11</div>
+        <div class="ndic-deepdive-eyebrow">Deep Dive · Panel 11 of 13</div>
         <h1 class="ndic-deepdive-title" data-i18n="canvas11.heading_technical">Global Intelligence Scoreboard</h1>
         <p class="ndic-deepdive-subtitle" data-i18n="canvas11.heading_plain">Your Overall Score</p>
         <p class="ndic-deepdive-intro">Nine weighted dimension scores combined into one global verdict — calculated live from your full scan.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 5 November 2026</div>
+        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel combines the scores from the other panels into one global score from 0 to 100. Each of nine scores has a fixed weight, and the global score is the weighted average of the ones that have data. It describes your browser and connection as measured in this scan, not you. The summary rows name the strongest and weakest areas and count events from the Live Feed.</p>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 20 December 2026</div>
       </div>
           <div class="ndic-canvas ndic-canvas-loading" id="canvas-11">
             <div class="ndic-canvas-header">
@@ -205,44 +230,63 @@
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Parameter by Parameter</div>
           <h2 class="ndic-explain-title">Understanding Every Signal</h2>
-          <p class="ndic-explain-lead">How each dimension score is derived and why it carries its specific weight.</p>
+          <p class="ndic-explain-lead">How each of the nine scores is worked out, what its weight is, and what the summary rows count.</p>
         </div>
         <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">Dimension Scores &amp; Weights</h3>
+          <h3 class="ndic-explain-group-title">The Global Score</h3>
+          <div class="ndic-explain-item">
+            <h4>Global score and health badge</h4>
+            <p>The global score is the weighted average of the nine scores below, using only those that have data. A score of 0 from a panel that has no result is left out and the others are rescaled, so a missing result does not drag the average down. A 0 that was really measured counts. The health badge turns the number into a label: Excellent from 90, Healthy from 70, Fair from 50, Poor from 30 and Critical below 30. The same number and label appear in the page header.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">The Nine Scores</h3>
           <div class="ndic-explain-item">
             <h4>Security Score — 20% weight</h4>
-            <p>The heaviest-weighted dimension. Security issues directly affect real-world exposure regardless of how good every other dimension looks — a WebRTC leak through a VPN, open camera permission on a hostile page, or missing HTTPS each have immediate consequences. Derived from Canvas 7's full security analysis.</p>
+            <p>The heaviest weight, copied from the Security panel: the points earned on its checks divided by the points possible. HTTPS, a Safe WebRTC result and a camera, microphone and location not granted earn most of it.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Network Score — 12% weight</h4>
-            <p>Reflects routing quality, network tier, and ASN health from Canvas 1. A residential Tier 2 connection on a reputable ISP scores well; a connection routing through a flagged datacenter ASN scores lower regardless of speed.</p>
+            <h4>Network Score — 15% weight</h4>
+            <p>From the Network Route panel: half of the network health score (up to 50), plus 30, 20 or 10 for network tier 1, 2 or 3 (5 if unknown), plus 10 for BGP status, plus 10 for a direct ISP route, 8 for a mobile network, 7 for a CDN edge, 5 for cloud hosted and 4 for satellite. The BGP part is the same for every address, because the status reported is always active, so it never separates one visitor from another.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Privacy Score — 12% weight</h4>
-            <p>Derived from Canvas 3's VPN/proxy trust score combined with Canvas 7's privacy-specific signals. Reflects how much of the connection and device fingerprint is exposed versus masked.</p>
+            <h4>Device Score — 15% weight</h4>
+            <p>From the Device panel: CPU cores (up to 35), RAM (up to 35), the capability tier (up to 20) and screen pixel ratio (up to 10). Where the browser reports no RAM, as Safari and Firefox do not, that part is left out and the rest is scaled to 100.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Performance Score — 12% weight</h4>
-            <p>Derived from Canvas 9's page load and resource timing data. Reflects real loading experience on this device and connection, not a synthetic benchmark.</p>
+            <h4>Privacy Score — 10% weight</h4>
+            <p>From the VPN panel: 60 percent of the trust score, plus 20, 10 or 0 for a Clean, Suspect or High Risk route, plus 10 for a timezone match and 10 for a language match (minus 5 for each mismatch), minus 20 for a Tor exit. If that panel has no result it is left out, and it is no longer set to a made-up 50.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Device, Graphics, Capability &amp; Speed Scores — 10% each</h4>
-            <p>Device (Canvas 5), graphics (Canvas 6), capability (Canvas 8), and rendering speed (Canvas 10) each contribute equally. These four together characterise the hardware and browser platform — high scores indicate a capable, modern environment.</p>
+            <h4>Capability Score — 10% weight</h4>
+            <p>From the Capability panel: the weighted share of 28 key browser features that your browser supports. It measures feature support, not security or speed.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Identity Score — 8% weight</h4>
-            <p>The lowest-weighted dimension, derived from Canvas 2's network identity data. IP geolocation accuracy and ISP consistency are useful signals, but they contribute least to overall environment quality since they're the dimension users have the most natural variation in through normal ISP differences.</p>
+            <h4>Performance Score — 10% weight</h4>
+            <p>From the Performance panel: page load time (40), the server wait (30) and DOM Content Loaded (30). It describes how this page loaded for you, so a cached repeat visit scores higher.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Speed Score — 10% weight</h4>
+            <p>From the Rendering Speed panel: 60 percent from the Core Web Vitals that exist so far and 40 percent from the device benchmarks. It rises a little when INP and FID arrive after you interact.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Identity Score — 5% weight</h4>
+            <p>From the Network Identity panel, and it measures how complete the lookup was, not how exposed you are: 40 points for having an address, up to 40 for how many of eight fields were found (ISP, country, city, timezone, latitude, longitude, region and country code) and 20 for IPv6 or 10 for IPv4 only. A device with an IPv6 address earns the 20 even when its IPv4 address is shown first.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>Graphics Score — 5% weight</h4>
+            <p>The Rendering Score from the Graphics panel: a capability checklist covering WebGL, hardware acceleration, shader precision, limits and WebGPU. It is not a speed test.</p>
           </div>
         </div>
         <div class="ndic-explain-group">
           <h3 class="ndic-explain-group-title">Summary Fields</h3>
           <div class="ndic-explain-item">
-            <h4>Strongest Area, Weakest Area &amp; Improvement Priority</h4>
-            <p>Strongest and weakest areas identify which of the nine dimensions scored highest and lowest in this scan. Improvement priority is a plain-English recommendation derived from the weakest scoring dimension that is also one where user action can actually help — a low identity score due to ISP infrastructure doesn't generate an improvement priority, but a low security score due to open WebRTC does.</p>
+            <h4>Strongest Area, Weakest Area and Improvement Priority</h4>
+            <p>Strongest and Weakest are the highest and lowest of the scores that have data, named by area: Network Infrastructure, Network Identity, Privacy and Routing, Device Capability, Graphics Engine, Security Posture, Browser Capabilities, Page Performance and Rendering Speed. Improvement Priority looks at the three lowest scores and names the one with the most weight in the global score. It is a pointer to where a change would count most, not a judgment that you can change it. When nothing has been measured, all three show a dash.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Critical Flags &amp; Warnings</h4>
-            <p>Critical flags are high-severity findings that directly lower the global score significantly — things like a WebRTC IP leak, TOR exit node detection, or a critically low security score. Warnings are lower-severity signals that reduce the score less but still warrant attention.</p>
+            <h4>Critical Flags and Warnings</h4>
+            <p>Counts of events in the Live Feed during this visit that are about your browser and connection: Critical Flags counts those logged as critical, for example a Tor exit being detected or your IP address changing, and Warnings counts the lesser ones. Events about the scan itself, such as a request that failed or a script that did not load, are not counted here, although the Live Feed panel lists every event. They do not change the global score.</p>
           </div>
         </div>
       </section>
@@ -253,14 +297,43 @@
           <h2 class="ndic-explain-title">What the Global Score Is and Isn't</h2>
         </div>
         <div class="ndic-explain-item">
-          <h4>It's an environment quality score, not a personal rating</h4>
-          <p>The global score measures the quality of the device and connection environment — not the person using it. A 55/100 on a corporate network behind a VPN reflects the network configuration, not the user's technical sophistication. A 90/100 on a home broadband connection reflects a clean, well-configured browser on a healthy network, which can be completely unintentional.</p>
+          <h4>It is an environment score, not a personal rating</h4>
+          <p>The global score measures your browser and connection as they are right now, not the person using them. A low score on a corporate network behind a VPN reflects that setup, and a high score on a home connection with a standard browser can be completely unintentional.</p>
         </div>
         <div class="ndic-explain-item">
-          <h4>Security is the only dimension where deliberate action consistently moves the score</h4>
-          <p>Performance, device, and network scores are largely determined by hardware and ISP. Security score is the dimension where specific, actionable changes — disabling WebRTC, revoking unused permissions, ensuring HTTPS — translate directly and immediately into a measurably higher score on the next scan.</p>
+          <h4>Some scores you can move and some you cannot</h4>
+          <p>Device, Graphics and Capability are mostly set by your hardware and browser, and Network and Identity by your internet provider. The scores your choices change are Security (granted permissions and HTTPS), Privacy (a VPN, or a matching timezone and language) and, to a degree, Performance and Speed. A browser that removes features for privacy can score lower on Capability for that reason.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>The weights are a judgment</h4>
+          <p>Security carries the most weight, 20 percent, because a weakness there can undo other good results. The other weights, from 15 down to 5, are IntelReap's own choices and are not an industry standard. A different set would give a different global score from the same scan.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>Scores can differ between scans</h4>
+          <p>Some panels finish later than others, INP and FID only arrive after you interact, and the device benchmarks run once while the page is busy. The global score can move a few points between scans for those reasons alone.</p>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Worked Examples</div>
+<h2 class="ndic-explain-title">What Typical Results Look Like</h2>
+<p class="ndic-explain-lead">Three example scans, run through the panel's own functions with every score present. The first is a typical current Chrome phone, the second a privacy-focused browser that removes features, and the third an older, slower phone.</p>
+</div>
+<div class="ndic-compare-wrap"><table class="ndic-compare-table">
+<thead><tr><th scope="col">Reading</th><th scope="col">Typical Chrome phone</th><th scope="col">Privacy-focused browser</th><th scope="col">Older slow phone</th></tr></thead>
+<tbody>
+<tr><th scope="row">Security Score</th><td>88</td><td>100</td><td>75</td></tr>
+<tr><th scope="row">Network Score</th><td>80</td><td>78</td><td>60</td></tr>
+<tr><th scope="row">Device Score</th><td>88</td><td>75</td><td>45</td></tr>
+<tr><th scope="row">Capability Score</th><td>94</td><td>70</td><td>60</td></tr>
+<tr><th scope="row">Global score</th><td>89</td><td>83</td><td>61</td></tr>
+<tr><th scope="row">Health badge</th><td>Healthy</td><td>Healthy</td><td>Fair</td></tr>
+<tr><th scope="row">Strongest Area</th><td>Network Identity</td><td>Security Posture</td><td>Privacy and Routing</td></tr>
+<tr><th scope="row">Weakest Area</th><td>Network Infrastructure</td><td>Browser Capabilities</td><td>Page Performance</td></tr>
+<tr><th scope="row">Improvement Priority</th><td>Security Posture</td><td>Device Capability</td><td>Device Capability</td></tr>
+</tbody></table></div>
+</section>
 
       <section class="ndic-faq-section">
         <div class="ndic-faq-section-header">
@@ -269,20 +342,59 @@
         </div>
         <div class="ndic-faq-list">
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>How is the global intelligence score calculated?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The global score is a weighted average of nine dimension scores: security carries the highest weight at 20%. Network, privacy, and performance each carry 12%. Device, graphics, capability, and speed each carry 10%. Identity carries 8%. Each dimension score comes directly from its corresponding intelligence panel.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>How is the global intelligence score calculated?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It is a weighted average of nine scores, one from each of the other panels. Security carries 20 percent, Network and Device 15 percent each, Privacy, Capability, Performance and Speed 10 percent each, and Identity and Graphics 5 percent each. A score with no data is left out and the rest are rescaled.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>Why does security have the highest weight?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Security issues have direct, immediate consequences for user exposure. A misconfigured security posture can undermine every other positive aspect of an environment — a fast, capable device on a secure connection is still compromised if WebRTC is leaking the real IP through a VPN.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does security have the highest weight?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">A weakness in security, such as a connection that is not encrypted or a camera permission left open, can undo other good results. The weights are IntelReap's own judgment and not an industry standard.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What does the health badge mean?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The health badge summarises the global score as a label: Excellent (90–100), Good (75–89), Fair (55–74), Poor (35–54), or Critical (below 35). It's a quick human-readable verdict for the overall environment quality.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What does the health badge mean?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It labels the global score: Excellent from 90, Healthy from 70, Fair from 50, Poor from 30 and Critical below 30.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>Can I improve my score?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Yes, for security and privacy dimensions specifically. Disabling WebRTC when not needed, reviewing permissions, and ensuring HTTPS have the most direct impact. Network and performance scores reflect your ISP and hardware. Device, graphics, and capability scores are fixed to your current hardware and browser.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Can I improve my score?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Yes, in some areas. Security improves by reviewing granted permissions, and Privacy by using a VPN or keeping your timezone and language consistent. Device, Graphics and Capability are set mostly by your hardware and browser, and Network and Identity by your internet provider.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why is one of my scores shown as a dash?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">That panel has no result yet, or its check could not run, for example when the backend did not answer or the browser lacks a feature. A score with no data is left out of the global score and nothing is made up for it.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Do critical flags and warnings change my score?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. They are counts of events about your browser and connection that were logged during your visit, and they are not an input to the global score. Events about the scan itself, such as a request that failed, are not counted.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does my global score change between scans?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Some panels finish later than others, INP and FID appear only after you interact, and the device benchmarks run once while the page is busy. A few points of movement between scans is normal.</div></div>
           </div>
         </div>
       </section>
@@ -290,10 +402,35 @@
       <section class="ndic-citation-section">
         <div class="ndic-citation-label">Methodology Sources</div>
         <div class="ndic-citation-list">
-          <div class="ndic-citation-item"><span class="ndic-citation-num">01</span><span class="ndic-citation-link">IntelReap scoring methodology — weighted composite of nine intelligence dimensions</span></div>
-          <div class="ndic-citation-item"><span class="ndic-citation-num">02</span><span class="ndic-citation-link">W3C Security, Privacy, and Performance API specifications</span></div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">01</span>
+            <span class="ndic-citation-link">IntelReap's own score weights and formulas, described panel by panel on each deep-dive page</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">02</span>
+            <span class="ndic-citation-link">Google's published Core Web Vitals thresholds used in the Speed score</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">03</span>
+            <span class="ndic-citation-link">W3C specifications behind the individual panel measurements</span>
+          </div>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Keep Exploring</div>
+<h2 class="ndic-explain-title">Related reading</h2>
+</div>
+<ul class="ndic-related-list">
+<li><a href="/learn/how-to-protect-your-privacy-online">How to protect your privacy online</a></li>
+<li><a href="/learn/what-is-device-fingerprinting">What device fingerprinting is</a></li>
+<li><a href="/guides/how-to-enable-webgl">How to enable WebGL</a></li>
+<li><a href="/intelligence/security">Security panel: how your browser is set up</a></li>
+<li><a href="/intelligence/network-route">Network Route panel: which network carries your connection</a></li>
+<li><a href="/intelligence/device">Device panel: what your browser says about your device</a></li>
+</ul>
+</section>
       <div id="dynamic-internal-links"></div>
     </div>
   </main>

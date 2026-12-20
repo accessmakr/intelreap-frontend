@@ -325,3 +325,18 @@ const getWarningCount = () => {
     e => e.severity === 'WARNING'
   ).length
 }
+
+// Flags and warnings about the visitor's browser and connection. Events
+// about the scan itself (a request that failed, a script that did not
+// load, system messages) are left out: they say nothing about the
+// visitor's setup, and a blocked request used to show up as a "critical
+// flag". The Live Feed panel still counts every event.
+const SCAN_ONLY_CATEGORIES = ['ERROR', 'API', 'SYSTEM']
+const getFlagCount = (severity) => {
+  return STATE.events.filter(
+    e => e.severity === severity &&
+      !SCAN_ONLY_CATEGORIES.includes(e.category)
+  ).length
+}
+const getCriticalFlagCount = () => getFlagCount('CRITICAL')
+const getWarningFlagCount = () => getFlagCount('WARNING')

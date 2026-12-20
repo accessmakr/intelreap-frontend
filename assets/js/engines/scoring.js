@@ -88,7 +88,11 @@ const ScoringEngine = (() => {
     )
 
     // IPv6 support (20 points)
-    if (i.ipVersion === 'IPv6') {
+    // A device with an IPv6 address supports it even when the IPv4 one
+    // is the one shown first, so the second address counts as well
+    const hasIPv6 = i.ipVersion === 'IPv6' ||
+      (i.alt && i.alt.ipVersion === 'IPv6')
+    if (hasIPv6) {
       score += 20
     } else if (i.ipVersion === 'IPv4') {
       score += 10
@@ -106,7 +110,10 @@ const ScoringEngine = (() => {
   const computePrivacyScore = () => {
     const v = STATE.vpn
 
-    if (v.trustScore === null) return 50
+    // No VPN and proxy result yet (the backend did not answer): there is
+    // nothing to score, so this is no data (0 is left out of the global
+    // score) and not an invented 50
+    if (v.trustScore === null || v.trustScore === undefined) return 0
 
     let score = 0
 
@@ -391,75 +398,50 @@ const ScoringEngine = (() => {
   // STRONGEST AND WEAKEST AREA
   // ───────────────────────────────────────
 
-  const computeExtremes = (subScores) => {
-    const areas = {
-      'Network Infrastructure':
-        subScores.networkScore,
-      'Network Identity':
-        subScores.identityScore,
-      'Privacy and Routing':
-        subScores.privacyScore,
-      'Device Capability':
-        subScores.deviceScore,
-      'Graphics Engine':
-        subScores.graphicsScore,
-      'Security Posture':
-        subScores.securityScore,
-      'Browser Capabilities':
-        subScores.capabilityScore,
-      'Page Performance':
-        subScores.performanceScore,
-      'Rendering Speed':
-        subScores.speedScore
-    }
-
-    // Filter out zeros and nulls
-    const valid = Object.entries(areas)
-      .filter(([, v]) =>
+  const computeExtremes = (subScores, present = {}) => {
+    const areas = [
+      ['Network Infrastructure', 'network', subScores.networkScore],
+      ['Network Identity', 'identity', subScores.identityScore],
+      ['Privacy and Routing', 'privacy', subScores.privacyScore],
+      ['Device Capability', 'device', subScores.deviceScore],
+      ['Graphics Engine', 'graphics', subScores.graphicsScore],
+      ['Security Posture', 'security', subScores.securityScore],
+      ['Browser Capabilities', 'capability', subScores.capabilityScore],
+      ['Page Performance', 'performance', subScores.performanceScore],
+      ['Rendering Speed', 'speed', subScores.speedScore]
+    ]
+    // Leave out areas with no data. A 0 counts when the engine really
+    // measured it (the same rule as the global score); it used to be left
+    // out, so a real 0 could never be the weakest area.
+    const valid = areas
+      .filter(([, key, v]) =>
         v !== null &&
         v !== undefined &&
-        v > 0
+        (v > 0 || present[key] === true)
       )
-
+      .map(([name, key, v]) => [name, v, key])
     if (valid.length === 0) {
+      // nothing measured: no area is named (shown as a dash)
       return {
-        strongestArea: 'Unknown',
-        weakestArea: 'Unknown',
-        improvementPriority: 'Unknown'
+        strongestArea: null,
+        weakestArea: null,
+        improvementPriority: null
       }
     }
-
     valid.sort(([, a], [, b]) => b - a)
-
     const strongest = valid[0][0]
     const weakest = valid[valid.length - 1][0]
-
-    // Improvement priority is the weakest
-    // area with highest scoring weight
+    // Improvement priority: of the three lowest scores, the one that
+    // carries the most weight in the global score
     const weightedWeak = valid
       .slice(-3)
-      .map(([name]) => {
-        const weightKeys = {
-          'Network Infrastructure': 'network',
-          'Network Identity':       'identity',
-          'Privacy and Routing':    'privacy',
-          'Device Capability':      'device',
-          'Graphics Engine':        'graphics',
-          'Security Posture':       'security',
-          'Browser Capabilities':   'capability',
-          'Page Performance':       'performance',
-          'Rendering Speed':        'speed'
-        }
-        const wKey = weightKeys[name]
-        const weight =
-          NDIC_CONFIG.SCORING_WEIGHTS[wKey] || 0
-        return { name, weight }
-      })
+      .map(([name, , key]) => ({
+        name,
+        weight: NDIC_CONFIG.SCORING_WEIGHTS[key] || 0
+      }))
       .sort((a, b) => b.weight - a.weight)
-
     const improvementPriority =
       weightedWeak[0]?.name || weakest
-
     return {
       strongestArea: strongest,
       weakestArea: weakest,
@@ -544,7 +526,7 @@ const ScoringEngine = (() => {
       classifyHealth(globalScore)
 
     // Strongest and weakest areas
-    const extremes = computeExtremes(subScores)
+    const extremes = computeExtremes(subScores, present)
 
     const allScores = {
       ...subScores,
