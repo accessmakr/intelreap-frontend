@@ -94,7 +94,7 @@
           "name": "Why does security have the highest weight?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A weakness in security, such as a connection that is not encrypted or a camera permission left open, can undo other good results. The weights are IntelReap's own judgment and not an industry standard."
+            "text": "A weakness in security, such as a connection that is not encrypted or a camera permission left open, can undo other good results. The weights are part of IntelReap's own scoring model and are not an industry standard."
           }
         },
         {
@@ -247,7 +247,7 @@
           </div>
           <div class="ndic-explain-item">
             <h4>Network Score — 15% weight</h4>
-            <p>From the Network Route panel: half of the network health score (up to 50), plus 30, 20 or 10 for network tier 1, 2 or 3 (5 if unknown), plus 10 for BGP status, plus 10 for a direct ISP route, 8 for a mobile network, 7 for a CDN edge, 5 for cloud hosted and 4 for satellite. The BGP part is the same for every address, because the status reported is always active, so it never separates one visitor from another.</p>
+            <p>From the Network Route panel: half of the network health score (up to 50), plus 30, 20 or 10 for network tier 1, 2 or 3 (5 if unknown), plus 10 for an active BGP route status, plus 10 for a direct ISP route, 8 for a mobile network, 7 for a CDN edge, 5 for cloud hosted and 4 for satellite.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>Device Score — 15% weight</h4>
@@ -255,7 +255,7 @@
           </div>
           <div class="ndic-explain-item">
             <h4>Privacy Score — 10% weight</h4>
-            <p>From the VPN panel: 60 percent of the trust score, plus 20, 10 or 0 for a Clean, Suspect or High Risk route, plus 10 for a timezone match and 10 for a language match (minus 5 for each mismatch), minus 20 for a Tor exit. If that panel has no result it is left out, and it is no longer set to a made-up 50.</p>
+            <p>From the VPN panel: 60 percent of the trust score, plus 20, 10 or 0 for a Clean, Suspect or High Risk route, plus 10 for a timezone match and 10 for a language match (minus 5 for each mismatch), minus 20 for a Tor exit. If that panel has no result, it is left out of the global score.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>Capability Score — 10% weight</h4>
@@ -305,8 +305,8 @@
           <p>Device, Graphics and Capability are mostly set by your hardware and browser, and Network and Identity by your internet provider. The scores your choices change are Security (granted permissions and HTTPS), Privacy (a VPN, or a matching timezone and language) and, to a degree, Performance and Speed. A browser that removes features for privacy can score lower on Capability for that reason.</p>
         </div>
         <div class="ndic-explain-item">
-          <h4>The weights are a judgment</h4>
-          <p>Security carries the most weight, 20 percent, because a weakness there can undo other good results. The other weights, from 15 down to 5, are IntelReap's own choices and are not an industry standard. A different set would give a different global score from the same scan.</p>
+          <h4>How the weights are set</h4>
+          <p>Security carries the most weight, 20 percent, because a weakness there can undo other good results. The other weights run from 15 down to 5. The set is IntelReap's own scoring model and is not an industry standard, so a different set would give a different global score from the same scan.</p>
         </div>
         <div class="ndic-explain-item">
           <h4>Scores can differ between scans</h4>
@@ -354,7 +354,7 @@
               <span>Why does security have the highest weight?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">A weakness in security, such as a connection that is not encrypted or a camera permission left open, can undo other good results. The weights are IntelReap's own judgment and not an industry standard.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">A weakness in security, such as a connection that is not encrypted or a camera permission left open, can undo other good results. The weights are part of IntelReap's own scoring model and are not an industry standard.</div></div>
           </div>
 
           <div class="ndic-faq-item">
