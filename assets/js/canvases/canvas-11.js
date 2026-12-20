@@ -45,10 +45,18 @@ const Canvas11 = (() => {
       ['c11-speed-score',       s.speedScore,       'Speed']
     ]
 
+    // A 0 from an engine that really measured (security, capability,
+    // performance, speed) is a real 0, not missing data
+    const measured = {
+      'c11-security-score': STATE.security.securityScore != null,
+      'c11-capability-score': STATE.capabilities.capabilityScore != null,
+      'c11-performance-score': STATE.performance.performanceScore != null,
+      'c11-speed-score': STATE.speed.speedScore != null
+    }
     subScores.forEach(([id, score]) => {
       const element = el(id)
       if (!element) return
-      element.textContent = score
+      element.textContent = (score || (measured[id] && score === 0))
         ? `${score}/100`
         : '—'
       element.style.color =
@@ -76,19 +84,19 @@ const Canvas11 = (() => {
 
     // Critical flags and warnings
     setText('c11-critical-flags',
-      String(getCriticalCount())
+      String(getCriticalFlagCount())
     )
     setColor('c11-critical-flags',
-      getCriticalCount() > 0
+      getCriticalFlagCount() > 0
         ? 'var(--color-critical)'
         : 'var(--color-success)'
     )
 
     setText('c11-warnings',
-      String(getWarningCount())
+      String(getWarningFlagCount())
     )
     setColor('c11-warnings',
-      getWarningCount() > 0
+      getWarningFlagCount() > 0
         ? 'var(--color-warning)'
         : 'var(--color-success)'
     )

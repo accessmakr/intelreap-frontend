@@ -160,7 +160,7 @@ const MonitoringEngine = (() => {
     // Update critical flags count
     const criticalCount = el('critical-flags-count')
     if (criticalCount) {
-      const count = getCriticalCount()
+      const count = getCriticalFlagCount()
       criticalCount.textContent = count
       criticalCount.style.color = count > 0
         ? 'var(--color-critical)'
@@ -170,7 +170,7 @@ const MonitoringEngine = (() => {
     // Update warnings count
     const warningsCount = el('warnings-count')
     if (warningsCount) {
-      const count = getWarningCount()
+      const count = getWarningFlagCount()
       warningsCount.textContent = count
       warningsCount.style.color = count > 0
         ? 'var(--color-warning)'
