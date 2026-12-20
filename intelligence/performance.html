@@ -49,7 +49,7 @@
       "headline": "Performance Intelligence Panel",
       "url": "https://intelreap.com/intelligence/performance",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-20",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -126,7 +126,7 @@
           "name": "Is the Percentile Rating compared with other websites?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It compares this page's load time with four fixed cut-offs of 1, 2, 3 and 5 seconds chosen by IntelReap. It tells you whether the load was fast, ordinary or slow, not where it stands among real sites."
+            "text": "No. It compares this page's load time with four fixed cut-offs of 1, 2, 3 and 5 seconds. It tells you whether the load was fast, ordinary or slow, not where it stands among real sites."
           }
         },
         {
@@ -134,7 +134,7 @@
           "name": "Why is my Runtime Score always 100?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The test is a small loop that nearly every current computer and phone finishes in under 10 ms, which scores 100. Only a genuinely slow device drops below it. It is a check for slow devices, not a precise benchmark."
+            "text": "The test is a small loop that a fast device finishes in under 10 ms, which scores 100. Only a clearly slow device drops below it. It is a check for slow devices, not a precise benchmark."
           }
         }
       ]
@@ -169,7 +169,7 @@
         <p class="ndic-deepdive-subtitle" data-i18n="canvas9.heading_plain">How Fast Is Your Browser?</p>
         <p class="ndic-deepdive-intro">Live page load waterfall — TTFB, DNS, TCP, TLS, DOM, memory, and resource stats — measured the moment this page loads.</p>
         <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel shows how this page loaded in your browser, step by step: connecting, waiting for the server, receiving the page, building it and loading its files. It measures this one page load, so the numbers depend on your connection, your cache and the server as well as your browser. The score and the rating compare the load with fixed cut-offs, not with other sites.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 17 December 2026</div>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 20 December 2026</div>
       </div>
           <div class="ndic-canvas ndic-canvas-loading" id="canvas-9">
             <div class="ndic-canvas-header">
@@ -252,7 +252,7 @@
           <h3 class="ndic-explain-group-title">Resources</h3>
           <div class="ndic-explain-item">
             <h4>Resource Fetch Time</h4>
-            <p>The time window in which this page's other files loaded: from the moment the first one started to the moment the last one finished. They load in parallel, so it is not a sum. It shows 0 if the page loaded nothing else. It used to report the fetch time of the HTML page alone.</p>
+            <p>The time window in which this page's other files loaded: from the moment the first one started to the moment the last one finished. They load in parallel, so it is not a sum. It shows 0 if the page loaded nothing else.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>Resource Count, Page Weight, Script Count, Stylesheet Count, Image Count and Font Count</h4>
@@ -271,11 +271,11 @@
           </div>
           <div class="ndic-explain-item">
             <h4>Runtime Score</h4>
-            <p>A fixed small test: the browser runs a loop of 100,000 math operations and the panel times it. Under 10 ms scores 100 and over 100 ms scores 0, with a straight line between. It runs once while the page is busy with other checks, and the first run is the slowest because the JavaScript engine is still warming up. On a server-class processor it took 2 to 9 ms and scored 100, so almost every current computer and phone scores 100, and only a genuinely slow device drops below it. It is a rough check for slow devices and not a speed benchmark.</p>
+            <p>A fixed small test: the browser runs a loop of 100,000 math operations and the panel times it. Under 10 ms scores 100 and over 100 ms scores 0, with a straight line between. It runs once while the page is busy with other checks, and the first run is the slowest because the JavaScript engine is still warming up. A fast device finishes well inside the top of the scale and scores 100, so only a clearly slow device drops below it. It is a rough check for slow devices and not a speed benchmark.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>Percentile Rating</h4>
-            <p>A label from the page load time compared with four fixed cut-offs chosen by IntelReap: Top 10% up to 1 second, Top 30% up to 2 seconds, Top 50% up to 3 seconds, Bottom 30% up to 5 seconds and Bottom 10% above that. It is not measured against a dataset of other sites, so read it as fast, ordinary or slow.</p>
+            <p>A label from the page load time compared with four fixed cut-offs: Top 10% up to 1 second, Top 30% up to 2 seconds, Top 50% up to 3 seconds, Bottom 30% up to 5 seconds and Bottom 10% above that. It is not measured against a dataset of other sites, so read it as fast, ordinary or slow.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>Next Hop Protocol and Timing Source</h4>
@@ -379,7 +379,7 @@
               <span>Is the Percentile Rating compared with other websites?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. It compares this page's load time with four fixed cut-offs of 1, 2, 3 and 5 seconds chosen by IntelReap. It tells you whether the load was fast, ordinary or slow, not where it stands among real sites.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. It compares this page's load time with four fixed cut-offs of 1, 2, 3 and 5 seconds. It tells you whether the load was fast, ordinary or slow, not where it stands among real sites.</div></div>
           </div>
 
           <div class="ndic-faq-item">
@@ -387,7 +387,7 @@
               <span>Why is my Runtime Score always 100?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The test is a small loop that nearly every current computer and phone finishes in under 10 ms, which scores 100. Only a genuinely slow device drops below it. It is a check for slow devices, not a precise benchmark.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The test is a small loop that a fast device finishes in under 10 ms, which scores 100. Only a clearly slow device drops below it. It is a check for slow devices, not a precise benchmark.</div></div>
           </div>
         </div>
       </section>
