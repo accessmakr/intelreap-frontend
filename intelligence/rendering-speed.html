@@ -49,7 +49,7 @@
       "headline": "Browser & Rendering Speed Intelligence",
       "url": "https://intelreap.com/intelligence/rendering-speed",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -118,7 +118,7 @@
           "name": "Why do INP and FID say Needs interaction?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Both only exist after you click, tap or press a key on the page. Until then there is nothing to measure. The panel no longer waits for them: it shows the rest of the results straight away and fills them in when you interact."
+            "text": "Both only exist after you click, tap or press a key on the page. Until then there is nothing to measure. The panel shows the rest of the results straight away and fills them in when you interact."
           }
         },
         {
@@ -126,7 +126,7 @@
           "name": "Are the Vs. Average rows measured from real devices?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. They compare your Overall Benchmark Score with reference scores IntelReap chose (55 for a typical mid-range phone, 78 for a mid-range desktop and 95 for a top-end device). They are reference points, and the percentage is the difference in score, not in speed."
+            "text": "No. They compare your Overall Benchmark Score with fixed reference scores (55 for a typical mid-range phone, 78 for a mid-range desktop and 95 for a top-end device). They are reference points, and the percentage is the difference in score, not in speed."
           }
         },
         {
@@ -168,8 +168,8 @@
         <h1 class="ndic-deepdive-title" data-i18n="canvas10.heading_technical">Browser &amp; Rendering Speed Intelligence</h1>
         <p class="ndic-deepdive-subtitle" data-i18n="canvas10.heading_plain">How Fast Does Your Device Render?</p>
         <p class="ndic-deepdive-intro">Live Core Web Vitals plus JS, DOM, canvas, and memory benchmarks — measured the moment this page loads.</p>
-        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel combines two different kinds of measurement. The Core Web Vitals describe how this page loaded and responded in your browser. The device benchmarks run small fixed tests on your device. The benchmarks run once while the page is busy and each score uses fixed cut-offs, and the comparison rows use reference scores chosen by IntelReap, not measured averages.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 19 December 2026</div>
+        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel combines two different kinds of measurement. The Core Web Vitals describe how this page loaded and responded in your browser. The device benchmarks run small fixed tests on your device. The benchmarks run once while the page is busy and each score uses fixed cut-offs, and the comparison rows use fixed reference scores, not measured averages.</p>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 20 December 2026</div>
       </div>
           <div class="ndic-canvas ndic-canvas-loading" id="canvas-10">
             <div class="ndic-canvas-header">
@@ -266,7 +266,7 @@
           </div>
           <div class="ndic-explain-item">
             <h4>Interaction to Next Paint and INP Rating</h4>
-            <p>How quickly the page responds when you click, tap or press a key. It is the longest interaction seen, or the 98th percentile once there are 50 or more. Only real interactions count: hovering and scrolling do not. Until you interact the value is a dash and the rating reads Needs interaction. When you do, the panel updates by itself and no longer holds up the rest of the scan. Good is 200 ms or less and Poor is above 500 ms.</p>
+            <p>How quickly the page responds when you click, tap or press a key. It is the longest interaction seen, or the 98th percentile once there are 50 or more. Only real interactions count: hovering and scrolling do not. Until you interact the value is a dash and the rating reads Needs interaction. When you do, the panel updates by itself. Good is 200 ms or less and Poor is above 500 ms.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>First Input Delay and FID Rating</h4>
@@ -289,7 +289,7 @@
           </div>
           <div class="ndic-explain-item">
             <h4>Canvas Render Score and Canvas Render Time</h4>
-            <p>Draws 1,000 circles, 1,000 rectangles and 50 pieces of text on a 500 by 500 canvas, then reads one pixel back so the browser has to finish the drawing before the clock stops. 10 ms or less scores 100 and 100 ms or more scores 0. Before the readback was added, the test timed only the drawing commands and not the rendering.</p>
+            <p>Draws 1,000 circles, 1,000 rectangles and 50 pieces of text on a 500 by 500 canvas, then reads one pixel back so the browser has to finish the drawing before the clock stops. 10 ms or less scores 100 and 100 ms or more scores 0.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>Memory Access Score and Memory Access Time</h4>
@@ -297,11 +297,11 @@
           </div>
           <div class="ndic-explain-item">
             <h4>CSS Animation Score and CSS Animation FPS</h4>
-            <p>Fifty small elements animate with CSS while the panel times the gaps between the browser's frame callbacks for about half a second, after waiting for the browser to go quiet. FPS is the frames per second, and 60 FPS scores 100. It mainly reflects your screen's refresh rate (60, 90 or 120) and how busy the browser is, so it is the same on any device that draws a full 60 frames. It cannot run in a hidden tab, where the rows show a dash. It used to measure one frame only and could report a negative value.</p>
+            <p>Fifty small elements animate with CSS while the panel times the gaps between the browser's frame callbacks for about half a second, after waiting for the browser to go quiet. FPS is the frames per second, and 60 FPS scores 100. It mainly reflects your screen's refresh rate (60, 90 or 120) and how busy the browser is, so it is the same on any device that draws a full 60 frames. It cannot run in a hidden tab, where the rows show a dash.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>Event Loop Score and Event Loop Average</h4>
-            <p>Once the browser is idle, the panel sends itself ten messages one after another and averages how long each takes to come back around the event loop. An average of 1 ms or less scores 100 and 20 ms or more scores 0. A high value means the main thread is blocked by other work. It no longer uses timers, which browsers hold to at least 4 ms and which capped the score for every device.</p>
+            <p>Once the browser is idle, the panel sends itself ten messages one after another and averages how long each takes to come back around the event loop. An average of 1 ms or less scores 100 and 20 ms or more scores 0. A high value means the main thread is blocked by other work. It uses messages and not timers, because browsers hold timers to at least 4 ms.</p>
           </div>
         </div>
         <div class="ndic-explain-group">
@@ -312,7 +312,7 @@
           </div>
           <div class="ndic-explain-item">
             <h4>Vs. Average Mobile, Vs. Average Desktop and Vs. Top Tier Devices</h4>
-            <p>These compare the Overall Benchmark Score with three reference scores that IntelReap chose: 55 for a typical mid-range Android phone, 78 for a typical mid-range desktop and 95 for a top-end device. They are reference points, not averages measured from real devices. The figure is how far your score is above or below the reference score, not how much faster the device is. Vs. Top Tier Devices reads Top tier performance at 95 or more.</p>
+            <p>These compare the Overall Benchmark Score with three fixed reference scores: 55 for a typical mid-range Android phone, 78 for a typical mid-range desktop and 95 for a top-end device. They are reference points, not averages measured from real devices. The figure is how far your score is above or below the reference score, not how much faster the device is. Vs. Top Tier Devices reads Top tier performance at 95 or more.</p>
           </div>
           <div class="ndic-explain-item">
             <h4>Percentile Ranking</h4>
@@ -414,7 +414,7 @@
               <span>Why do INP and FID say Needs interaction?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Both only exist after you click, tap or press a key on the page. Until then there is nothing to measure. The panel no longer waits for them: it shows the rest of the results straight away and fills them in when you interact.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Both only exist after you click, tap or press a key on the page. Until then there is nothing to measure. The panel shows the rest of the results straight away and fills them in when you interact.</div></div>
           </div>
 
           <div class="ndic-faq-item">
@@ -422,7 +422,7 @@
               <span>Are the Vs. Average rows measured from real devices?</span>
               <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
             </button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. They compare your Overall Benchmark Score with reference scores IntelReap chose (55 for a typical mid-range phone, 78 for a mid-range desktop and 95 for a top-end device). They are reference points, and the percentage is the difference in score, not in speed.</div></div>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. They compare your Overall Benchmark Score with fixed reference scores (55 for a typical mid-range phone, 78 for a mid-range desktop and 95 for a top-end device). They are reference points, and the percentage is the difference in score, not in speed.</div></div>
           </div>
 
           <div class="ndic-faq-item">
