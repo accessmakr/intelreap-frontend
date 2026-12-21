@@ -17,7 +17,8 @@
   "learn/what-is-vpn-passthrough.html": "What Is VPN Passthrough? PPTP and IPsec Explained",
   "learn/what-is-a-gpu.html": "What Is a GPU? Explained Simply",
   "guides/gpu-troubleshooting-guide.html": "GPU Troubleshooting: Fix Common GPU Problems",
-  "guides/how-to-enable-webgl.html": "How to Enable WebGL (and Fix WebGL Not Working)"
+  "guides/how-to-enable-webgl.html": "How to Enable WebGL (and Fix WebGL Not Working)",
+  "learn/what-is-a-good-internet-speed.html": "What Is a Good Internet Speed? How Much You Need"
  },
  "related": {
   "learn/what-is-an-ip-address.html": [
@@ -132,6 +133,10 @@
    {
     "to": "learn/can-you-have-two-isps-in-one-house.html",
     "why": "A second connection for reliability"
+   },
+   {
+    "to": "learn/what-is-a-good-internet-speed.html",
+    "why": "Work out how much speed your household needs"
    }
   ],
   "learn/can-you-have-two-isps-in-one-house.html": [
@@ -142,6 +147,10 @@
    {
     "to": "learn/why-does-my-internet-speed-fluctuate.html",
     "why": "Why speed varies on a single connection"
+   },
+   {
+    "to": "learn/what-is-a-good-internet-speed.html",
+    "why": "How much speed one connection needs for your household"
    }
   ],
   "learn/how-to-protect-your-privacy-online.html": [
@@ -272,6 +281,24 @@
    {
     "to": "learn/what-is-device-fingerprinting.html",
     "why": "Why browsers expose WebGL details"
+   }
+  ],
+  "learn/what-is-a-good-internet-speed.html": [
+   {
+    "to": "learn/why-does-my-internet-speed-fluctuate.html",
+    "why": "Why a connection that tests fast can still feel unstable"
+   },
+   {
+    "to": "learn/can-you-have-two-isps-in-one-house.html",
+    "why": "What a second line does and does not do for speed"
+   },
+   {
+    "to": "learn/find-router-ip-address.html",
+    "why": "Open your router to see what is using your connection"
+   },
+   {
+    "to": "learn/how-to-fix-slow-dns-lookup.html",
+    "why": "When pages start slowly but a speed test looks fine"
    }
   ]
  }

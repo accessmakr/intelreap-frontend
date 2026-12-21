@@ -325,6 +325,12 @@
   force = true
 
 [[redirects]]
+  from = "/learn/what-is-a-good-internet-speed.html"
+  to = "/learn/what-is-a-good-internet-speed"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/learn/how-to-fix-slow-dns-lookup.html"
   to = "/learn/how-to-fix-slow-dns-lookup"
   status = 301
