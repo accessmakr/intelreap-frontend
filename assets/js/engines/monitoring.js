@@ -11,10 +11,10 @@ const MonitoringEngine = (() => {
   // INTERNAL STATE
   // ───────────────────────────────────────
 
-  let uiRefreshInterval = null
-  let countdownInterval = null
+    let uiRefreshInterval = null
+  let backendChecked = false
+
   let ipRefreshInterval = null
-  let countdownSeconds = 60
   let isInitialized = false
   let lastScoreSnapshot = null
 
@@ -43,8 +43,15 @@ const MonitoringEngine = (() => {
       // Update all canvas score displays
       updateAllScoreDisplays(newScores)
 
-      // Update header
+            // Update header
       updateHeader()
+
+      // Keep the Live Feed rows current (event counts, API calls, summary
+      // time). They used to be drawn once, at the end of the scan.
+      if (typeof Canvas12 !== 'undefined' && Canvas12.render) {
+        try { Canvas12.render() } catch { /* panel not ready */ }
+      }
+
 
     } catch (error) {
       logError(
@@ -243,29 +250,6 @@ const MonitoringEngine = (() => {
   }
 
   // ───────────────────────────────────────
-  // COUNTDOWN TIMER
-  // Shows time until next AI refresh
-  // ───────────────────────────────────────
-
-  const startCountdownTimer = () => {
-    countdownSeconds = 60
-
-    countdownInterval = setInterval(() => {
-      countdownSeconds--
-
-      const countdownEl = el('next-scan-countdown')
-      if (countdownEl) {
-        countdownEl.textContent =
-          `${countdownSeconds}s`
-      }
-
-      if (countdownSeconds <= 0) {
-        countdownSeconds = 60
-      }
-    }, 1000)
-  }
-
-  // ───────────────────────────────────────
   // IP REFRESH CYCLE
   // Re-checks the IP every 10 minutes while the page is
   // open and VISIBLE (a background tab makes no requests).
@@ -312,14 +296,20 @@ const MonitoringEngine = (() => {
       )
 
       const healthy = response.ok
-      const wasHealthy = STATE.meta.backendHealthy
+            const wasHealthy = STATE.meta.backendHealthy
+      // the first answer is not a recovery: nothing was lost before it
+      const firstCheck = !backendChecked
+      backendChecked = true
+
 
       updateMeta({ backendHealthy: healthy })
 
-      if (!wasHealthy && healthy) {
+            if (!wasHealthy && healthy) {
         logSystem(
           'INFO',
-          'Backend connection restored'
+          firstCheck
+            ? 'Backend connection established'
+            : 'Backend connection restored'
         )
       } else if (wasHealthy && !healthy) {
         logSystem(
@@ -416,9 +406,7 @@ const MonitoringEngine = (() => {
         if (uiRefreshInterval) {
           clearInterval(uiRefreshInterval)
         }
-        if (countdownInterval) {
-          clearInterval(countdownInterval)
-        }
+        
         if (ipRefreshInterval) {
           clearInterval(ipRefreshInterval)
         }
@@ -643,8 +631,7 @@ const MonitoringEngine = (() => {
       NDIC_CONFIG.INTERVALS.uiRefresh
     )
 
-    // Start countdown timer
-    startCountdownTimer()
+    
 
     // Start IP refresh cycle (every 10 minutes, visible tab only)
     startIPRefreshCycle()

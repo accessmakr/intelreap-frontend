@@ -482,7 +482,8 @@ const AISummaryEngine = (() => {
 
     // Update STATE
     updateSummaries({
-      [canvasId]: scriptSummary
+      [canvasId]: scriptSummary,
+      source: 'on-device'
     })
 
     return scriptSummary
@@ -520,6 +521,7 @@ const AISummaryEngine = (() => {
 
     updateSummaries({
       fullSystem: scriptSummary,
+      source: 'on-device',
       lastUpdated: new Date().toISOString()
     })
 
@@ -557,7 +559,7 @@ const AISummaryEngine = (() => {
         scriptSummary,
         'On-device'
       )
-      updateSummaries({ [canvasId]: scriptSummary })
+      updateSummaries({ [canvasId]: scriptSummary, source: 'on-device' })
     }
 
     // Request AI summaries with stagger
@@ -585,13 +587,10 @@ const AISummaryEngine = (() => {
 
     summaryRefreshInterval = setInterval(
       async () => {
+                // nothing is on screen in a background tab, so nothing to refresh
+        if (document.hidden) return
         if (isRefreshing) return
         isRefreshing = true
-
-        logAI(
-          'INFO',
-          'AI summary refresh cycle starting'
-        )
 
         try {
           // Refresh full system summary
@@ -625,8 +624,7 @@ const AISummaryEngine = (() => {
 
     logAI(
       'INFO',
-      'AI summary refresh cycle started ' +
-      '(60 second interval)'
+      'Summary refresh started'
     )
   }
 
