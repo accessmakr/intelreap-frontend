@@ -319,6 +319,7 @@ Built already: What is an IP address, Printer IP, Router IP, Slow DNS. Keyword c
 - **Tool:** Commands per OS (browser cannot read system DNS) + resolver test (T4)
 - **Diagrams (purpose of each):** Teaches: where DNS settings live (device, router, ISP); Teaches: how to read the DNS line in ipconfig /all
 - **Notes:** Be explicit that a browser cannot show your system resolver.
+- **Status:** BUILT 2026-12-26 (queue item 14) from `specs/dns_server.py`, `dnssrv_figs.py`, `dnssrv_tool.py`, `mobile/what_is_my_dns_server.py`. 14 FAQs, 4 diagrams (desktop and phone, all viewed), 11 cited pages, each opened. Tool: resolver test on tap (third-party open-source test service edns.upset.dev, owner approved 2026-12-26; network name via Team Cymru DNS data over public DoH) plus device steps picked automatically with tap to switch. 26 mocked browser tests pass, and the request was checked with the service worker active. The real service was NOT reached from the build sandbox. The test service's source (commit read 2026-12-26) logs resolver address and forwarded subnet and keeps results about an hour; no privacy policy found. Privacy policy section 04 updated. Competitor reads: Norton, Dnsium, whatismyipadd.
 
 ### D6 Reverse DNS (PTR) Lookup Explained
 - **URL:** `/learn/reverse-dns-lookup`

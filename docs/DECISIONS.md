@@ -38,3 +38,5 @@
 | 34 | A7 privacy article is structured as layers of observers (who sees what), not a listicle, and its tool shows the network layer and the browser layer in one table. Where no source ranks measures, the order and effort ratings are labelled as the author's judgement. CISA's guidance for highly targeted people is cited with that scope stated. Keyword data for the page was found in the stored October export; the queue's 'no Semrush data' note was wrong and is corrected. |
 
 Note: dates typed by hand in older `CONTENT-PLAN.md` log lines may be off by up to two days; use `git log`.
+
+35. The DNS server article may contact an outside resolver-test service, only on tap, with a notice and a privacy-policy line (owner, 2026-12-26).
