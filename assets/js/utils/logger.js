@@ -109,26 +109,21 @@ const renderFeedEvent = (event) => {
     new Date().toISOString()
   )
 
-  entry.innerHTML = `
-    <span class="ndic-feed-time">
-      ${time}
-    </span>
-    <span
-      class="ndic-feed-category"
-      style="color: ${event.categoryColor}"
-    >
-      ${event.category}
-    </span>
-    <span
-      class="ndic-feed-severity"
-      style="color: ${event.severityColor}"
-    >
-      ${event.severity}
-    </span>
-    <span class="ndic-feed-message">
-      ${event.message}
-    </span>
-  `
+  // Every part is set as plain text. A message can contain text that came
+  // from the network (a network or provider name, for example), and it must
+  // be shown, never interpreted as HTML.
+  const part = (cls, text, color) => {
+    const span = document.createElement('span')
+    span.className = cls
+    if (color) span.style.color = color
+    span.textContent = String(text)
+    entry.appendChild(span)
+    entry.appendChild(document.createTextNode(' '))
+  }
+  part('ndic-feed-time', time)
+  part('ndic-feed-category', event.category, event.categoryColor)
+  part('ndic-feed-severity', event.severity, event.severityColor)
+  part('ndic-feed-message', event.message)
 
   // Prepend to feed
   feed.insertBefore(entry, feed.firstChild)

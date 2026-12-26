@@ -121,9 +121,17 @@ const LeafletMapViz = (() => {
   // data is available
   // ───────────────────────────────────────
 
+    let leafletReported = false
+  const reportLeafletMissing = () => {
+    if (!leafletReported) {
+      leafletReported = true
+      logError('Leaflet library not loaded')
+    }
+  }
+
   const initialize = (lat, lng, city, isp) => {
     if (typeof L === 'undefined') {
-      logError('Leaflet library not loaded')
+      reportLeafletMissing()
       return
     }
 
@@ -391,7 +399,7 @@ const LeafletMapViz = (() => {
     gpsLat, gpsLng, ipLat, ipLng
   ) => {
     if (typeof L === 'undefined') {
-      logError('Leaflet library not loaded')
+      reportLeafletMissing()
       return
     }
 

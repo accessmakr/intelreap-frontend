@@ -69,9 +69,15 @@ const D3DiagramsViz = (() => {
   // CHECK D3 AVAILABILITY
   // ───────────────────────────────────────
 
+  let d3Reported = false
   const isD3Available = () => {
     if (typeof d3 === 'undefined') {
-      logError('D3.js library not loaded')
+      // reported once: the page retries every 2 seconds for a while,
+      // and the same message should not fill the feed
+      if (!d3Reported) {
+        d3Reported = true
+        logError('D3.js library not loaded')
+      }
       return false
     }
     return true

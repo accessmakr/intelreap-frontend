@@ -205,6 +205,24 @@ const CoreEngine = (() => {
   // Run in parallel for speed
   // ───────────────────────────────────────
 
+    // The IP lookup reads nothing from the browser engines, so it starts at
+  // the very beginning and runs alongside Phase 1. Before, it waited for
+  // every Phase 1 engine to finish, so the location and network panels were
+  // held back by the slowest browser test. The VPN and proxy engine still
+  // waits for it (and for the browser data it needs).
+  let ipLookup = null
+  const startIPLookup = () => {
+    if (!ipLookup) {
+      ipLookup = IPEngine.collect().then(() => {
+        MonitoringEngine.onEngineComplete('ip')
+
+        // Recompute scores with IP data
+        ScoringEngine.compute()
+      })
+    }
+    return ipLookup
+  }
+
   const runPhase3 = async () => {
     logSystem(
       'INFO',
@@ -215,12 +233,7 @@ const CoreEngine = (() => {
 
       // IP identity and deep intel
       // Both called inside IPEngine.collect()
-      IPEngine.collect().then(() => {
-        MonitoringEngine.onEngineComplete('ip')
-
-        // Recompute scores with IP data
-        ScoringEngine.compute()
-      }),
+      startIPLookup(),
 
       // Proxy and VPN detection
       // ProxyEngine waits for IP engine
@@ -385,7 +398,11 @@ const CoreEngine = (() => {
       // Initialize monitoring engine first
       // Sets up all event listeners and
       // loading states before data arrives
-      await MonitoringEngine.initialize()
+            await MonitoringEngine.initialize()
+
+      // Start the IP lookup now; it runs alongside Phase 1
+      startIPLookup().catch(() => { /* reported in Phase 3 */ })
+
 
       // PHASE 1 — Browser intelligence
       // Fast, no network required

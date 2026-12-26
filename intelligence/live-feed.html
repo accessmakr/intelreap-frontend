@@ -9,18 +9,18 @@
   <script>(function(){var s=localStorage.getItem("ndic_theme");if(s==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="IE=edge">
   <title>Live Intelligence Feed — What Just Happened? | IntelReap</title>
-  <meta name="description" content="Real-time event log of every engine action, network change, API call, security flag, and summary — your live scan feed explained parameter by parameter.">
+  <meta name="description" content="See what each scan did, line by line: categories, severities, lookup counts, backend health and when summaries were written, all explained.">
   <meta name="keywords" content="live intelligence feed, real-time scan log, network events, security flags, API calls, scan monitoring, backend health">
   <meta name="robots" content="index, follow"><meta name="author" content="IntelReap">
   <link rel="canonical" href="https://intelreap.com/intelligence/live-feed">
   <link rel="alternate" hreflang="en" href="https://intelreap.com/intelligence/live-feed">
   <link rel="alternate" hreflang="x-default" href="https://intelreap.com/intelligence/live-feed">
   <meta property="og:type" content="article"><meta property="og:title" content="Live Intelligence Feed — IntelReap">
-  <meta property="og:description" content="Real-time event log of every engine action, network change, and security flag during your scan.">
+  <meta property="og:description" content="A running log of what the scan did, with every row and line explained.">
   <meta property="og:url" content="https://intelreap.com/intelligence/live-feed"><meta property="og:site_name" content="IntelReap">
   <meta property="og:image" content="https://intelreap.com/assets/images/og-image.png"><meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Live Intelligence Feed — IntelReap">
-  <meta name="twitter:description" content="Real-time scan event log, explained parameter by parameter.">
+  <meta name="twitter:description" content="See what each scan did, line by line, explained.">
   <meta name="twitter:image" content="https://intelreap.com/assets/images/og-image.png"><meta name="twitter:site" content="@intelreap">
   <link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#10141b">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,7 +49,7 @@
       "headline": "Live Intelligence Feed",
       "url": "https://intelreap.com/intelligence/live-feed",
       "datePublished": "2026-06-24",
-      "dateModified": "2026-11-05",
+      "dateModified": "2026-12-25",
       "author": {
         "@id": "https://intelreap.com/#organization"
       },
@@ -83,34 +83,58 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What does the live feed show?",
+          "name": "What is the Live Feed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The live feed is a real-time event log of every action IntelReap takes during a scan — engine starts and completions, backend API calls, security flags raised, network changes detected, and summary generation. It's the complete operational transcript of your scan session."
+            "text": "It is a running log of what the scan did, with a table of counts above it. Each line records a time, a category, a severity and a message, so you can see which lookups were made, how each score was worked out and whether anything failed."
           }
         },
         {
           "@type": "Question",
-          "name": "What are critical events?",
+          "name": "What does Backend Health mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Critical events are high-severity findings logged during the scan — things like WebRTC IP leaks, VPN or TOR detection, failing security checks, or backend API errors. They're the events most likely to have contributed to a lower score on their respective panels."
+            "text": "Healthy means IntelReap's lookup service answered its latest status check, and Degraded means it did not answer in time or reported a problem. The check runs at the start of the scan and every 10 minutes while the tab is visible. When it is Degraded, the location, network and VPN panels can be empty."
           }
         },
         {
           "@type": "Question",
-          "name": "What does backend health mean?",
+          "name": "Why can Critical Events be above zero when nothing is wrong?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Backend health reflects whether IntelReap's own server infrastructure responded correctly during this scan. A Healthy status means all backend calls succeeded. An Unhealthy status means at least one backend call failed, which can result in missing geolocation, VPN detection, or AI summary data."
+            "text": "The count includes events about the scan itself. If an ad blocker stops a chart library from loading, or a request cannot get through, it is logged as a critical error even though it says nothing about your security. The Scoreboard's Critical Flags count leaves those out."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does API call count matter?",
+          "name": "Why does the event count stop at 200?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "IntelReap makes only a handful of backend API calls per full scan — for IP identity, network details and proxy intelligence, plus one lookup for your second address if your device has both IPv4 and IPv6. Summaries are written in your browser and need no call. Seeing the same call logged twice may indicate a retry after a failed first attempt; seeing zero calls on a specific endpoint means that data wasn't available for this scan."
+            "text": "The log keeps the newest 200 events and drops the oldest. A normal scan logs well under 200, but a long visit can reach the limit, after which the totals stay level."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many API calls are normal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually between three and five lookups to the lookup service, covering the network identity, the network details and the VPN check. The status check is not counted. If Error Count is above zero, one of those lookups failed and its panel may be empty."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the summaries written by an AI service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They are produced by script in your browser from your own results, which is why Summary Source reads On-device. No text is sent to a language model or to any server to write them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the feed sent anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is kept in your browser's memory, used on the page to write the summaries, and discarded when you close the tab."
           }
         }
       ]
@@ -140,11 +164,12 @@
         <span class="ndic-breadcrumb-current" data-i18n="canvas12.heading_technical">Live Intelligence Feed</span>
       </nav>
       <div class="ndic-deepdive-hero">
-        <div class="ndic-deepdive-eyebrow">Deep Dive · Canvas 12</div>
+        <div class="ndic-deepdive-eyebrow">Deep Dive · Panel 12 of 13</div>
         <h1 class="ndic-deepdive-title" data-i18n="canvas12.heading_technical">Live Intelligence Feed</h1>
         <p class="ndic-deepdive-subtitle" data-i18n="canvas12.heading_plain">What Just Happened?</p>
         <p class="ndic-deepdive-intro">The complete real-time event log of your scan — every engine action, network change, API call, and security flag as it happens.</p>
-        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 5 November 2026</div>
+        <p class="ndic-deepdive-intro"><strong>At a glance:</strong> This panel is the running log of what the scan did, with a table of counts above it. Each line shows a time, a category, a severity and a message, newest at the top. The table counts events, lookups and errors and shows whether IntelReap's lookup service is answering. The log is kept in your browser and is not sent anywhere.</p>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 25 December 2026</div>
       </div>
           <div class="ndic-canvas ndic-canvas-loaded" id="canvas-12">
             <div class="ndic-canvas-header">
@@ -181,40 +206,43 @@
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Parameter by Parameter</div>
           <h2 class="ndic-explain-title">Understanding Every Signal</h2>
-          <p class="ndic-explain-lead">What each live feed metric tells you about this specific scan session.</p>
+          <p class="ndic-explain-lead">What each count and line means, how the scan is sequenced, and what the log does and does not include.</p>
         </div>
         <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">Session Metadata</h3>
+          <h3 class="ndic-explain-group-title">Service &amp; Counts</h3>
           <div class="ndic-explain-item">
-            <h4 data-i18n="canvas12.params.backend_health">Backend Health</h4>
-            <p>Reflects whether IntelReap's backend responded correctly during this scan. Healthy means all backend calls succeeded. Unhealthy means at least one failed — which typically results in missing geolocation enrichment, or incomplete VPN detection data. When Backend Health is Unhealthy, the live feed's error count will show where the failures occurred.</p>
+            <h4>Backend Health</h4>
+            <p>Healthy means IntelReap's lookup service answered its latest status check. Degraded means it did not answer in time or reported a problem. The check runs when the scan starts and every 10 minutes while the tab is visible. When it is Degraded, the panels that need a lookup, which are location, network and the VPN check, can be empty, while everything measured in your browser still works.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Total Events, Critical Events &amp; Warning Events</h4>
-            <p>Total events is the complete count of all log lines generated during this session — every engine start, completion, API call, and status update combined. Critical events are high-severity findings: WebRTC leaks, VPN or TOR detection, failing security checks, major backend errors. Warning events are lower-severity signals that may still be worth investigating.</p>
+            <h4>Total Events, Critical Events and Warning Events</h4>
+            <p>Total Events counts the lines in the log, Critical Events counts those logged as critical and Warning Events those logged as warnings. The log keeps the newest 200 events, so after a long visit the totals stop growing and older lines drop out of the counts. They include events about the scan itself, such as a request that failed or a script that did not load, so a blocked chart library can raise Critical Events. The flag counts on the Scoreboard leave those events out. The table refreshes every few seconds.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>API Calls Made &amp; Error Count</h4>
-            <p>IntelReap makes a handful of backend calls per full scan: IP identity, network details, proxy intelligence and, if your device has two addresses, one more lookup. Summaries need no call. A repeated call indicates a retry after a failed first attempt. Error count shows how many of those calls failed — a non-zero count here directly explains any missing data in the other panels.</p>
-          </div>
-          <div class="ndic-explain-item">
-            <h4>Last Network Change &amp; Scan Start Time</h4>
-            <p>Last network change records if your connection switched during the session — Wi-Fi to mobile data, or a network reconnection. Scan start time anchors all the timestamps in the event log above, so you can read the log sequentially and understand how long each phase of the scan took relative to session start.</p>
-          </div>
-          <div class="ndic-explain-item">
-            <h4>AI Summary Source &amp; AI Last Updated</h4>
-            <p>Summary Source shows how the Analysis text under each canvas was written. It reads On-device: the text is composed in your browser from your own scan results, so no scan data is sent to an AI service. Summary Last Updated is the timestamp of the most recent summary, so you can tell whether the text is fresh to this session or carried over from an earlier one.</p>
+            <h4>API Calls Made and Error Count</h4>
+            <p>API Calls Made counts the data lookups this scan made to IntelReap's lookup service, for the network identity, the network details and the VPN check. It usually reads between three and five. It does not include the status check. Error Count is the number of those lookups that failed. A failed lookup leaves its panel empty, so a count above zero is the first thing to look at when a panel is blank.</p>
           </div>
         </div>
         <div class="ndic-explain-group">
-          <h3 class="ndic-explain-group-title">The Event Log Itself</h3>
+          <h3 class="ndic-explain-group-title">Session Details</h3>
           <div class="ndic-explain-item">
-            <h4>Reading the log</h4>
-            <p>Each event line shows a timestamp, a category tag (SYSTEM, NETWORK, SECURITY, API, SCORE, DEVICE, PERFORMANCE, VPN, AI), and a message. The colour of the category tag indicates severity: cyan for informational system events, amber for warnings, red for critical findings. The log streams in real time as the scan runs — on a fresh page load, watching it populate gives you a live view of the scan's six-phase execution sequence.</p>
+            <h4>Last Network Change and Scan Start Time</h4>
+            <p>Last Network Change is when your browser last reported that its connection type changed, for example from Wi-Fi to mobile data or from 4g to 3g. It reads None detected when no change was reported. Only Chromium-based browsers report connection type, so elsewhere it stays at None detected. Scan Start Time is when this scan began, in your local time.</p>
           </div>
           <div class="ndic-explain-item">
-            <h4>Phase sequence visible in the log</h4>
-            <p>A complete scan runs six phases. Phase 1 runs all 13 engines in parallel. Phase 2 renders Canvas 1 and 2 as soon as IP data is ready. Phase 3 renders Canvas 3 and 13 as proxy and fingerprint data arrives. Phases 4 and 5 render the remaining canvases and generate AI summaries. Phase 6 calculates the global score and renders Canvas 11. This entire sequence, with timestamps, is visible in the live feed log.</p>
+            <h4>Summary Source and Summary Last Updated</h4>
+            <p>Summary Source reads On-device because the written summaries in the panels are produced by script in your browser from your own results. No text is sent to a language model or to any server to write them. Summary Last Updated is when the system summary was last written. It is rewritten every minute while the tab is visible, which only rearranges the latest numbers into sentences.</p>
+          </div>
+        </div>
+        <div class="ndic-explain-group">
+          <h3 class="ndic-explain-group-title">Reading the Feed</h3>
+          <div class="ndic-explain-item">
+            <h4>The lines in the feed</h4>
+            <p>Each line has a time, a category, a severity and a message. The categories are NETWORK, SECURITY, SYSTEM, API, SCORE, DEVICE, PERFORMANCE, VPN, AI and ERROR, and the severities are INFO, WARNING and CRITICAL. The category tag and the severity tag have their own colors: one shows what kind of event it is and the other how serious it is. Messages are shown as plain text.</p>
+          </div>
+          <div class="ndic-explain-item">
+            <h4>The scan phases</h4>
+            <p>Phase 1 runs the browser readings together: device, graphics, capabilities, security, performance, speed, network and fingerprint. The IP lookup starts at the very beginning and runs alongside them. Phase 2 computes the first scores. Phase 3 runs the VPN and proxy check, which uses the IP result. Phase 4 computes the final scores, Phase 5 writes the summaries and Phase 6 draws the panels. Scores are recomputed each time a panel finishes, so lines near the start show partial scores that rise as more panels report.</p>
           </div>
         </div>
       </section>
@@ -222,35 +250,105 @@
       <section class="ndic-explain-section">
         <div class="ndic-explain-section-header">
           <div class="ndic-explain-eyebrow">Bigger Picture</div>
-          <h2 class="ndic-explain-title">Why a Transparent Scan Log Matters</h2>
+          <h2 class="ndic-explain-title">What the Live Feed Does and Doesn't Show</h2>
         </div>
         <div class="ndic-explain-item">
-          <h4>Every conclusion has a traceable source</h4>
-          <p>Most intelligence tools show you results without explaining how they got there. The live feed exists so that every flag, score, and summary in IntelReap's other 12 panels can be traced back to a specific logged event — you can see exactly when a security flag was raised, which API call returned which result, and how long each engine took to run. Nothing is a black box.</p>
+          <h4>It shows what the scan did</h4>
+          <p>Every lookup, score and error is listed as it happens, so you can see what ran in your browser and what was asked of the lookup service. Nothing the scan does is hidden from this log.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>Technical events appear here too</h4>
+          <p>A script blocked by an ad blocker, or a request that could not get through, is logged like any other event and can show as a critical error here. It describes the scan, not your security. The Scoreboard counts only events about your browser and connection.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>The counts cover the latest 200 events</h4>
+          <p>The log is capped, so the table describes the most recent part of a long visit. For a normal scan, which logs well under 200 events, the counts are complete.</p>
+        </div>
+        <div class="ndic-explain-item">
+          <h4>Nothing in it leaves your browser</h4>
+          <p>The log is kept in your browser's memory and is used on the page to write the summaries. It is not sent to IntelReap or anyone else, and it is gone when you close the tab.</p>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Worked Examples</div>
+<h2 class="ndic-explain-title">What Typical Results Look Like</h2>
+<p class="ndic-explain-lead">Typical lines from a scan. The times are left out, and the addresses and names are examples.</p>
+</div>
+<div class="ndic-compare-wrap"><table class="ndic-compare-table">
+<thead><tr><th scope="col">Reading</th><th scope="col">Category</th><th scope="col">Severity</th><th scope="col">Typical message</th></tr></thead>
+<tbody>
+<tr><th scope="row">SYSTEM</th><td>INFO</td><td>Phase 1 starting — browser intelligence</td></tr>
+<tr><th scope="row">API</th><td>INFO</td><td>IP resolved: 203.0.113.7 — Lagos, Nigeria — Example Mobile Network</td></tr>
+<tr><th scope="row">DEVICE</th><td>INFO</td><td>Capabilities detected: 50/58 — Score: 94</td></tr>
+<tr><th scope="row">NETWORK</th><td>INFO</td><td>Network: 4g — RTT: 42ms — Quality: Excellent</td></tr>
+<tr><th scope="row">PERFORMANCE</th><td>INFO</td><td>Page loaded in 1135ms — TTFB: 11ms — Score: 76 — Top 30%</td></tr>
+<tr><th scope="row">SCORE</th><td>INFO</td><td>Global score computed: 68/100 — Fair</td></tr>
+<tr><th scope="row">ERROR</th><td>CRITICAL</td><td>D3.js library not loaded</td></tr>
+</tbody></table></div>
+</section>
 
       <section class="ndic-faq-section">
         <div class="ndic-faq-section-header">
           <div class="ndic-faq-section-label">FAQ</div>
-          <h2 class="ndic-faq-section-title">Live Intelligence Feed — Frequently Asked Questions</h2>
+          <h2 class="ndic-faq-section-title">Live Feed — Frequently Asked Questions</h2>
         </div>
         <div class="ndic-faq-list">
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What does the live feed show?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The live feed is a real-time event log of every action IntelReap takes during a scan — engine starts and completions, backend API calls, security flags raised, network changes detected, and summary generation. It's the complete operational transcript of your scan session.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What is the Live Feed?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">It is a running log of what the scan did, with a table of counts above it. Each line records a time, a category, a severity and a message, so you can see which lookups were made, how each score was worked out and whether anything failed.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What are critical events?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Critical events are high-severity findings logged during the scan — things like WebRTC IP leaks, VPN or TOR detection, failing security checks, or backend API errors. They're the events most likely to have contributed to a lower score on their respective panels.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>What does Backend Health mean?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Healthy means IntelReap's lookup service answered its latest status check, and Degraded means it did not answer in time or reported a problem. The check runs at the start of the scan and every 10 minutes while the tab is visible. When it is Degraded, the location, network and VPN panels can be empty.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>What does backend health mean?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Backend health reflects whether IntelReap's own server infrastructure responded correctly during this scan. A Healthy status means all backend calls succeeded. An Unhealthy status means at least one backend call failed, which can result in missing geolocation, VPN detection, or AI summary data.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why can Critical Events be above zero when nothing is wrong?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The count includes events about the scan itself. If an ad blocker stops a chart library from loading, or a request cannot get through, it is logged as a critical error even though it says nothing about your security. The Scoreboard's Critical Flags count leaves those out.</div></div>
           </div>
+
           <div class="ndic-faq-item">
-            <button class="ndic-faq-question" aria-expanded="false"><span>Why does API call count matter?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span></button>
-            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">IntelReap makes exactly two or three backend API calls per full scan. Seeing more than three may indicate a retry due to a failed first attempt; seeing zero calls on a specific endpoint means that data wasn't available for this scan.</div></div>
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Why does the event count stop at 200?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">The log keeps the newest 200 events and drops the oldest. A normal scan logs well under 200, but a long visit can reach the limit, after which the totals stay level.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>How many API calls are normal?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">Usually between three and five lookups to the lookup service, covering the network identity, the network details and the VPN check. The status check is not counted. If Error Count is above zero, one of those lookups failed and its panel may be empty.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Are the summaries written by an AI service?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. They are produced by script in your browser from your own results, which is why Summary Source reads On-device. No text is sent to a language model or to any server to write them.</div></div>
+          </div>
+
+          <div class="ndic-faq-item">
+            <button class="ndic-faq-question" aria-expanded="false">
+              <span>Is the feed sent anywhere?</span>
+              <span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2 5l5 5 5-5"/></svg></span>
+            </button>
+            <div class="ndic-faq-answer"><div class="ndic-faq-answer-inner">No. It is kept in your browser's memory, used on the page to write the summaries, and discarded when you close the tab.</div></div>
           </div>
         </div>
       </section>
@@ -258,10 +356,31 @@
       <section class="ndic-citation-section">
         <div class="ndic-citation-label">Methodology Sources</div>
         <div class="ndic-citation-list">
-          <div class="ndic-citation-item"><span class="ndic-citation-num">01</span><span class="ndic-citation-link">W3C Performance Observer and Navigation Timing specifications</span></div>
-          <div class="ndic-citation-item"><span class="ndic-citation-num">02</span><span class="ndic-citation-link">W3C Network Information API specification</span></div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">01</span>
+            <span class="ndic-citation-link">IntelReap's own scan sequence, log categories and counters, as described above</span>
+          </div>
+          <div class="ndic-citation-item">
+            <span class="ndic-citation-num">02</span>
+            <span class="ndic-citation-link">W3C Network Information API specification, used for the connection change</span>
+          </div>
         </div>
       </section>
+
+      <section class="ndic-explain-section">
+<div class="ndic-explain-section-header">
+<div class="ndic-explain-eyebrow">Keep Exploring</div>
+<h2 class="ndic-explain-title">Related reading</h2>
+</div>
+<ul class="ndic-related-list">
+<li><a href="/learn/how-to-protect-your-privacy-online">How to protect your privacy online</a></li>
+<li><a href="/learn/what-is-an-ip-address">What an IP address is</a></li>
+<li><a href="/learn/why-does-my-internet-speed-fluctuate">Why your internet speed fluctuates</a></li>
+<li><a href="/intelligence/scoreboard">Scoreboard: how your global score is built</a></li>
+<li><a href="/intelligence/network-identity">Network Identity panel: who you appear to be online</a></li>
+<li><a href="/intelligence/performance">Performance panel: how this page loaded</a></li>
+</ul>
+</section>
       <div id="dynamic-internal-links"></div>
     </div>
   </main>
