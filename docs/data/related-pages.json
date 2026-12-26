@@ -19,7 +19,8 @@
   "guides/gpu-troubleshooting-guide.html": "GPU Troubleshooting: Fix Common GPU Problems",
   "guides/how-to-enable-webgl.html": "How to Enable WebGL (and Fix WebGL Not Working)",
   "learn/what-is-a-good-internet-speed.html": "What Is a Good Internet Speed? How Much You Need",
-  "learn/is-300-mbps-fast.html": "Is 300 Mbps Fast? What Each Speed Gets You"
+  "learn/is-300-mbps-fast.html": "Is 300 Mbps Fast? What Each Speed Gets You",
+  "learn/what-is-my-dns-server.html": "What Is My DNS Server? How to Find and Test It"
  },
  "related": {
   "learn/what-is-an-ip-address.html": [
@@ -104,8 +105,8 @@
     "why": "How a name becomes an address"
    },
    {
-    "to": "guides/how-to-find-ip-address-of-any-device.html",
-    "why": "Find your DNS server and device address"
+    "to": "learn/what-is-my-dns-server.html",
+    "why": "Find out which resolver answers you"
    }
   ],
   "learn/what-is-reverse-ip-lookup.html": [
@@ -318,6 +319,20 @@
    {
     "to": "learn/can-you-have-two-isps-in-one-house.html",
     "why": "What a second line does and does not do for speed"
+   }
+  ],
+  "learn/what-is-my-dns-server.html": [
+   {
+    "to": "learn/how-to-fix-slow-dns-lookup.html",
+    "why": "Time your resolver and change it if it is slow"
+   },
+   {
+    "to": "learn/find-router-ip-address.html",
+    "why": "Open your router to see which servers it uses"
+   },
+   {
+    "to": "learn/what-is-reverse-ip-lookup.html",
+    "why": "See the hostname behind a resolver address"
    }
   ]
  }

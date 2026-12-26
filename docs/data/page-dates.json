@@ -180,6 +180,11 @@
    "modified": "2026-12-08",
    "published": "2026-06-29"
   },
+  "learn/what-is-my-dns-server.html": {
+   "kind": "article",
+   "modified": "2026-12-26",
+   "published": "2026-12-26"
+  },
   "learn/what-is-reverse-ip-lookup.html": {
    "kind": "article",
    "modified": "2026-12-18",
@@ -202,7 +207,7 @@
   },
   "privacy-policy.html": {
    "kind": "legal",
-   "modified": "2026-11-12",
+   "modified": "2026-12-26",
    "published": "2026-04-02"
   },
   "terms-of-use.html": {

@@ -325,6 +325,12 @@
   force = true
 
 [[redirects]]
+  from = "/learn/what-is-my-dns-server.html"
+  to = "/learn/what-is-my-dns-server"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/learn/is-300-mbps-fast.html"
   to = "/learn/is-300-mbps-fast"
   status = 301

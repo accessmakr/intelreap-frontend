@@ -1,0 +1,63 @@
+import datetime
+from svgkit import *
+from dnssrv_figs import WIDE
+from dnssrv_tool import tool_html,tool_js
+F1,F2,F3,F4=WIDE
+DESC="What is my DNS server? Tap to see which resolver answers your browser, then find the DNS setting on Windows, Mac, iPhone, Android, Linux or your router."
+TODAY=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+S=dict(slug='what-is-my-dns-server',dir='learn',date=TODAY,date_label='',plan='D2',
+tool_html=tool_html,tool_js=tool_js,
+title="What Is My DNS Server? How to Find and Test It",
+headline="What Is My DNS Server? Test the Resolver That Answers You and Find It on Any Device",
+desc=DESC,
+kw=["what is my dns server","what's my dns","what dns am i using","how to check dns settings","how do i find my dns server","how to find my dns server","what is the dns of google","who is my dns","how do i know my dns address"],
+about='DNS resolver',section='Network Guides',crumb='What Is My DNS Server',
+h1='What Is My<br><span class="ndic-highlight">DNS Server?</span>',
+tagline='Test which resolver answers your browser, then find the DNS setting on your own device and see why the two can differ.',
+kicker='Network Guides',cta='Test My DNS',
+qa_title='The resolver that turns names into addresses for you',
+qa_body="Your DNS server is the resolver that turns website names into IP addresses for you. Tap Test my DNS to see which one answers this browser, or read your device's network settings. At home the setting often shows a 192.168 address: that is usually your router, which passes the question on.",
+og_title='What Is My <span style="color:#38bdf8">DNS Server?</span>',og_sub='Test it, then find it on any device',og_chip='Setting <span style="color:#38bdf8">vs resolver</span>',
+card_desc=DESC,
+panel=dict(eyebrow='Network Identity panel',h3="Is your resolver your provider's own?",p='Compare the network named by the test with the provider shown for your connection. The <a href="/intelligence/network-identity">Network Identity panel</a> shows your public IP address and provider.',href='/intelligence/network-identity',btn='Open Network Identity'),
+sections=[
+('test','Test Which Resolver Answers You',"<p>The test above asks for a brand new web name. Your resolver has never seen it, so it has to go and ask the server responsible for it, and that server can report who asked. The result is the address your resolver uses on the way out, the network that address belongs to, and whether the resolver passed part of your own network address along.</p>"+fig(F1,'')+"<p>Read the network name first. If it is your internet provider, you are most likely on the provider's default. If it is a public DNS company, something chose it: you, your router, a VPN or your browser. The address shown often differs from the one typed into your settings, because large resolvers send questions from many addresses of their own.</p><p>Some resolvers attach part of your network address to the question, an option called EDNS Client Subnet, described in RFC 7871, so that a site can answer with a server near you. The standard says it should be a shortened form of your address, not the whole one.</p>"),
+('find','Find Your DNS Server on Each Device',"<p>The device buttons under the test give the exact steps. This table shows where each system keeps the setting.</p>"+table('Where to read the DNS server',['Device','Where to look'],[['Windows','<code>ipconfig /all</code>, the DNS Servers line'],['Mac','System Settings, Network, your connection, Details, DNS'],['iPhone and iPad','Settings, Wi-Fi, the info button, Configure DNS'],['Android (Pixel)','Settings, Network &amp; internet, Private DNS'],['Linux','<code>resolvectl status</code>'],['Chromebook','Settings, Network, your connection, Name servers'],['Router','Internet, WAN or DHCP settings']])+"<p>On Windows, the line to read sits under the adapter you are using. A computer often lists several adapters, including ones for Bluetooth or a VPN, so check the name above the block first.</p>"+fig(F3,'')),
+('local','Why Your Device Shows a 192.168 Address',"<p>Addresses that begin 192.168, 10, or 172.16 to 172.31 are private ones, set aside by RFC 1918 for use inside a network. When your device lists one as its DNS server, it is asking a box on your own network, usually the router. The router then forwards the question to another resolver.</p>"+fig(F2,'')+"<p>So there are two honest answers to the question. The configured server is what your device talks to. The answering resolver is what reaches the rest of the internet. To see which servers your router forwards to, open it: <a href=\"/learn/find-router-ip-address\">How to Find Your Router's IP Address</a> shows how to get to that page.</p><p>On Linux you may instead see 127.0.0.53. That is a helper running on the computer itself, and <code>resolvectl status</code> shows the servers behind it.</p>"),
+('known','Which Address Belongs to Which Service',"<p>If your settings show one of these, someone chose a public resolver. These are the standard addresses each operator publishes.</p>"+table('Public DNS resolver addresses',['Service','IPv4','IPv6'],[['Google Public DNS','8.8.8.8 and 8.8.4.4','2001:4860:4860::8888 and ::8844'],['Cloudflare 1.1.1.1','1.1.1.1 and 1.0.0.1','2606:4700:4700::1111 and ::1001'],['Quad9','9.9.9.9 and 149.112.112.112','2620:fe::fe and 2620:fe::9']])+"<p>Another public address may belong to your internet provider or to a different service. To check a specific one, <a href=\"/learn/what-is-reverse-ip-lookup\">a reverse IP lookup</a> shows the hostname set for it, if the owner set one.</p>"),
+('override','When Something Else Is Answering',"<p>A device can have a DNS setting that nothing uses. A browser with secure DNS turned on sends its lookups, encrypted, to the service that setting names. Chrome's help page says secure DNS is on in automatic mode by default, and lets you pick a custom provider. Android's Private DNS does a similar job for the whole phone, and a VPN normally brings its own resolver.</p>"+fig(F4,'')+"<p>This is why the test and your settings can disagree without anything being wrong. To compare, run the test with the VPN off and then on. If your provider's network still appears with the VPN on, lookups may be going around the tunnel. Browsers can also reveal addresses in another way, covered in the <a href=\"/learn/webrtc-leak-test-and-shield\">WebRTC leak test</a>.</p><p>A resolver sees the names you look up. <a href=\"/learn/how-to-protect-your-privacy-online\">How to Protect Your Privacy Online</a> sets that beside everyone else who can see something about you.</p>"),
+('change','If You Want to Change It',"<p>Changing resolver will not raise your download speed. It can help when your current one is slow or failing to answer. Measure first, then change one thing: <a href=\"/learn/how-to-fix-slow-dns-lookup\">How to Fix Slow DNS Lookup</a> has the timing commands and the steps for each device. Write down the old setting before you replace it, so you can put it back.</p>"),
+],
+logic="Separate two questions that are usually mixed: what your device is set to ask, and which resolver actually reaches the rest of the internet. Test the second, show where to read the first, and explain why they differ.",
+method="The resolver test runs only when you tap. It asks an outside open-source test service for a brand new name and reads back the address of the resolver that asked. I read that service's published source code: it logs the resolver address and any forwarded part of a network address, and keeps each result for up to about an hour. I cannot confirm that the running copy matches the published code, and I found no published privacy policy for it. The network name comes from a public IP-to-network database, queried through a public DNS resolver. The test reflects this browser, which can differ from other apps. Device steps come from the Google, Apple, Microsoft and systemd pages listed below; the router steps, the Linux helper address, the order in which settings take effect and the reading of a result are general guidance. Menu names vary by version and maker. Three guides (Norton, Dnsium and whatismyipadd) were read in full for structure, not as authorities.",
+cites=[
+('Google Public DNS: get started (addresses, iPhone, Chromebook and router steps)','https://developers.google.com/speed/public-dns/docs/using'),
+('Pixel Phone Help: private DNS and network settings','https://support.google.com/pixelphone/answer/2819583?hl=en'),
+('Apple Support: change DNS settings on Mac','https://support.apple.com/en-gb/guide/mac-help/mh14127'),
+('Microsoft Learn: ipconfig','https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig'),
+('Microsoft Learn: Get-DnsClientServerAddress','https://learn.microsoft.com/en-us/powershell/module/dnsclient/get-dnsclientserveraddress'),
+('systemd: resolvectl','https://www.freedesktop.org/software/systemd/man/devel/resolvectl.html'),
+('Google Chrome Help: Chrome safety and security (Secure DNS)','https://support.google.com/chrome/answer/10468685'),
+('RFC 1918: Address Allocation for Private Internets','https://www.rfc-editor.org/rfc/rfc1918'),
+('RFC 7871: Client Subnet in DNS Queries','https://www.rfc-editor.org/rfc/rfc7871'),
+('Cloudflare: 1.1.1.1 IP addresses','https://developers.cloudflare.com/1.1.1.1/ip-addresses/'),
+('Quad9: the service','https://quad9.net/service'),
+],
+faq_sub='Fourteen questions about finding your DNS server, answered plainly.',
+faq=[
+("What is my DNS server?","It is the server your device asks to turn a website name into an IP address. It can be your router, your internet provider's resolver or a public service. The test on this page shows which resolver answers this browser."),
+("How do I find my DNS server on Windows?","Open Command Prompt, run <code>ipconfig /all</code>, find the adapter you are using and read the DNS Servers line. In PowerShell, <code>Get-DnsClientServerAddress</code> lists the same addresses."),
+("How do I find my DNS server on a Mac?","Choose the Apple menu, System Settings, Network, your connection, Details, then DNS."),
+("How do I check DNS settings on an iPhone?","Open Settings, Wi-Fi, tap the info button beside your network and find the DNS section. If it is set to Automatic, the network supplies the server."),
+("How do I check DNS on an Android phone?","On a Pixel, open Settings, Network &amp; internet, Private DNS. Other makers may word it differently. If Private DNS is on Automatic or Off, the network supplies the server."),
+("What DNS am I using on my router?","Open your router's page and look in the Internet, WAN or DHCP settings for primary and secondary DNS. Automatic means your provider supplies them."),
+("Why is my DNS server 192.168.1.1?","That is a private address, usually your router. Your device asks the router, and the router forwards the question to another resolver."),
+("What is the DNS of Google?","8.8.8.8 and 8.8.4.4 for IPv4, and 2001:4860:4860::8888 and 2001:4860:4860::8844 for IPv6."),
+("Who is my DNS provider?","Run the test and read the network name. If it matches your internet provider, you are probably on its default. Otherwise a router, VPN or browser setting chose another service."),
+("Why does the test show a different address from my settings?","The setting is where your device sends questions. The test shows the address your resolver uses when it asks other servers, and large resolvers use many of those."),
+("Can a website read my DNS settings?","No. A page cannot read your network settings. It can only learn which resolver asked for a name, by watching the lookup arrive at a server it can see, which is how this test works."),
+("Does a VPN change my DNS server?","It normally sends lookups to a resolver reached through the tunnel. Run the test with the VPN off and on to see whether the network name changes."),
+("How can I tell whether I am using a DNS server I did not choose?","Compare the network name from the test with what you set. A company you do not recognise on every device is a reason to check the router's DNS fields."),
+("Will changing my DNS server make my internet faster?","It does not raise download speed. It can shorten the wait before a new site starts to load if your current resolver is slow."),
+],
+)
