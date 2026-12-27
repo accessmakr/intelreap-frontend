@@ -87,3 +87,7 @@ These were approved as ledger items after the owner questioned how much the VPN 
 - Route diagram (`d3-diagrams.js`): 3-over-2 layout below 640 px, shorter names below 380 px. Label collisions were measured at widths 320 to 1024 (0 from 360 up). Re-measure after any change; the ASN Number row shows the number only.
 - Chrome GPU names arrive as `ANGLE (Vendor, Model, Backend)`; `normalizeGPURenderer` takes the model from the second part (tested on 14 strings).
 - Sitemap bot commits land on `main` after each push: always fetch and merge `main` before pushing.
+
+
+## Public copy rule (owner, 2026-12-27)
+Visible page text is for visitors: what the page and its tool do, what they send and what they cannot do. Never put research or working notes on a page (what was read, fetched, tested or unsourced, competitor reads, first-person judgement, tooling detail). Those go in docs/. The Logic and Methodology blocks follow the same rule. Keep on-page notices to one line. `python3 scripts/content/verify_copy.py` must report 0 before every push (verify.py also checks it).
