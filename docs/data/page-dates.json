@@ -18,12 +18,12 @@
   },
   "guides/gpu-troubleshooting-guide.html": {
    "kind": "article",
-   "modified": "2026-12-27",
+   "modified": "2026-12-16",
    "published": "2026-06-25"
   },
   "guides/how-to-enable-webgl.html": {
    "kind": "article",
-   "modified": "2026-12-27",
+   "modified": "2026-11-21",
    "published": "2026-06-26"
   },
   "guides/how-to-find-ip-address-of-any-device.html": {
@@ -147,7 +147,7 @@
   },
   "learn/is-300-mbps-fast.html": {
    "kind": "article",
-   "modified": "2026-12-27",
+   "modified": "2026-12-25",
    "published": "2026-12-24"
   },
   "learn/webrtc-leak-test-and-shield.html": {

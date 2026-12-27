@@ -94,3 +94,6 @@ Visible page text is for visitors: what the page and its tool do, what they send
 
 ## Inline link rule (2026-12-27)
 Every article links to 5 different pages from its body text, one link per paragraph. FAQ, buttons, panel blocks and related cards do not count. `python3 scripts/content/verify_links.py` must report 0 before every push. Four pages have no further natural link and are listed in its ALLOW table: printer IP (3), 300 Mbps (4), GPU troubleshooting (4), What is a GPU (4). Add links there when a suitable new page is built.
+
+## Date rule (owner, 2026-12-27)
+Adding links, a pointer sentence, wording fixes or removing notes never moves a page date. Only a real content rewrite or new page does.
