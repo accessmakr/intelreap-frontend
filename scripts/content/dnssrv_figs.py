@@ -13,7 +13,7 @@ C3=[['Wireless LAN adapter Wi-Fi:','the adapter in use'],['IPv4 Address . . : 19
 F3NOTE='Example output, shortened. Your addresses will differ.'
 L4='Which DNS setting wins for a lookup made in a browser: a secure DNS setting in the browser, then a VPN or private DNS setting on the device, then a manual server on the device, then whatever the router hands out'
 C4=[['Browser secure DNS','if it is on'],['VPN or Private DNS','if active'],['Manual DNS on the device','if set'],['What the router hands out','the default']]
-F4NOTE=['My general guide, not a rule for every system.','The test shows what really answered.']
+F4NOTE=['A general guide, not a rule for every system.','The test shows what really answered.']
 def row_w(C,label,note,acc):
     s=DEFS
     for i,c in enumerate(C):

@@ -97,7 +97,7 @@ def flow_wide():
     s+=rb(40,160,260,60,['First lookup about 100 ms','slower than the second?'],acc=True)+ln(300,190,360,190)+tx(330,182,'no',11)+rb(360,160,270,60,['Resolver is fine. Check Wi-Fi, your','ISP, your VPN and the browser','Secure DNS setting'])
     s+=ln(170,220,170,250)+tx(184,240,'yes',11,'start')+rb(40,250,260,52,['Run the browser check','on public resolvers'])+ln(170,302,170,326)
     s+=rb(40,326,260,60,['Is one clearly faster','than your resolver?'],acc=True)+ln(300,356,360,356)+tx(330,348,'yes',11)+rb(360,334,270,44,['Switch to it, then retest'])
-    s+=ln(170,386,170,410)+tx(184,402,'no',11,'start')+rb(40,410,260,52,['Keep your resolver; check','router, ISP and VPN'])+tx(480,444,'Thresholds are this page\'s rule of thumb.',11,'middle',0.7)
+    s+=ln(170,386,170,410)+tx(184,402,'no',11,'start')+rb(40,410,260,52,['Keep your resolver; check','router, ISP and VPN'])+tx(480,444,'Thresholds are a rule of thumb.',11,'middle',0.7)
     return mk('640 474',s,'Decision flow: time your own resolver, compare with public ones, switch only if one is clearly faster')
 def flow_tall():
     s=DEFS+rb(12,8,196,40,['Pages feel slow'])+ln(110,48,110,68)
@@ -105,7 +105,7 @@ def flow_tall():
     s+=rb(12,156,196,60,['First lookup about 100 ms','slower than the second?'],acc=True,sz=12)+ln(208,186,236,186)+tx(222,178,'no',11)+rb(236,152,114,92,['Resolver is','fine. Check','Wi-Fi, ISP, VPN','and browser','Secure DNS'],sz=11.5)
     s+=ln(110,216,110,244)+tx(122,236,'yes',11,'start')+rb(12,244,196,52,['Run the browser check','on public resolvers'],sz=12)+ln(110,296,110,320)
     s+=rb(12,320,196,60,['Is one clearly faster','than your resolver?'],acc=True,sz=12)+ln(208,350,236,350)+tx(222,342,'yes',11)+rb(236,326,114,48,['Switch to it,','then retest'],sz=11.5)
-    s+=ln(110,380,110,406)+tx(122,400,'no',11,'start')+rb(12,406,196,52,['Keep your resolver;','check router, ISP, VPN'],sz=12)+mt(180,480,['Thresholds are this page\'s rule of thumb.'],11.5,'middle',0.7)
+    s+=ln(110,380,110,406)+tx(122,400,'no',11,'start')+rb(12,406,196,52,['Keep your resolver;','check router, ISP, VPN'],sz=12)+mt(180,480,['Thresholds are a rule of thumb.'],11.5,'middle',0.7)
     return mk('360 494',s,'Decision flow: time your own resolver, compare with public ones, switch only if one is clearly faster',True)
 WIDE=[seq_wide(),time_wide(),causes_wide(),where_wide(),flow_wide()]
 TALL=[seq_tall(),time_tall(),causes_tall(),where_tall(),flow_tall()]
