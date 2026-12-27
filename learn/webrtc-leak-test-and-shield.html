@@ -494,11 +494,11 @@
 <h2 id="steps"><span class="section-num">05</span> Steps by Browser</h2>
 <h3>Firefox</h3><ol><li>Type <code class="ir-code">about:config</code> in the address bar and accept the warning.</li><li>Search for <code class="ir-code">media.peerconnection.enabled</code>.</li><li>Double-click it to set it to <code class="ir-code">false</code>.</li></ol><p>That switches WebRTC off, so sites that use it for calls will stop working. For a milder change, set <code class="ir-code">media.peerconnection.ice.default_address_only</code> to <code class="ir-code">true</code> instead, then run the test again.</p><h3>Brave</h3><ol><li>Open the menu and choose Settings, then Privacy and security.</li><li>Find WebRTC IP handling policy and pick an option.</li></ol><p>Brave's help centre says most people do not need to change it. Use Default Public Interface Only on a system VPN, and Disable Non-Proxied UDP only with an extension VPN or proxy, accepting that calls may stop working.</p><h3>Chrome and Edge</h3><p>Chrome's Settings page has no WebRTC switch listed in its documentation. Extensions can set the policy through the privacy API, and the WebRTC Leak Prevent extension documents the options it offers. Administrators can set a policy on managed browsers; Microsoft documents the Edge version. Without those, the practical fix on these browsers is a VPN that routes the browser's traffic through the tunnel.</p><h3>Safari</h3><p>Safari has no listed WebRTC setting. Without camera or microphone access it exposes only server reflexive and relay addresses.</p>
 <h2 id="vpn"><span class="section-num">06</span> VPN-Level Causes and Fixes</h2>
-<p>If a leak shows with a VPN app, check whether it offers split tunneling, because RFC 8828 names a split-tunnel VPN as a case that reveals the ISP address. Route the browser through the VPN and run the test again. If you use a VPN extension, expect the proxy case, and either set the browser option above or use a system VPN app. After any change, run the test again with the VPN on.</p>
+<p>If a leak shows with a VPN app, check whether it offers <a href="/learn/what-is-a-vpn-concentrator">split tunneling</a>, because RFC 8828 names a split-tunnel VPN as a case that reveals the ISP address. Route the browser through the VPN and run the test again. If you use a VPN extension, expect the proxy case, and either set the browser option above or use a system VPN app. After any change, run the test again with the VPN on.</p>
 <h2 id="enable"><span class="section-num">07</span> How to Turn WebRTC Back On</h2>
 <p>If calls stopped working after you changed a setting, undo it. In Firefox set <code class="ir-code">media.peerconnection.enabled</code> back to <code class="ir-code">true</code>. In Brave choose Default for the WebRTC IP handling policy. In Chrome, disable or remove the extension that set the policy, or ask your administrator to change a managed policy. Chrome, Edge, Firefox, Brave and Safari all include WebRTC, so nothing needs installing.</p>
 <h2 id="limits"><span class="section-num">08</span> What the Test Cannot Tell You</h2>
-<p>This test looks only at WebRTC, from one browser, at one moment. It does not test for DNS leaks, and it cannot compare an address of the other family, so a VPN that does not handle IPv6 needs a separate check. A clean result also leaves other ways to recognise you, such as a browser fingerprint, which <a href="/learn/what-is-device-fingerprinting">device fingerprinting</a> explains. For the wider checklist, see <a href="/learn/how-to-protect-your-privacy-online">how to protect your privacy online</a>.</p>
+<p>This test looks only at WebRTC, from one browser, at one moment. It does not test for DNS leaks, and it cannot compare an address of the other family, so a VPN that does not handle IPv6 needs a separate check. A clean result also leaves other ways to recognise you, such as a browser fingerprint, which <a href="/learn/what-is-device-fingerprinting">device fingerprinting</a> explains.</p><p>For the wider checklist, see <a href="/learn/how-to-protect-your-privacy-online">how to protect your privacy online</a>.</p>
 <!-- FAQ -->
     <section aria-labelledby="faq-heading-main">
       <div class="ir-faq-outer">
@@ -530,8 +530,8 @@
     <section aria-labelledby="contact-heading">
       <div class="ir-contact-outer">
         <div class="ir-contact-header">
-          <h2 class="ir-contact-title" id="contact-heading">Can't Find the IP Address You Need?</h2>
-          <p class="ir-contact-sub">Describe your device and situation — we will point you to the right method. We respond within two business days.</p>
+          <h2 class="ir-contact-title" id="contact-heading">Still Have a Question?</h2>
+          <p class="ir-contact-sub">Tell us what you are trying to do — we will point you to the right method. We respond within two business days.</p>
         </div>
         <div class="ir-form-wrap">
           <form name="Request And Contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleContactForm(event)" aria-label="Contact and request form">
@@ -540,7 +540,7 @@
               <p class="form-hidden" aria-hidden="true"><label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
               <div class="form-group"><label for="cf-name" data-i18n="contact.name_label">Name</label><input type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name" data-i18n-placeholder="contact.name_placeholder"></div>
               <div class="form-group"><label for="cf-email" data-i18n="contact.email_label">Email</label><input type="email" id="cf-email" name="email" placeholder="Enter your email address" required autocomplete="email" data-i18n-placeholder="contact.email_placeholder"></div>
-              <div class="form-group"><label for="cf-message">Describe your device and situation</label><textarea id="cf-message" name="message" placeholder="What device are you trying to find the IP of? What have you already tried?" required></textarea></div>
+              <div class="form-group"><label for="cf-message">What are you trying to do?</label><textarea id="cf-message" name="message" placeholder="What are you trying to do, and what have you already tried?" required></textarea></div>
               <button type="submit" class="form-submit" data-i18n="contact.submit">Send Message</button>
             </div>
           </form>
