@@ -1,5 +1,5 @@
 """Verify generated pages: structure, JSON-LD, anchors, links, picker tool, emulated phone render. Usage: verify.py slug [slug...]"""
-import re,json,os,sys,subprocess,time
+import verify_copy, re,json,os,sys,subprocess,time
 from html.parser import HTMLParser
 from playwright.sync_api import sync_playwright
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
@@ -29,6 +29,7 @@ def static(slug):
     toc=re.findall(r'<a href="#([^"]+)"',h); r.append(('TOC anchors resolve',all(t in v.ids for t in toc)))
     links=set(re.findall(r'href="(/[^"#]*)"',h)); miss=[l for l in links if not(os.path.exists(f'{ROOT}{l}.html') or os.path.exists(f'{ROOT}{l}/index.html') or l=='/' or os.path.exists(f'{ROOT}{l}'))]
     r.append(('internal links resolve '+str(miss),not miss)); r.append(('4+ diagrams',h.count('<figure class="ir-fig">')>=4)); r.append(('>=8 FAQ',h.count('ndic-faq-item"')>=8))
+    r.append(('no internal notes in public copy',not verify_copy.check(f'{ROOT}/{pdir(slug)}/{slug}.html')))
     r.append(('no stale old-guide text',pdir(slug)=='guides' or not any(w in h for w in ['Minecraft','HP printer'])))
     fq=re.search(r'class="ir-faq-sub">(\w+) questions',h); words_={'Nine':9,'Ten':10,'Eleven':11,'Twelve':12,'Thirteen':13,'Fourteen':14,'Fifteen':15,'Sixteen':16,'Seventeen':17,'Eighteen':18}; r.append(('FAQ sub-line count matches',(not fq) or words_.get(fq.group(1),-1)==h.count('ndic-faq-item"') or fq.group(1).isdigit() and int(fq.group(1))==h.count('ndic-faq-item"')))
     lg=h.find('<div class="ir-logic-grid">'); fq=h.find('<section aria-labelledby="faq-heading-main">'); r.append(('FAQ sits before Logic/Sources',fq>0 and (lg<0 or fq<lg)))
