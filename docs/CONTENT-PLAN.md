@@ -179,3 +179,4 @@ Known data caveats: the same phrase shows different KD in different rows (for ex
 - 2026-12-27 Inline links raised across short articles, shared paragraphs split, contact form wording made general on all article pages and the template. GPU troubleshooting, WebGL and 300 Mbps gained a sentence (dates moved). Added verify_links.py.
 - New article D6 built (queue item 15): `/learn/reverse-dns-lookup`. Reverse IP page links to it (no date moved).
 - New article P5 built (queue item 16): `/learn/does-ip-address-change`.
+- New article P8 built (queue item 17): `/learn/change-ip-address-of-device`.

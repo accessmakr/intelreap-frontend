@@ -345,6 +345,7 @@ Built already: What is an IP address, Printer IP, Router IP, Slow DNS. Keyword c
 - **Tool:** Subnet and static-IP planner (T2)
 - **Diagrams (purpose of each):** Teaches: the router pool vs the safe range for a fixed address
 - **Notes:** Includes the "Spectrum internal address" query.
+- **Status:** BUILT 2026-12 (queue item 17) as `/learn/change-ip-address-of-device` from `specs/chg_ip.py`, `chgip_figs.py`, `chgip_tool.py`. Tap-only planner; 18 browser tests pass; 4 diagrams viewed, 11 FAQs. Android steps rest on TP-Link's page; iPhone and Mac lease-renewal labels are general. Not tested on real devices.
 
 ### S3 What Is a Latency Test?
 - **URL:** `/learn/what-is-a-latency-test`
