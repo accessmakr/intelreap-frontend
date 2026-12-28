@@ -115,6 +115,11 @@
     "file": "learn/can-you-have-two-isps-in-one-house.html"
   },
   {
+    "url": "https://intelreap.com/learn/change-ip-address-of-device",
+    "lastmod": "2026-12-28",
+    "file": "learn/change-ip-address-of-device.html"
+  },
+  {
     "url": "https://intelreap.com/learn/does-a-vpn-change-your-mac-address",
     "lastmod": "2026-11-23",
     "file": "learn/does-a-vpn-change-your-mac-address.html"
@@ -223,10 +228,5 @@
     "url": "https://intelreap.com/terms-of-use",
     "lastmod": "2026-11-12",
     "file": "terms-of-use.html"
-  },
-  {
-    "url": "https://intelreap.com/learn/change-ip-address-of-device",
-    "lastmod": "2026-12-28",
-    "file": "learn/change-ip-address-of-device.html"
   }
 ]
