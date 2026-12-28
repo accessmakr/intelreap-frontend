@@ -22,7 +22,8 @@
   "learn/is-300-mbps-fast.html": "Is 300 Mbps Fast? What Each Speed Gets You",
   "learn/what-is-my-dns-server.html": "What Is My DNS Server? How to Find and Test It",
   "learn/reverse-dns-lookup.html": "Reverse DNS Lookup: Check and Fix PTR Records",
-  "learn/does-ip-address-change.html": "Does Your IP Address Change? Check Yours Over Time"
+  "learn/does-ip-address-change.html": "Does Your IP Address Change? Check Yours Over Time",
+  "learn/change-ip-address-of-device.html": "How to Change the IP Address of One Device"
  },
  "related": {
   "learn/what-is-an-ip-address.html": [
@@ -75,8 +76,8 @@
     "why": "Check which DNS servers the router hands out"
    },
    {
-    "to": "learn/can-you-have-two-isps-in-one-house.html",
-    "why": "What changes with a second provider or router"
+    "to": "learn/change-ip-address-of-device.html",
+    "why": "Give one device a fixed address"
    }
   ],
   "learn/find-printer-ip-address.html": [
@@ -375,6 +376,24 @@
    {
     "to": "learn/reverse-dns-lookup.html",
     "why": "See the name behind your address"
+   },
+   {
+    "to": "learn/change-ip-address-of-device.html",
+    "why": "Change or fix one device’s address"
+   }
+  ],
+  "learn/change-ip-address-of-device.html": [
+   {
+    "to": "learn/find-router-ip-address.html",
+    "why": "Open the router to reserve an address"
+   },
+   {
+    "to": "learn/does-ip-address-change.html",
+    "why": "What makes the public address change"
+   },
+   {
+    "to": "learn/find-printer-ip-address.html",
+    "why": "Keep a printer on one address"
    }
   ]
  }

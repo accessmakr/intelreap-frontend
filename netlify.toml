@@ -325,6 +325,12 @@
   force = true
 
 [[redirects]]
+  from = "/learn/change-ip-address-of-device.html"
+  to = "/learn/change-ip-address-of-device"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/learn/does-ip-address-change.html"
   to = "/learn/does-ip-address-change"
   status = 301

@@ -1,0 +1,32 @@
+"""Manual IP planner. Tap choices only; runs in the browser and sends nothing."""
+def chips(group,items):
+    return '<div class="ir-cg-row" role="group" aria-label="'+group+'">'+''.join(f'<button type="button" class="ir-cg-btn" data-{g}="{v}" aria-pressed="false">{l}</button>' for g,v,l in items)+'</div>'
+tool_html=('''<div class="ir-tool" id="ir-tool"><style>.ir-cg-btn{font:inherit;min-height:44px;padding:.55rem .8rem;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;cursor:pointer}.ir-cg-btn[aria-pressed="true"]{border-color:var(--color-accent-primary,#0ea5e9);background:color-mix(in srgb,var(--color-accent-primary,#0ea5e9) 18%,transparent);font-weight:700}.ir-cg-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem}.ir-cg-h{display:block;margin-top:.9rem;font-size:.78rem;opacity:.7}.ir-cg-in{font:inherit;min-height:44px;width:11rem;max-width:100%;padding:0 .7rem;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit}.ir-cg-card{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;padding:.8rem 1rem;margin-top:.9rem}.ir-cg-card dt{font-size:.72rem;opacity:.65;margin-top:.5rem}.ir-cg-card dd{margin:0;font-weight:700}.ir-cg-code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0}</style>
+<div class="ir-tool-head"><span class="ir-tool-eyebrow">Manual IP planner</span></div>
+<span class="ir-cg-h">Your router’s address</span>'''+chips('Router address',[('r',v,v) for v in ('192.168.0.1','192.168.1.1','192.168.100.1','10.0.0.1')])+
+'''<div class="ir-cg-row"><input class="ir-cg-in" id="ir-cg-in" aria-label="Other router address" placeholder="Other address" inputmode="decimal" autocomplete="off"></div>
+<span class="ir-cg-h">End the new address with</span>'''+chips('Last number',[('n',v,'.'+v) for v in ('200','210','220','230','240')])+
+'''<span class="ir-cg-h">Device</span>'''+chips('Device',[('d',k,l) for k,l in (('windows','Windows'),('mac','Mac'),('ios','iPhone or iPad'),('android','Android'),('other','Printer or camera'))])+
+'''<div id="ir-cg-out" role="status" aria-live="polite"></div></div>''')
+tool_js=r'''<script>(function(){var o=document.getElementById('ir-cg-out'),inp=document.getElementById('ir-cg-in');if(!o||!inp)return;
+var S={r:'192.168.1.1',n:'220',d:'windows'},u=navigator.userAgent||'';
+S.d=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':/Macintosh/.test(u)?'mac':'windows';
+var STEPS={windows:['Open Settings, then Network & internet, then Wi-Fi or Ethernet.','Open the connected network and choose Edit next to IP assignment.','Choose Manual, turn on IPv4, enter the values and save.'],
+mac:['Open System Settings, then Network.','Select the connection, then Details, then TCP/IP.','Set Configure IPv4 to Manually, enter the values, then add the DNS server under DNS.'],
+ios:['Open Settings, then Wi-Fi, and tap the \u24d8 beside the network.','Tap Configure IP, choose Manual and enter the values.','Tap Configure DNS, choose Manual, add the DNS server and save.'],
+android:['Open Wi-Fi settings and open your network’s edit screen.','Open Advanced options and set IP settings to Static.','Enter the values and save. Names differ between phone makers.'],
+other:['Open the network settings on the device or its web page.','Choose Manual or Static for IPv4.','Enter the values and save, then update anything that used the old address.']};
+function parse(s){var m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s);if(!m)return null;var a=m.slice(1).map(Number);if(a.some(function(x){return x>255}))return null;var p=a[0]===10||(a[0]===172&&a[1]>15&&a[1]<32)||(a[0]===192&&a[1]===168);return p&&a[3]>0&&a[3]<255?a:null}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function cmd(box,label,text){box.appendChild(el('span','ir-cg-h',label));box.appendChild(el('code','ir-cg-code',text));var b=el('button','ir-cg-btn','Copy');b.type='button';b.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){b.textContent='Copied'},function(){b.textContent='Press and hold to copy'});else b.textContent='Press and hold to copy'});box.appendChild(b)}
+function draw(){[].forEach.call(document.querySelectorAll('.ir-cg-btn[data-r],.ir-cg-btn[data-n],.ir-cg-btn[data-d]'),function(b){var k=b.hasAttribute('data-r')?'r':b.hasAttribute('data-n')?'n':'d';b.setAttribute('aria-pressed',String(b.getAttribute('data-'+k)===S[k]))});
+o.textContent='';var a=parse(S.r);if(!a){o.appendChild(el('p','ir-tool-note','Enter your router’s private address, such as 192.168.1.1.'));return}
+if(a[3]===Number(S.n)){o.appendChild(el('p','ir-tool-note','That ending is the router’s own. Choose another.'));return}
+var ip=a[0]+'.'+a[1]+'.'+a[2]+'.'+S.n,c=el('div','ir-cg-card'),dl=el('dl');
+[['IP address',ip],[S.d==='android'?'Network prefix length':'Subnet mask',S.d==='android'?'24':'255.255.255.0'],[S.d==='mac'||S.d==='ios'?'Router':'Gateway',S.r],['DNS server',S.r]].forEach(function(x){dl.appendChild(el('dt','',x[0]));dl.appendChild(el('dd','',x[1]))});c.appendChild(dl);
+var ol=el('ol','ir-steps');STEPS[S.d].forEach(function(t){ol.appendChild(el('li','',t))});c.appendChild(ol);
+if(S.d==='windows'){cmd(c,'Or in Command Prompt as administrator (change Wi-Fi to your connection’s name)','netsh interface ipv4 set address name="Wi-Fi" static '+ip+' 255.255.255.0 '+S.r+'\nnetsh interface ipv4 set dnsservers name="Wi-Fi" static '+S.r);cmd(c,'Undo','netsh interface ipv4 set address name="Wi-Fi" source=dhcp\nnetsh interface ipv4 set dnsservers name="Wi-Fi" source=dhcp')}
+else c.appendChild(el('p','ir-tool-note','To undo, set IP and DNS back to automatic.'));
+o.appendChild(c);o.appendChild(el('p','ir-tool-note','Before saving, check that '+ip+' is outside your router’s automatic range and not already in use. These values suit a network with mask 255.255.255.0.'))}
+document.getElementById('ir-tool').addEventListener('click',function(e){var b=e.target.closest('[data-r],[data-n],[data-d]');if(!b)return;['r','n','d'].forEach(function(k){if(b.hasAttribute('data-'+k))S[k]=b.getAttribute('data-'+k)});if(b.hasAttribute('data-r'))inp.value='';draw()});
+inp.addEventListener('input',function(){if(inp.value.trim()){S.r=inp.value.trim();draw()}});draw()})();</script>'''

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function(){try{var d=document.documentElement,s=localStorage.getItem('ndic_theme');
+    if(s!=='light'&&s!=='dark'){s=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+    d.setAttribute('data-theme',s)}catch(e){}})();
+  </script>
+  <script>(function(){try{var t=localStorage.getItem('ndic_theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})()</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>How to Change the IP Address of One Device — IntelReap</title>
+  <meta name="description" content="Change the IP address of one computer, phone or printer: tap to get safe values, follow the steps for your system and undo it if needed.">
+  <meta name="keywords" content="change ip address for one device, how to change ip address on home router, how to change the ip address of my device, set static ip windows 11, change local ip address, set static ip on iphone">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="author" content="IntelReap">
+  <link rel="canonical" href="https://intelreap.com/learn/change-ip-address-of-device">
+  <link rel="alternate" hreflang="en"        href="https://intelreap.com/learn/change-ip-address-of-device">
+  <link rel="alternate" hreflang="x-default" href="https://intelreap.com/learn/change-ip-address-of-device">
+  <meta property="og:type"         content="article">
+  <meta property="og:title"        content="How to Change the IP Address of One Device — IntelReap">
+  <meta property="og:description"  content="Change the IP address of one computer, phone or printer: tap to get safe values, follow the steps for your system and undo it if needed.">
+  <meta property="og:url"          content="https://intelreap.com/learn/change-ip-address-of-device">
+  <meta property="og:site_name"    content="IntelReap">
+  <meta property="og:image"        content="https://intelreap.com/assets/images/og/change-ip-address-of-device.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Card titled Change One Device’s IP Address from IntelReap">
+  <meta property="article:published_time" content="2026-12-28T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-28T00:00:00Z">
+<meta property="og:locale"       content="en_US">
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="How to Change the IP Address of One Device — IntelReap">
+  <meta name="twitter:description" content="Change the IP address of one computer, phone or printer: tap to get safe values, follow the steps for your system and undo it if needed.">
+  <meta name="twitter:image"       content="https://intelreap.com/assets/images/og/change-ip-address-of-device.png">
+  <meta name="twitter:site"        content="@intelreap">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#0ea5e9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IntelReap">
+  <link rel="apple-touch-icon" href="../assets/images/icons/apple-touch-icon.png">
+  <meta name="msapplication-TileColor" content="#0ea5e9">
+  <meta name="msapplication-TileImage" content="../assets/images/icons/mstile-150.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/icons/favicon-16.png">
+  <link rel="shortcut icon" href="../assets/images/icons/favicon.ico">
+  <link rel="sitemap" type="application/xml" href="../sitemap.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/ndic-design-system.css">
+  <link rel="stylesheet" href="../assets/css/ndic-animations.css">
+  <link rel="stylesheet" href="../assets/css/ndic-rtl.css">
+  <style>
+    #scroll-progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--color-accent,var(--color-accent-primary)),var(--color-accent-primary));z-index:9999;transition:width 0.1s linear;pointer-events:none;}
+    .ir-breadcrumb{max-width:760px;margin:0 auto;padding:1rem 1.5rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:0.375rem;font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.75rem;color:var(--color-text-tertiary,#475569);}
+    .ir-breadcrumb a{color:var(--color-accent,var(--color-accent-primary));text-decoration:none;}
+    .ir-breadcrumb a:hover{text-decoration:underline;}
+    .ir-breadcrumb-sep{opacity:0.4;}
+    .ir-breadcrumb-current{color:var(--color-text-secondary,#94a3b8);font-weight:500;}
+    .ir-article{max-width:760px;margin:0 auto;padding:0 1.5rem 4rem;}
+    .ir-article h2{font-family:var(--font-display,'Syne',sans-serif);font-size:1.1rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin:2.75rem 0 1rem;padding-bottom:0.6rem;border-bottom:1px solid var(--color-border,var(--color-border-primary));display:flex;align-items:center;gap:0.6rem;line-height:1.35;scroll-margin-top:5rem;}
+    .ir-article h3{font-family:var(--font-display,'Syne',sans-serif);font-size:0.975rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin:1.75rem 0 0.6rem;line-height:1.4;}
+    .ir-article p{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.9rem;line-height:1.85;color:var(--color-text-secondary,#94a3b8);margin-bottom:1rem;}
+    .ir-article ul,.ir-article ol{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.9rem;line-height:1.8;color:var(--color-text-secondary,#94a3b8);margin:0.5rem 0 1.25rem 1.25rem;}
+    .ir-article li{margin-bottom:0.4rem;padding-left:0.25rem;}
+    .ir-article li::marker{color:var(--color-accent,var(--color-accent-primary));}
+    .ir-article strong{font-weight:600;color:var(--color-text-primary,#e2e8f0);}
+    .ir-article em{font-style:italic;}
+    .ir-article a{color:var(--color-accent,var(--color-accent-primary));text-decoration:underline;text-underline-offset:2px;}
+    .ir-article a:hover{opacity:0.8;}
+    .ir-article code{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.8125rem;color:var(--color-accent,var(--color-accent-primary));background:color-mix(in srgb, var(--color-accent-primary) 8%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-primary) 15%, transparent);border-radius:4px;padding:0.1rem 0.4rem;white-space:nowrap;}
+    .section-num{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.65rem;color:var(--color-accent,var(--color-accent-primary));font-weight:500;background:color-mix(in srgb, var(--color-accent-primary) 10%, transparent);padding:0.15rem 0.4rem;border-radius:3px;flex-shrink:0;}
+    .ir-callout{background:color-mix(in srgb, var(--color-accent-primary) 5%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-primary) 15%, transparent);border-left:3px solid var(--color-accent,var(--color-accent-primary));border-radius:6px;padding:1.25rem 1.5rem;margin:1.5rem 0;}
+    .ir-callout p{margin-bottom:0;color:var(--color-text-primary,#e2e8f0)!important;font-weight:500;}
+    .ir-browser-block{background:var(--color-bg-hover);border:1px solid var(--color-border,var(--color-border-primary));border-radius:8px;padding:1.5rem 1.5rem 1rem;margin:1.5rem 0;}
+    .ir-browser-label{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.65rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent,var(--color-accent-primary));margin-bottom:1rem;display:block;}
+    .ir-browser-steps{list-style:none;margin:0;padding:0;}
+    .ir-browser-step{display:flex;gap:0.875rem;margin-bottom:0.875rem;align-items:flex-start;}
+    .ir-browser-step-num{flex-shrink:0;width:1.5rem;height:1.5rem;border-radius:50%;background:color-mix(in srgb, var(--color-accent-primary) 15%, transparent);color:var(--color-accent,var(--color-accent-primary));font-family:var(--font-mono,'JetBrains Mono',monospace);font-weight:700;font-size:0.7rem;display:flex;align-items:center;justify-content:center;margin-top:0.1rem;}
+    .ir-browser-step-text{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.9rem;line-height:1.75;color:var(--color-text-secondary,#94a3b8);}
+    .ir-table-wrap{width:100%;overflow-x:auto;margin:1.25rem 0 2rem;border-radius:6px;border:1px solid var(--color-border,var(--color-border-primary));-webkit-overflow-scrolling:touch;}
+    .ir-table{width:100%;min-width:500px;border-collapse:collapse;font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.875rem;}
+    .ir-table caption{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.75rem;color:var(--color-text-tertiary,#475569);text-align:left;padding:0.5rem 1rem 0;caption-side:top;}
+    .ir-table th{background:var(--color-bg-hover);color:var(--color-text-primary,#e2e8f0);font-family:var(--font-display,'Syne',sans-serif);font-weight:600;font-size:0.8rem;padding:0.75rem 1rem;text-align:left;border-bottom:1px solid var(--color-border,var(--color-border-primary));white-space:nowrap;}
+    .ir-table td{padding:0.75rem 1rem;color:var(--color-text-secondary,#94a3b8);border-bottom:1px solid var(--color-border,var(--color-border-primary));vertical-align:middle;line-height:1.55;}
+    .ir-table tr:last-child td{border-bottom:none;}
+    .ir-check{color:var(--color-success);font-weight:600;}
+    .ir-cross{color:var(--color-danger);}
+    .ir-neutral{color:var(--color-text-tertiary,#475569);}
+    .ir-cta-block{background:color-mix(in srgb, var(--color-accent-primary) 5%, transparent);border:1px solid color-mix(in srgb, var(--color-accent-primary) 15%, transparent);border-radius:8px;padding:1.875rem 1.75rem;margin:2.5rem 0;text-align:center;}
+    .ir-cta-eyebrow{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent,var(--color-accent-primary));margin-bottom:0.625rem;display:block;}
+    .ir-cta-block h3{font-family:var(--font-display,'Syne',sans-serif);font-size:1.1rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin:0 0 0.5rem;line-height:1.3;}
+    .ir-cta-block>p{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.875rem;line-height:1.7;color:var(--color-text-secondary,#94a3b8);margin:0 0 1.375rem;max-width:520px;margin-left:auto;margin-right:auto;}
+    .ir-logic-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0;}
+    @media(max-width:560px){.ir-logic-grid{grid-template-columns:1fr;}}
+    .ir-logic-card{background:var(--color-bg-hover);border:1px solid var(--color-border,var(--color-border-primary));border-radius:6px;padding:1.25rem 1.5rem;}
+    .ir-logic-eyebrow{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent,var(--color-accent-primary));margin-bottom:0.5rem;display:block;}
+    .ir-logic-card p{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.875rem;line-height:1.75;color:var(--color-text-secondary,#94a3b8);margin:0;}
+    .ir-share-wrap{margin:2.5rem 0;padding:1.5rem;background:var(--color-bg-hover);border-radius:8px;border:1px solid var(--color-border,var(--color-border-primary));}
+    .ir-share-label{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-text-tertiary,#475569);margin-bottom:0.875rem;display:block;}
+    .ir-share-pills{display:flex;flex-wrap:wrap;gap:0.5rem;}
+    .ir-share-pill{display:inline-flex;align-items:center;padding:0.375rem 0.875rem;border-radius:9999px;font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.8rem;font-weight:500;background:var(--color-bg-hover);border:1px solid var(--color-border,var(--color-border-primary));color:var(--color-text-secondary,#94a3b8);cursor:pointer;text-decoration:none;transition:border-color 0.15s,color 0.15s;white-space:nowrap;}
+    .ir-share-pill:hover{border-color:var(--color-accent,var(--color-accent-primary));color:var(--color-accent,var(--color-accent-primary));text-decoration:none;}
+    .ir-faq-outer{max-width:760px;margin:0 auto;padding:0 1.5rem 1rem;}
+    .ir-faq-heading{font-family:var(--font-display,'Syne',sans-serif);font-size:1.1rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin:0 0 0.375rem;padding-bottom:0.6rem;border-bottom:1px solid var(--color-border,var(--color-border-primary));}
+    .ir-faq-sub{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.875rem;color:var(--color-text-secondary,#94a3b8);margin:0.5rem 0 1.5rem;line-height:1.65;}
+    .ir-contact-outer{max-width:760px;margin:2.5rem auto 0;padding:0 1.5rem 4rem;}
+    .ir-contact-header{text-align:center;margin-bottom:1.75rem;}
+    .ir-contact-title{font-family:var(--font-display,'Syne',sans-serif);font-size:1.1rem;font-weight:600;color:var(--color-text-primary,#e2e8f0);margin-bottom:0.375rem;}
+    .ir-contact-sub{font-family:var(--font-body,'Be Vietnam Pro',sans-serif);font-size:0.8rem;color:var(--color-text-tertiary,#475569);line-height:1.6;}
+    .ir-form-wrap{max-width:400px;margin:0 auto;}
+    .ir-form-card{background:var(--color-bg-secondary);border:1px solid var(--color-border-primary);border-radius:12px;padding:2rem;}
+    .form-group{margin-bottom:1rem;}
+    .form-group label{display:block;font-size:0.75rem;font-weight:500;color:var(--color-text-secondary,#94a3b8);margin-bottom:0.35rem;letter-spacing:0.03em;}
+    .form-group input,.form-group textarea{width:100%;background:var(--color-bg-hover);border:1px solid var(--color-border-primary);border-radius:6px;padding:0.65rem 0.9rem;font-size:0.875rem;color:var(--color-text-primary,#e2e8f0);font-family:var(--font-body,'Be Vietnam Pro',sans-serif);transition:border-color 0.2s;box-sizing:border-box;}
+    .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--color-accent,var(--color-accent-primary));}
+    .form-group textarea{resize:vertical;min-height:100px;}
+    .form-hidden{display:none;}
+    .form-submit{width:100%;background:var(--color-accent,var(--color-accent-primary));color: var(--color-text-inverse);border:none;border-radius:6px;padding:0.75rem 1.5rem;font-size:0.875rem;font-weight:600;cursor:pointer;font-family:var(--font-display,'Syne',sans-serif);letter-spacing:0.03em;transition:opacity 0.2s;margin-top:0.5rem;}
+    .form-submit:hover{opacity:0.9;}
+    #dynamic-internal-links{margin:3rem 0;border-top:1px solid var(--color-border,var(--color-border-primary));padding-top:2rem;}
+
+    /* ── ENTERPRISE CTA BUTTONS — !important overrides design system cascade ── */
+    .ir-btn-row{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;}
+    .ir-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.8125rem 1.75rem;background:var(--color-accent-primary) !important;color: var(--color-text-inverse) !important;border:2px solid var(--color-accent-primary) !important;border-radius:6px;font-family:var(--font-display,'Syne',sans-serif);font-size:0.8125rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none !important;cursor:pointer;transition:background 0.15s,transform 0.1s;white-space:nowrap;min-width:180px;}
+    .ir-btn-primary:hover{background:color-mix(in srgb, var(--color-accent-primary) 82%, var(--color-text-primary)) !important;border-color:color-mix(in srgb, var(--color-accent-primary) 82%, var(--color-text-primary)) !important;transform:translateY(-1px);}
+    .ir-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.8125rem 1.75rem;background: var(--color-bg-elevated) !important;color: var(--color-text-primary) !important;border:2px solid var(--color-border-secondary) !important;border-radius:6px;font-family:var(--font-display,'Syne',sans-serif);font-size:0.8125rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none !important;cursor:pointer;transition:background 0.15s,transform 0.1s;white-space:nowrap;min-width:180px;}
+    .ir-btn-secondary:hover{background: var(--color-bg-secondary) !important;border-color:var(--color-accent-primary) !important;transform:translateY(-1px);}
+
+    @media(max-width:640px){.ir-article h2{font-size:1rem;margin-top:2rem;}.ir-article h3{font-size:0.9375rem;}.ir-article p,.ir-article li{font-size:0.875rem;}.ir-cta-block{padding:1.5rem 1.25rem;}.ir-form-card{padding:1.5rem 1.125rem;}.ir-browser-block{padding:1.25rem 1rem 0.75rem;}.ir-faq-outer,.ir-contact-outer,.ir-article{padding-left:1rem;padding-right:1rem;}.ir-btn-primary,.ir-btn-secondary{min-width:0;width:100%;}}
+  </style>
+
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://intelreap.com/learn/change-ip-address-of-device#webpage",
+      "url": "https://intelreap.com/learn/change-ip-address-of-device",
+      "name": "How to Change the IP Address of One Device — IntelReap",
+      "description": "Change the IP address of one computer, phone or printer: tap to get safe values, follow the steps for your system and undo it if needed.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://intelreap.com/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://intelreap.com/assets/images/og/change-ip-address-of-device.png"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "breadcrumb": {
+        "@id": "https://intelreap.com/learn/change-ip-address-of-device#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://intelreap.com/learn/change-ip-address-of-device#article"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://intelreap.com/learn/change-ip-address-of-device#article",
+      "headline": "How to Change the IP Address of One Device: Windows, Mac, Phone and Printer",
+      "description": "Change the IP address of one computer, phone or printer: tap to get safe values, follow the steps for your system and undo it if needed.",
+      "url": "https://intelreap.com/learn/change-ip-address-of-device",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://intelreap.com/assets/images/og/change-ip-address-of-device.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://intelreap.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://intelreap.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://intelreap.com/learn/change-ip-address-of-device"
+      },
+      "inLanguage": "en-US",
+      "keywords": "change ip address for one device, how to change ip address on home router, how to change the ip address of my device, set static ip windows 11, change local ip address, set static ip on iphone",
+      "articleSection": "Network Guides",
+      "wordCount": 1108,
+      "isAccessibleForFree": true,
+      "about": {
+        "@type": "Thing",
+        "name": "Local IP address configuration"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Microsoft Support: essential network settings in Windows",
+          "url": "https://support.microsoft.com/en-us/windows/f21a9bbc-c582-55cd-35e0-73431160a1b9"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Apple Support: use DHCP or a manual IP address on Mac",
+          "url": "https://support.apple.com/guide/mac-help/mchlp2718/mac"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "TP-Link Support: set an IP address manually on wireless devices",
+          "url": "https://www.tp-link.com/us/support/faq/287/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Microsoft Learn: ipconfig",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Microsoft Learn: netsh interface",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://intelreap.com/#organization",
+      "name": "IntelReap",
+      "url": "https://intelreap.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://intelreap.com/assets/images/icons/icon-512.png"
+      },
+      "sameAs": [
+        "https://twitter.com/intelreap"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://intelreap.com/#website",
+      "name": "IntelReap",
+      "url": "https://intelreap.com",
+      "publisher": {
+        "@id": "https://intelreap.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "IntelReap",
+          "item": "https://intelreap.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Learn",
+          "item": "https://intelreap.com/learn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Change a Device IP Address",
+          "item": "https://intelreap.com/learn/change-ip-address-of-device"
+        }
+      ],
+      "@id": "https://intelreap.com/learn/change-ip-address-of-device#breadcrumb"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I change the IP address for one device?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reserve a new address for it on the router, or set the device to Manual and enter an unused address with the mask, gateway and DNS server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change a device’s IP address from my router?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually yes. Look for address reservation or static lease in the DHCP settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does changing it affect my other devices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, unless you pick an address another device already uses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will this change my public IP address?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It changes only the address inside your home network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What address should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One that starts the same as your router’s and sits outside its automatic range."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What subnet mask should I enter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The same as your other devices use, often 255.255.255.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my internet stop after I set a static IP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The gateway or DNS server is probably wrong, or the address clashes. Switch back to automatic and check."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I go back to automatic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Automatic or DHCP for both the IP settings and DNS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a static IP on my device the same as a static IP from my provider?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A provider’s static IP is a public address. This one is local."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I set a static IP on an iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Settings, Wi-Fi, the info button beside the network, then Configure IP and choose Manual."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should a laptop have a manual address?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A router reservation is better for a laptop, because it stays automatic on other networks."
+          }
+        }
+      ],
+      "@id": "https://intelreap.com/learn/change-ip-address-of-device#faq",
+      "url": "https://intelreap.com/learn/change-ip-address-of-device",
+      "isPartOf": {
+        "@id": "https://intelreap.com/learn/change-ip-address-of-device#article"
+      }
+    }
+  ]
+}</script>
+<style>
+.ir-toc{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;padding:1rem 1.25rem;margin:0 0 2rem}.ir-toc-label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:.5rem}.ir-toc ol{margin:0;padding-left:1.25rem;columns:2;column-gap:2rem}.ir-toc li{margin:.2rem 0}@media(max-width:600px){.ir-toc ol{columns:1}}
+.ir-fig{margin:1.75rem 0}.ir-fig svg{width:100%;height:auto;display:block;color:var(--color-text-primary,#e2e8f0)}.ir-fig figcaption{font-size:.85rem;opacity:.75;margin-top:.5rem;text-align:center}
+.ir-tool{border:1px solid color-mix(in srgb,var(--color-accent-primary,#0ea5e9) 35%,transparent);border-radius:10px;padding:1.25rem;margin:1rem 0 1.5rem}.ir-tool-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.ir-tool-eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.ir-tool dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem 1.5rem;margin:1rem 0 0}.ir-tool-row dt{font-size:.75rem;opacity:.65}.ir-tool-row dd{margin:0;font-weight:600;word-break:break-word}.ir-tool-note,.ir-tool-empty{font-size:.85rem;opacity:.75;margin:.75rem 0 0}
+.ir-dns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;margin-top:1rem}.ir-dns-card{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;padding:.8rem 1rem}.ir-dns-name{font-weight:700;margin-bottom:.5rem}.ir-dns-stats{display:flex;gap:1.25rem;flex-wrap:wrap}.ir-dns-stats span{display:block;font-size:.72rem;opacity:.65}.ir-dns-stats strong{font-size:1rem}
+.ir-pick{font:inherit;padding:.6rem .8rem;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;max-width:100%}.ir-steps{margin:1rem 0 0;padding-left:1.25rem}.ir-steps li{margin:.5rem 0}.ir-steps code,.ir-code{font-family:var(--font-mono,monospace);font-size:.85em;background:color-mix(in srgb,currentColor 9%,transparent);padding:.1em .4em;border-radius:4px;word-break:break-all}
+@media(max-width:600px){.ir-table code,.ir-table .ir-code{white-space:normal;word-break:break-word;overflow-wrap:anywhere}.ir-table{min-width:0;font-size:.8rem}.ir-table th,.ir-table td{padding:.5rem .55rem}}
+.ir-fig .d-m{display:none}@media(max-width:640px){.ir-fig .d-w{display:none}.ir-fig .d-m{display:block;max-width:420px;margin:0 auto}}
+</style>
+</head>
+<body>
+  <div id="scroll-progress-bar" role="progressbar" aria-hidden="true"></div>
+
+  <header class="ndic-site-header">
+    <div class="ndic-site-header-inner">
+      <a href="/" class="ndic-site-logo-link" aria-label="IntelReap home">
+        <span class="ndic-site-wordmark">INTEL<span class="ndic-accent">REAP</span></span>
+      </a>
+      <button type="button" class="trigger-search" aria-label="Open search" data-i18n-aria="nav.open_search">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </button>
+      <div id="master-nav-dock"></div>
+    </div>
+  </header>
+
+  <div id="seasonal-banner" aria-live="polite"></div>
+
+  <main>
+    <div class="ndic-ticker-container"></div>
+
+    <nav class="ir-breadcrumb" aria-label="Breadcrumb navigation">
+      <a href="/">IntelReap</a>
+      <span class="ir-breadcrumb-sep" aria-hidden="true">›</span>
+      <a href="/learn/">Learn</a>
+      <span class="ir-breadcrumb-sep" aria-hidden="true">›</span>
+      <span class="ir-breadcrumb-current" aria-current="page">Change a Device IP Address</span>
+    </nav>
+
+    <section class="ndic-hero">
+      <div class="ndic-hero-inner">
+        <div class="ndic-hero-badge"><span class="ndic-hero-badge-dot" aria-hidden="true"></span><span>Network Guides</span></div>
+        <h1 class="ndic-hero-title">Change the IP Address<br><span class="ndic-highlight">of One Device</span></h1>
+        <p class="ndic-hero-tagline">Give one computer, phone or printer a different or fixed local address without breaking its connection.</p>
+        <div class="ndic-hero-cta-group"><a href="#plan" class="ir-btn-primary">Plan My Settings</a><a href="/intelligence/network-identity" class="ir-btn-secondary">Open Network Identity →</a></div>
+        <div id="freshness-badge" data-fixed="true" aria-live="polite">Last updated 28 December 2026</div>
+        <div class="ndic-trust-strip" aria-label="IntelReap platform statistics">
+          <div class="ndic-trust-item"><span class="ndic-trust-value">285 data points</span><span class="ndic-trust-label">per scan</span></div>
+          <span class="ndic-trust-sep" aria-hidden="true">|</span>
+          <div class="ndic-trust-item"><span class="ndic-trust-value">13 intelligence panels</span><span class="ndic-trust-label">per report</span></div>
+          <span class="ndic-trust-sep" aria-hidden="true">|</span>
+          <div class="ndic-trust-item"><span class="ndic-trust-value">No account needed</span><span class="ndic-trust-label">free to use</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ndic-quick-answer"><div class="ndic-quick-answer-label">Quick Answer</div><h2 class="ndic-quick-answer-title">Reserve it on the router, or type it on the device</h2><p class="ndic-quick-answer-body">To change one device’s local IP address, either reserve a new address for it in your router, or set it to Manual on the device and enter an unused address, subnet mask, gateway and DNS server. This changes the address inside your home only. Your public address stays the same.</p></section>
+
+    <article class="ir-article" itemscope itemtype="https://schema.org/Article">
+<nav class="ir-toc" aria-label="Table of contents"><div class="ir-toc-label">On this page</div><ol><li><a href="#plan">Get Your Values</a></li><li><a href="#renew">Get a New Address Without Typing One</a></li><li><a href="#free">Choose a Free Address</a></li><li><a href="#reserve">Reservation or Manual Address?</a></li><li><a href="#systems">Set It on Your Device</a></li><li><a href="#fix">If the Connection Stops Working</a></li><li><a href="#public">Wanting a Different Public Address?</a></li><li><a href="#faq-heading-main">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+<h2 id="plan"><span class="section-num">01</span> Get Your Values</h2>
+<div class="ir-tool" id="ir-tool"><style>.ir-cg-btn{font:inherit;min-height:44px;padding:.55rem .8rem;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;cursor:pointer}.ir-cg-btn[aria-pressed="true"]{border-color:var(--color-accent-primary,#0ea5e9);background:color-mix(in srgb,var(--color-accent-primary,#0ea5e9) 18%,transparent);font-weight:700}.ir-cg-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.45rem}.ir-cg-h{display:block;margin-top:.9rem;font-size:.78rem;opacity:.7}.ir-cg-in{font:inherit;min-height:44px;width:11rem;max-width:100%;padding:0 .7rem;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit}.ir-cg-card{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;padding:.8rem 1rem;margin-top:.9rem}.ir-cg-card dt{font-size:.72rem;opacity:.65;margin-top:.5rem}.ir-cg-card dd{margin:0;font-weight:700}.ir-cg-code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0}</style>
+<div class="ir-tool-head"><span class="ir-tool-eyebrow">Manual IP planner</span></div>
+<span class="ir-cg-h">Your router’s address</span><div class="ir-cg-row" role="group" aria-label="Router address"><button type="button" class="ir-cg-btn" data-r="192.168.0.1" aria-pressed="false">192.168.0.1</button><button type="button" class="ir-cg-btn" data-r="192.168.1.1" aria-pressed="false">192.168.1.1</button><button type="button" class="ir-cg-btn" data-r="192.168.100.1" aria-pressed="false">192.168.100.1</button><button type="button" class="ir-cg-btn" data-r="10.0.0.1" aria-pressed="false">10.0.0.1</button></div><div class="ir-cg-row"><input class="ir-cg-in" id="ir-cg-in" aria-label="Other router address" placeholder="Other address" inputmode="decimal" autocomplete="off"></div>
+<span class="ir-cg-h">End the new address with</span><div class="ir-cg-row" role="group" aria-label="Last number"><button type="button" class="ir-cg-btn" data-n="200" aria-pressed="false">.200</button><button type="button" class="ir-cg-btn" data-n="210" aria-pressed="false">.210</button><button type="button" class="ir-cg-btn" data-n="220" aria-pressed="false">.220</button><button type="button" class="ir-cg-btn" data-n="230" aria-pressed="false">.230</button><button type="button" class="ir-cg-btn" data-n="240" aria-pressed="false">.240</button></div><span class="ir-cg-h">Device</span><div class="ir-cg-row" role="group" aria-label="Device"><button type="button" class="ir-cg-btn" data-d="windows" aria-pressed="false">Windows</button><button type="button" class="ir-cg-btn" data-d="mac" aria-pressed="false">Mac</button><button type="button" class="ir-cg-btn" data-d="ios" aria-pressed="false">iPhone or iPad</button><button type="button" class="ir-cg-btn" data-d="android" aria-pressed="false">Android</button><button type="button" class="ir-cg-btn" data-d="other" aria-pressed="false">Printer or camera</button></div><div id="ir-cg-out" role="status" aria-live="polite"></div></div>
+<div class="ir-cta-block"><span class="ir-cta-eyebrow">Network Identity panel</span><h3>Your public address is separate</h3><p>Changing a local address does not change what websites see. The <a href="/intelligence/network-identity">Network Identity panel</a> shows your public address.</p><div class="ir-btn-row"><a href="/intelligence/network-identity" class="ir-btn-primary">Open Network Identity</a></div></div>
+<p>Pick your router’s address, an ending for the new one and your device in the planner above. It fills in the rest. If you are not sure of the router’s address, <a href="/learn/find-router-ip-address">How to Find Your Router’s IP Address</a> shows where each system lists it.</p><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 158" role="img" aria-label="A manual setup needs four values: IP address, subnet mask, gateway and DNS server" xmlns="http://www.w3.org/2000/svg"><title>A manual setup needs four values: IP address, subnet mask, gateway and DNS server</title><defs><marker id="ah28" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="8.0" y="16" width="150.0" height="70" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="83.0" y="47.7" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="1">IP address</text><text x="83.0" y="62.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.8">this device</text><rect x="166.0" y="16" width="150.0" height="70" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="241.0" y="47.7" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="1">Subnet mask</text><text x="241.0" y="62.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.8">size of the network</text><rect x="324.0" y="16" width="150.0" height="70" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="399.0" y="47.7" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="1">Gateway</text><text x="399.0" y="62.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.8">the router</text><rect x="482.0" y="16" width="150.0" height="70" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="557.0" y="47.7" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="1">DNS server</text><text x="557.0" y="62.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.8">looks up names</text><text x="320" y="122.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">A wrong gateway or DNS server</text><text x="320" y="137.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">can cut off the internet.</text></svg><svg class="d-m" viewBox="0 0 360 380" role="img" aria-label="A manual setup needs four values: IP address, subnet mask, gateway and DNS server" xmlns="http://www.w3.org/2000/svg"><title>A manual setup needs four values: IP address, subnet mask, gateway and DNS server</title><defs><marker id="mah30" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="50" y="8" width="260" height="74" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="41.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">IP address</text><text x="180.0" y="57.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">this device</text><rect x="50" y="90" width="260" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="123.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Subnet mask</text><text x="180.0" y="139.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">size of the network</text><rect x="50" y="172" width="260" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="205.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Gateway</text><text x="180.0" y="221.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">the router</text><rect x="50" y="254" width="260" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="287.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">DNS server</text><text x="180.0" y="303.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">looks up names</text><text x="180" y="348.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">A wrong gateway or DNS server</text><text x="180" y="363.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">can cut off the internet.</text></svg></figure><div class="ir-table-wrap" role="region" aria-label="The four values" tabindex="0"><table class="ir-table"><caption>The four values</caption><thead><tr><th scope="col">Value</th><th scope="col">What to enter</th></tr></thead><tbody><tr><td><strong>IP address</strong></td><td>A free address that starts like your router’s</td></tr><tr><td><strong>Subnet mask</strong></td><td>Usually 255.255.255.0, the same as your other devices</td></tr><tr><td><strong>Gateway or Router</strong></td><td>Your router’s address</td></tr><tr><td><strong>DNS server</strong></td><td>Your router’s address, or a public resolver you choose</td></tr></tbody></table></div><p>Note the current values before you change them. To see which DNS server is in use now, check <a href="/learn/what-is-my-dns-server">What Is My DNS Server?</a></p>
+<h2 id="renew"><span class="section-num">02</span> Get a New Address Without Typing One</h2>
+<p>If any new address will do, ask the router again before setting anything by hand. It may give back the same one, because routers remember recent devices.</p><div class="ir-table-wrap" role="region" aria-label="Ask for a new automatic address" tabindex="0"><table class="ir-table"><caption>Ask for a new automatic address</caption><thead><tr><th scope="col">Device</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><strong>Windows</strong></td><td>Run <code>ipconfig /release</code>, then <code>ipconfig /renew</code></td></tr><tr><td><strong>Mac</strong></td><td>System Settings, Network, your connection, Details, TCP/IP, Renew DHCP Lease</td></tr><tr><td><strong>iPhone and iPad</strong></td><td>Settings, Wi-Fi, the info button, Renew Lease</td></tr><tr><td><strong>Android</strong></td><td>Turn Wi-Fi off and on, or forget the network and join again</td></tr><tr><td><strong>Printer, console or camera</strong></td><td>Restart it</td></tr></tbody></table></div><div class="ir-table-wrap" role="region" aria-label="Which method fits your reason" tabindex="0"><table class="ir-table"><caption>Which method fits your reason</caption><thead><tr><th scope="col">Reason</th><th scope="col">Use</th></tr></thead><tbody><tr><td><strong>Two devices are clashing</strong></td><td>A new automatic address, or a reservation for one of them</td></tr><tr><td><strong>A printer keeps moving</strong></td><td>A router reservation</td></tr><tr><td><strong>Port forwarding to one device</strong></td><td>A reservation, so the rule keeps pointing at it</td></tr><tr><td><strong>A router with no reservation option</strong></td><td>A manual address outside the automatic range</td></tr></tbody></table></div>
+<h2 id="free"><span class="section-num">03</span> Choose a Free Address</h2>
+<p>Two devices with one address will interrupt each other. Your router hands out addresses from a range, so a manual address should sit outside it. Open the router’s DHCP settings to see where the range starts and ends.</p><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 158" role="img" aria-label="An example home network: the router, the automatic range, and room above it for fixed addresses" xmlns="http://www.w3.org/2000/svg"><title>An example home network: the router, the automatic range, and room above it for fixed addresses</title><defs><marker id="ah27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="8.0" y="16" width="202.66666666666666" height="70" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="109.33333333333333" y="47.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">192.168.1.1</text><text x="109.33333333333333" y="63.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">the router</text><rect x="218.66666666666666" y="16" width="202.66666666666666" height="70" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="320.0" y="47.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">.2 to .199</text><text x="320.0" y="63.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">handed out automatically</text><rect x="429.3333333333333" y="16" width="202.66666666666666" height="70" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="530.6666666666666" y="47.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">.200 to .254</text><text x="530.6666666666666" y="63.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">room for fixed addresses</text><text x="320" y="122.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">An example only. Your router’s</text><text x="320" y="137.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">range may be different.</text></svg><svg class="d-m" viewBox="0 0 360 298" role="img" aria-label="An example home network: the router, the automatic range, and room above it for fixed addresses" xmlns="http://www.w3.org/2000/svg"><title>An example home network: the router, the automatic range, and room above it for fixed addresses</title><defs><marker id="mah29" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="50" y="8" width="260" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="41.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">192.168.1.1</text><text x="180.0" y="57.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">the router</text><rect x="50" y="90" width="260" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="123.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">.2 to .199</text><text x="180.0" y="139.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">handed out automatically</text><rect x="50" y="172" width="260" height="74" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="205.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">.200 to .254</text><text x="180.0" y="221.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">room for fixed addresses</text><text x="180" y="266.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">An example only. Your router’s</text><text x="180" y="281.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">range may be different.</text></svg></figure><p>A device that is switched off can still own an address, so a failed ping does not prove it is free. The router’s list of connected and reserved devices is a better guide.</p>
+<h2 id="reserve"><span class="section-num">04</span> Reservation or Manual Address?</h2>
+<div class="ir-table-wrap" role="region" aria-label="Which to use" tabindex="0"><table class="ir-table"><caption>Which to use</caption><thead><tr><th scope="col">Method</th><th scope="col">Best for</th><th scope="col">Watch out for</th></tr></thead><tbody><tr><td><strong>Reservation on the router</strong></td><td>Printers, consoles, cameras and laptops that travel</td><td>Menu names differ between routers</td></tr><tr><td><strong>Manual on the device</strong></td><td>Devices on one network, or a router without reservations</td><td>Wrong values cut the connection; a laptop may fail on other networks</td></tr></tbody></table></div><figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 158" role="img" aria-label="A router reservation keeps a device on automatic settings and gives it the same address every time" xmlns="http://www.w3.org/2000/svg"><title>A router reservation keeps a device on automatic settings and gives it the same address every time</title><defs><marker id="ah20" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="8.0" y="16" width="188" height="70" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="102.0" y="47.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Reservation</text><text x="102.0" y="63.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">set once on the router</text><line x1="196.0" y1="51" x2="226.0" y2="51" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah20)"/><rect x="226.0" y="16" width="188" height="70" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="320.0" y="47.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Device stays automatic</text><text x="320.0" y="63.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">no settings to type</text><line x1="414.0" y1="51" x2="444.0" y2="51" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah20)"/><rect x="444.0" y="16" width="188" height="70" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="538.0" y="47.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Same address</text><text x="538.0" y="63.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">each time it connects</text><text x="320" y="122.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">A manual address is typed on</text><text x="320" y="137.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">the device and stays with it.</text></svg><svg class="d-m" viewBox="0 0 360 358" role="img" aria-label="A router reservation keeps a device on automatic settings and gives it the same address every time" xmlns="http://www.w3.org/2000/svg"><title>A router reservation keeps a device on automatic settings and gives it the same address every time</title><defs><marker id="mah24" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="50" y="8" width="260" height="74" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="41.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Reservation</text><text x="180.0" y="57.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">set once on the router</text><line x1="180" y1="82" x2="180" y2="110" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah24)"/><rect x="50" y="110" width="260" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="143.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Device stays automatic</text><text x="180.0" y="159.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">no settings to type</text><line x1="180" y1="184" x2="180" y2="212" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah24)"/><rect x="50" y="212" width="260" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="245.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Same address</text><text x="180.0" y="261.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">each time it connects</text><text x="180" y="320.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">A manual address is typed on</text><text x="180" y="335.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">the device and stays with it.</text></svg></figure><ol><li>Sign in to your router.</li><li>Find DHCP reservation, address reservation or static lease.</li><li>Pick the device from the list and enter the new address.</li><li>Restart the device or reconnect it.</li></ol>
+<h2 id="systems"><span class="section-num">05</span> Set It on Your Device</h2>
+<div class="ir-table-wrap" role="region" aria-label="Where the setting is" tabindex="0"><table class="ir-table"><caption>Where the setting is</caption><thead><tr><th scope="col">Device</th><th scope="col">Path</th></tr></thead><tbody><tr><td><strong>Windows 11</strong></td><td>Settings, Network &amp; internet, your connection, IP assignment, Edit</td></tr><tr><td><strong>Mac</strong></td><td>System Settings, Network, your connection, Details, TCP/IP</td></tr><tr><td><strong>iPhone and iPad</strong></td><td>Settings, Wi-Fi, the info button, Configure IP</td></tr><tr><td><strong>Android</strong></td><td>Wi-Fi network, edit, Advanced options, IP settings</td></tr><tr><td><strong>Printer</strong></td><td>Its own network menu or web page</td></tr></tbody></table></div><p>On a phone the setting belongs to one Wi-Fi network. Mobile data is not affected, and other Wi-Fi networks stay automatic. For a printer, computers that saved the old address need updating, as <a href="/learn/find-printer-ip-address">How to Find a Printer’s IP Address</a> explains.</p>
+<h2 id="fix"><span class="section-num">06</span> If the Connection Stops Working</h2>
+<figure class="ir-fig"><svg class="d-w" viewBox="0 0 640 158" role="img" aria-label="If the connection drops after saving, switch back to automatic, check the values, then try a free address" xmlns="http://www.w3.org/2000/svg"><title>If the connection drops after saving, switch back to automatic, check the values, then try a free address</title><defs><marker id="ah22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="8.0" y="16" width="138" height="70" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="77.0" y="47.7" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="1">No connection</text><text x="77.0" y="62.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.8">after saving</text><line x1="146.0" y1="51" x2="170.0" y2="51" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah22)"/><rect x="170.0" y="16" width="138" height="70" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="239.0" y="47.7" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="1">Switch to automatic</text><text x="239.0" y="62.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.8">get back online</text><line x1="308.0" y1="51" x2="332.0" y2="51" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah22)"/><rect x="332.0" y="16" width="138" height="70" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="401.0" y="47.7" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="1">Check the values</text><text x="401.0" y="62.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.8">and the range</text><line x1="470.0" y1="51" x2="494.0" y2="51" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#ah22)"/><rect x="494.0" y="16" width="138" height="70" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="563.0" y="47.7" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" fill-opacity="1">Try again</text><text x="563.0" y="62.0" text-anchor="middle" font-size="11" font-weight="400" fill="currentColor" fill-opacity="0.8">with a free address</text><text x="320" y="122.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">Switching back to automatic</text><text x="320" y="137.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">undoes the change.</text></svg><svg class="d-m" viewBox="0 0 360 460" role="img" aria-label="If the connection drops after saving, switch back to automatic, check the values, then try a free address" xmlns="http://www.w3.org/2000/svg"><title>If the connection drops after saving, switch back to automatic, check the values, then try a free address</title><defs><marker id="mah26" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity="0.7"/></marker></defs><rect x="50" y="8" width="260" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="41.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">No connection</text><text x="180.0" y="57.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">after saving</text><line x1="180" y1="82" x2="180" y2="110" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah26)"/><rect x="50" y="110" width="260" height="74" rx="8" fill="var(--color-accent-primary,#0ea5e9)" fill-opacity="0.16" stroke="var(--color-accent-primary,#0ea5e9)" stroke-opacity="0.9"/><text x="180.0" y="143.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Switch to automatic</text><text x="180.0" y="159.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">get back online</text><line x1="180" y1="184" x2="180" y2="212" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah26)"/><rect x="50" y="212" width="260" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="245.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Check the values</text><text x="180.0" y="261.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">and the range</text><line x1="180" y1="286" x2="180" y2="314" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#mah26)"/><rect x="50" y="314" width="260" height="74" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.35"/><text x="180.0" y="347.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor" fill-opacity="1">Try again</text><text x="180.0" y="363.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity="0.8">with a free address</text><text x="180" y="422.0" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">Switching back to automatic</text><text x="180" y="437.6" text-anchor="middle" font-size="12" font-weight="400" fill="currentColor" fill-opacity="0.85">undoes the change.</text></svg></figure><div class="ir-table-wrap" role="region" aria-label="Common problems" tabindex="0"><table class="ir-table"><caption>Common problems</caption><thead><tr><th scope="col">Problem</th><th scope="col">Likely cause</th></tr></thead><tbody><tr><td><strong>No internet, local devices work</strong></td><td>Wrong gateway</td></tr><tr><td><strong>Addresses work, website names do not</strong></td><td>Wrong or missing DNS server</td></tr><tr><td><strong>Connection comes and goes</strong></td><td>Another device has the same address</td></tr><tr><td><strong>Cannot save the values</strong></td><td>The address and gateway are on different networks</td></tr></tbody></table></div><p>To confirm the new address took effect, look it up again the usual way for your system: <a href="/guides/how-to-find-ip-address-of-any-device">How to Find an IP Address on Any Device</a> lists them.</p>
+<h2 id="public"><span class="section-num">07</span> Wanting a Different Public Address?</h2>
+<p>Nothing on this page changes the address websites see. That one comes from your provider or VPN, and <a href="/learn/does-ip-address-change">Does Your IP Address Change?</a> covers what makes it move.</p>
+<!-- FAQ -->
+    <section aria-labelledby="faq-heading-main">
+      <div class="ir-faq-outer">
+        <h2 class="ir-faq-heading" id="faq-heading-main">Frequently Asked Questions</h2>
+        <p class="ir-faq-sub">Eleven questions about changing a device’s IP address, answered plainly.</p>
+        <div class="ndic-faq-list"><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a1"><span>How do I change the IP address for one device?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a1"><div class="ndic-faq-answer-inner">Reserve a new address for it on the router, or set the device to Manual and enter an unused address with the mask, gateway and DNS server.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a2"><span>Can I change a device’s IP address from my router?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a2"><div class="ndic-faq-answer-inner">Usually yes. Look for address reservation or static lease in the DHCP settings.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a3"><span>Does changing it affect my other devices?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a3"><div class="ndic-faq-answer-inner">No, unless you pick an address another device already uses.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a4"><span>Will this change my public IP address?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a4"><div class="ndic-faq-answer-inner">No. It changes only the address inside your home network.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a5"><span>What address should I choose?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a5"><div class="ndic-faq-answer-inner">One that starts the same as your router’s and sits outside its automatic range.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a6"><span>What subnet mask should I enter?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a6"><div class="ndic-faq-answer-inner">The same as your other devices use, often 255.255.255.0.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a7"><span>Why did my internet stop after I set a static IP?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a7"><div class="ndic-faq-answer-inner">The gateway or DNS server is probably wrong, or the address clashes. Switch back to automatic and check.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a8"><span>How do I go back to automatic?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a8"><div class="ndic-faq-answer-inner">Choose Automatic or DHCP for both the IP settings and DNS.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a9"><span>Is a static IP on my device the same as a static IP from my provider?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a9"><div class="ndic-faq-answer-inner">No. A provider’s static IP is a public address. This one is local.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a10"><span>How do I set a static IP on an iPhone?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a10"><div class="ndic-faq-answer-inner">Open Settings, Wi-Fi, the info button beside the network, then Configure IP and choose Manual.</div></div></div><div class="ndic-faq-item"><button class="ndic-faq-question" aria-expanded="false" aria-controls="faq-a11"><span>Should a laptop have a manual address?</span><span class="ndic-faq-chevron" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2 5l5 5 5-5"/></svg></span></button><div class="ndic-faq-answer" id="faq-a11"><div class="ndic-faq-answer-inner">A router reservation is better for a laptop, because it stays automatic on other networks.</div></div></div></div>
+      </div>
+    </section>
+<section class="ir-related" id="related" aria-labelledby="related-heading"><div class="ir-faq-outer"><h2 class="ir-faq-heading" id="related-heading">You Can Also Read</h2><div class="hub-grid"><a class="hub-card" href="/learn/find-router-ip-address"><span class="hub-card-kicker">Article</span><span class="hub-card-title">How to Find Your Router&#x27;s IP Address on Any Device</span><span class="hub-card-desc">Open the router to reserve an address</span></a><a class="hub-card" href="/learn/does-ip-address-change"><span class="hub-card-kicker">Article</span><span class="hub-card-title">Does Your IP Address Change? Check Yours Over Time</span><span class="hub-card-desc">What makes the public address change</span></a><a class="hub-card" href="/learn/find-printer-ip-address"><span class="hub-card-kicker">Article</span><span class="hub-card-title">How to Find a Printer&#x27;s IP Address on Any Device</span><span class="hub-card-desc">Keep a printer on one address</span></a></div></div></section>
+<div class="ir-logic-grid"><div class="ir-logic-card"><span class="ir-logic-eyebrow">Logic</span><p>Note what works now, choose between a reservation and a manual address, change one device, then confirm or undo.</p></div><div class="ir-logic-card"><span class="ir-logic-eyebrow">Methodology</span><p>The planner runs in your browser and sends nothing. It assumes a home network with mask 255.255.255.0 and cannot see which addresses are in use. Menu names vary by version and maker.</p></div></div>
+<!-- CITATIONS -->
+      <section class="ndic-citation-section" id="sources" aria-labelledby="citation-heading">
+        <div class="ndic-citation-label" id="citation-heading">Sources &amp; References</div>
+        <div class="ndic-citation-list"><div class="ndic-citation-item"><span class="ndic-citation-num">01</span><span class="ndic-citation-link"><a href="https://support.microsoft.com/en-us/windows/f21a9bbc-c582-55cd-35e0-73431160a1b9" target="_blank" rel="noopener noreferrer">Microsoft Support: essential network settings in Windows</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">02</span><span class="ndic-citation-link"><a href="https://support.apple.com/guide/mac-help/mchlp2718/mac" target="_blank" rel="noopener noreferrer">Apple Support: use DHCP or a manual IP address on Mac</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">03</span><span class="ndic-citation-link"><a href="https://www.tp-link.com/us/support/faq/287/" target="_blank" rel="noopener noreferrer">TP-Link Support: set an IP address manually on wireless devices</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">04</span><span class="ndic-citation-link"><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig" target="_blank" rel="noopener noreferrer">Microsoft Learn: ipconfig</a></span></div><div class="ndic-citation-item"><span class="ndic-citation-num">05</span><span class="ndic-citation-link"><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface" target="_blank" rel="noopener noreferrer">Microsoft Learn: netsh interface</a></span></div></div>
+      </section>
+
+      <div id="dynamic-internal-links"></div>
+      <div class="ndic-ad-carousel" data-zone="footer-above"></div>
+
+      <div class="ir-share-wrap">
+        <span class="ir-share-label">Share This Guide</span>
+        <div class="ir-share-pills" id="share-pills-container" aria-label="Share this page"></div>
+      </div>
+    </article>
+
+    
+
+    <!-- CONTACT FORM -->
+    <section aria-labelledby="contact-heading">
+      <div class="ir-contact-outer">
+        <div class="ir-contact-header">
+          <h2 class="ir-contact-title" id="contact-heading">Still Have a Question?</h2>
+          <p class="ir-contact-sub">Tell us what you are trying to do — we will point you to the right method. We respond within two business days.</p>
+        </div>
+        <div class="ir-form-wrap">
+          <form name="Request And Contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleContactForm(event)" aria-label="Contact and request form">
+            <input type="hidden" name="form-name" value="Request And Contact">
+            <div class="ir-form-card">
+              <p class="form-hidden" aria-hidden="true"><label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+              <div class="form-group"><label for="cf-name" data-i18n="contact.name_label">Name</label><input type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name" data-i18n-placeholder="contact.name_placeholder"></div>
+              <div class="form-group"><label for="cf-email" data-i18n="contact.email_label">Email</label><input type="email" id="cf-email" name="email" placeholder="Enter your email address" required autocomplete="email" data-i18n-placeholder="contact.email_placeholder"></div>
+              <div class="form-group"><label for="cf-message">What are you trying to do?</label><textarea id="cf-message" name="message" placeholder="What are you trying to do, and what have you already tried?" required></textarea></div>
+              <button type="submit" class="form-submit" data-i18n="contact.submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ndic-footer">
+      <div class="ndic-footer-inner">
+        <div class="ndic-footer-brand">
+          <a href="/" class="ndic-footer-logo-link">
+            <span class="ndic-footer-wordmark">INTEL<span>REAP</span></span>
+          </a>
+          <p class="ndic-footer-tagline" data-i18n="footer.tagline">Real-time network and device intelligence.</p>
+          <p class="ndic-footer-description" data-i18n="footer.description">Free browser-based intelligence tool. No account required.</p>
+        </div>
+        <div class="ndic-footer-links">
+        <div class="ndic-footer-col">
+          <h4 class="ndic-footer-col-title" data-i18n="footer.col_intelligence">Intelligence</h4>
+          <a href="/intelligence/">All panels</a>
+          <a href="/intelligence/network-route">Network Route</a>
+          <a href="/intelligence/network-identity">Network Identity</a>
+          <a href="/intelligence/vpn-proxy">VPN and Proxy</a>
+          <a href="/intelligence/live-network">Live Network</a>
+          <a href="/intelligence/security">Security Analysis</a>
+        </div>
+        <div class="ndic-footer-col">
+          <h4 class="ndic-footer-col-title" data-i18n="footer.col_deep_dives">Deep Dives</h4>
+          <a href="/intelligence/device">Device Intelligence</a>
+          <a href="/intelligence/graphics">Graphics Engine</a>
+          <a href="/intelligence/capability" data-i18n="canvas8.heading_technical">Capability Matrix</a>
+          <a href="/intelligence/performance">Performance</a>
+          <a href="/intelligence/rendering-speed">Rendering Speed</a>
+          <a href="/intelligence/scoreboard">Global Scoreboard</a>
+          <a href="/intelligence/live-feed">Live Feed</a>
+          <a href="/intelligence/fingerprinting">Fingerprint &amp; Leaks</a>
+        </div>
+        <div class="ndic-footer-col">
+          <h4 class="ndic-footer-col-title" data-i18n="footer.col_learn">Learn</h4>
+          <a href="/learn/">All articles</a>
+          <a href="/guides/">All guides</a>
+          <a href="/learn/what-is-a-gpu">What Is a GPU?</a>
+          <a href="/learn/what-is-device-fingerprinting">Device Fingerprinting</a>
+          <a href="/learn/webrtc-leak-test-and-shield">WebRTC Leak Test</a>
+          <a href="/learn/how-to-protect-your-privacy-online">Protect Your Privacy</a>
+        </div>
+        <div class="ndic-footer-col">
+          <h4 class="ndic-footer-col-title" data-i18n="footer.col_legal">Legal</h4>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/cookies-policy" data-i18n="cookie.policy_link">Cookies Policy</a>
+          <a href="/terms-of-use">Terms of Use</a>
+          <a href="/about" data-i18n="nav.about">About</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="ndic-footer-col">
+          <h4 class="ndic-footer-col-title" data-i18n="footer.col_connect">Connect</h4>
+          <a href="https://twitter.com/intelreap" target="_blank" rel="noopener noreferrer" data-i18n="footer.twitter">Twitter / X</a>
+          <a href="/contact" data-i18n="footer.email_us">Contact us</a>
+        </div>
+        </div>
+      </div>
+      <div class="ndic-footer-bottom">
+        <div class="ndic-footer-copyright">
+          <span class="copyright-year">© 2026 IntelReap</span>
+          <span class="ndic-footer-sep">—</span>
+          <span data-i18n="footer.free_line">Free to use. No account required.</span>
+        </div>
+        <div class="ndic-footer-legal-inline">
+          <a href="/privacy-policy" data-i18n="footer.privacy">Privacy</a>
+          <a href="/cookies-policy" data-i18n="footer.cookies">Cookies</a>
+          <a href="/terms-of-use" data-i18n="footer.terms">Terms</a>
+          <a href="/cookies-policy#cookie-settings" id="ndic-cookie-settings">Cookie settings</a>
+        </div>
+      </div>
+    </footer>
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script defer src="../js/registry.js"></script>
+  <script defer src="../js/root-config.js"></script>
+  <script defer src="../js/analytics-consent.js"></script>
+  <script defer src="../assets/js/i18n/i18n-engine.js"></script>
+  <script defer src="../js/menu-system.js"></script>
+  <script defer src="../js/search-system.js"></script>
+  <script defer src="../js/schema.js"></script>
+  <script defer src="../js/internal-links.js"></script>
+  <script defer src="../js/legal-engine.js"></script>
+  <script defer src="../js/share-system.js"></script>
+  <script defer src="../js/ticker-system.js"></script>
+  <script defer src="../js/ad-slots.js"></script>
+  <script defer src="../js/carousel-system.js"></script>
+  <script defer src="../js/sw-register.js"></script>
+
+  <script>
+  (function(){'use strict';
+    document.querySelectorAll('.ndic-faq-question').forEach(function(btn){btn.addEventListener('click',function(){const item=btn.closest('.ndic-faq-item'),wasOpen=item.classList.contains('ndic-faq-item--open');document.querySelectorAll('.ndic-faq-item--open').forEach(function(i){i.classList.remove('ndic-faq-item--open');i.querySelector('.ndic-faq-question').setAttribute('aria-expanded','false');});if(!wasOpen){item.classList.add('ndic-faq-item--open');btn.setAttribute('aria-expanded','true');}});});
+    const bar=document.getElementById('scroll-progress-bar');if(bar){window.addEventListener('scroll',function(){const s=window.scrollY||document.documentElement.scrollTop;const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;bar.style.width=(h>0?(s/h)*100:0).toFixed(2)+'%';},{passive:true});}
+    document.querySelectorAll('[data-year]').forEach(el=>{el.textContent=new Date().getFullYear().toString();});
+            (()=>{const m=new Date().getMonth();const banners=['\u2744\ufe0f Winter Edition','\u2744\ufe0f Winter Edition','\ud83c\udf38 Spring Edition','\ud83c\udf38 Spring Edition','\ud83c\udf38 Spring Edition','\u2600\ufe0f Summer Edition','\u2600\ufe0f Summer Edition','\u2600\ufe0f Summer Edition','\ud83c\udf42 Fall Edition','\ud83c\udf42 Fall Edition','\ud83c\udf42 Fall Edition','\u2744\ufe0f Winter Edition'];const labels=['Winter Guide','Winter Guide','Spring Guide','Spring Guide','Spring Guide','Summer Guide','Summer Guide','Summer Guide','Fall Guide','Fall Guide','Fall Guide','Winter Guide'];const el=document.getElementById('seasonal-banner');if(el){el.textContent=banners[m];el.style.cssText='text-align:center;padding:0.375rem 1rem;font-size:0.8125rem;font-family:var(--font-body,"Be Vietnam Pro",sans-serif);letter-spacing:0.03em;opacity:0.7;';}const lbl=document.getElementById('seasonal-label');if(lbl)lbl.textContent=labels[m];})();
+    (()=>{const v=['Reveal My Network Identity','See My Public IP Now','Check My Network Details','Inspect My IP Address','View My Network Identity','Scan My Network Now'];document.querySelectorAll('.cta-rotate').forEach(el=>{el.textContent=v[Math.floor(Math.random()*v.length)];});})();
+    (()=>{const rawUrl=window.location.href,encUrl=encodeURIComponent(rawUrl),encTitle=encodeURIComponent(document.title);const platforms=[{n:'WhatsApp',u:`https://api.whatsapp.com/send?text=${encTitle}%20${encUrl}`},{n:'Facebook',u:`https://www.facebook.com/sharer/sharer.php?u=${encUrl}`},{n:'Twitter/X',u:`https://twitter.com/intent/tweet?text=${encTitle}&url=${encUrl}`},{n:'LinkedIn',u:`https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`},{n:'Reddit',u:`https://www.reddit.com/submit?url=${encUrl}&title=${encTitle}`},{n:'Quora',u:`https://www.quora.com/search?q=${encTitle}`},{n:'Medium',u:`https://medium.com/new-story?url=${encUrl}`},{n:'Telegram',u:`https://t.me/share/url?url=${encUrl}&text=${encTitle}`},{n:'Pinterest',u:`https://pinterest.com/pin/create/button/?url=${encUrl}&description=${encTitle}`},{n:'Discord',u:'https://discord.com/channels/@me'},{n:'Snapchat',u:`https://www.snapchat.com/share?url=${encUrl}`},{n:'Vimeo',u:'https://vimeo.com'},{n:'TikTok',u:'https://www.tiktok.com'},{n:'Instagram',u:'https://www.instagram.com'},{n:'Email',u:`mailto:?subject=${encTitle}&body=I%20thought%20you%20might%20find%20this%20useful%3A%20${encUrl}`},{n:'Copy Link',u:null}];
+    const container=document.getElementById('share-pills-container');if(!container)return;
+    platforms.forEach(p=>{let el;if(p.u===null){el=document.createElement('button');el.type='button';el.textContent='Copy Link';el.setAttribute('aria-label','Copy page URL to clipboard');el.addEventListener('click',()=>{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(rawUrl).then(()=>{el.textContent='\u2713 Copied!';setTimeout(()=>{el.textContent='Copy Link';},2400);showToast('Link copied to clipboard');}).catch(()=>legacyCopy(rawUrl,el));}else legacyCopy(rawUrl,el);});}else{el=document.createElement('a');el.href=p.u;el.target='_blank';el.rel='noopener noreferrer';el.textContent=p.n;el.setAttribute('aria-label',`Share on ${p.n}`);}el.className='ir-share-pill';container.appendChild(el);});})();
+    function legacyCopy(text,btn){const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;top:-9999px;left:-9999px;opacity:0;pointer-events:none';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');if(btn){btn.textContent='\u2713 Copied!';setTimeout(()=>{btn.textContent='Copy Link';},2400);}showToast('Link copied to clipboard');}catch(e){showToast('Copy failed — please copy the URL manually');}document.body.removeChild(ta);}
+    function showToast(msg){const tc=document.getElementById('toast-container');if(!tc)return;const t=document.createElement('div');t.textContent=msg;t.style.cssText='display:inline-block;background:var(--color-accent-primary);color:#fff;font-family:var(--font-body,"Be Vietnam Pro",sans-serif);font-size:0.875rem;font-weight:500;padding:0.625rem 1.125rem;border-radius:6px;box-shadow:0 4px 18px rgba(0,0,0,0.2);margin-bottom:0.5rem;opacity:0;transition:opacity 0.25s ease;pointer-events:none;';tc.appendChild(t);requestAnimationFrame(()=>requestAnimationFrame(()=>{t.style.opacity='1';}));setTimeout(()=>{t.style.opacity='0';setTimeout(()=>{if(t.parentNode)t.parentNode.removeChild(t);},350);},2700);}
+  }());
+  </script>
+
+  <script>
+    function handleContactForm(e){e.preventDefault();const myForm=e.target;const formData=new FormData(myForm);fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(formData).toString()}).then(()=>{alert("Thank you! Your request has been transmitted.");myForm.reset();}).catch((error)=>{alert("Oops! There was a problem submitting your form.");console.error("Form submission error:",error);});}
+  </script>
+<script>(function(){var o=document.getElementById('ir-cg-out'),inp=document.getElementById('ir-cg-in');if(!o||!inp)return;
+var S={r:'192.168.1.1',n:'220',d:'windows'},u=navigator.userAgent||'';
+S.d=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':/Macintosh/.test(u)?'mac':'windows';
+var STEPS={windows:['Open Settings, then Network & internet, then Wi-Fi or Ethernet.','Open the connected network and choose Edit next to IP assignment.','Choose Manual, turn on IPv4, enter the values and save.'],
+mac:['Open System Settings, then Network.','Select the connection, then Details, then TCP/IP.','Set Configure IPv4 to Manually, enter the values, then add the DNS server under DNS.'],
+ios:['Open Settings, then Wi-Fi, and tap the \u24d8 beside the network.','Tap Configure IP, choose Manual and enter the values.','Tap Configure DNS, choose Manual, add the DNS server and save.'],
+android:['Open Wi-Fi settings and open your network’s edit screen.','Open Advanced options and set IP settings to Static.','Enter the values and save. Names differ between phone makers.'],
+other:['Open the network settings on the device or its web page.','Choose Manual or Static for IPv4.','Enter the values and save, then update anything that used the old address.']};
+function parse(s){var m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(s);if(!m)return null;var a=m.slice(1).map(Number);if(a.some(function(x){return x>255}))return null;var p=a[0]===10||(a[0]===172&&a[1]>15&&a[1]<32)||(a[0]===192&&a[1]===168);return p&&a[3]>0&&a[3]<255?a:null}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function cmd(box,label,text){box.appendChild(el('span','ir-cg-h',label));box.appendChild(el('code','ir-cg-code',text));var b=el('button','ir-cg-btn','Copy');b.type='button';b.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){b.textContent='Copied'},function(){b.textContent='Press and hold to copy'});else b.textContent='Press and hold to copy'});box.appendChild(b)}
+function draw(){[].forEach.call(document.querySelectorAll('.ir-cg-btn[data-r],.ir-cg-btn[data-n],.ir-cg-btn[data-d]'),function(b){var k=b.hasAttribute('data-r')?'r':b.hasAttribute('data-n')?'n':'d';b.setAttribute('aria-pressed',String(b.getAttribute('data-'+k)===S[k]))});
+o.textContent='';var a=parse(S.r);if(!a){o.appendChild(el('p','ir-tool-note','Enter your router’s private address, such as 192.168.1.1.'));return}
+if(a[3]===Number(S.n)){o.appendChild(el('p','ir-tool-note','That ending is the router’s own. Choose another.'));return}
+var ip=a[0]+'.'+a[1]+'.'+a[2]+'.'+S.n,c=el('div','ir-cg-card'),dl=el('dl');
+[['IP address',ip],[S.d==='android'?'Network prefix length':'Subnet mask',S.d==='android'?'24':'255.255.255.0'],[S.d==='mac'||S.d==='ios'?'Router':'Gateway',S.r],['DNS server',S.r]].forEach(function(x){dl.appendChild(el('dt','',x[0]));dl.appendChild(el('dd','',x[1]))});c.appendChild(dl);
+var ol=el('ol','ir-steps');STEPS[S.d].forEach(function(t){ol.appendChild(el('li','',t))});c.appendChild(ol);
+if(S.d==='windows'){cmd(c,'Or in Command Prompt as administrator (change Wi-Fi to your connection’s name)','netsh interface ipv4 set address name="Wi-Fi" static '+ip+' 255.255.255.0 '+S.r+'\nnetsh interface ipv4 set dnsservers name="Wi-Fi" static '+S.r);cmd(c,'Undo','netsh interface ipv4 set address name="Wi-Fi" source=dhcp\nnetsh interface ipv4 set dnsservers name="Wi-Fi" source=dhcp')}
+else c.appendChild(el('p','ir-tool-note','To undo, set IP and DNS back to automatic.'));
+o.appendChild(c);o.appendChild(el('p','ir-tool-note','Before saving, check that '+ip+' is outside your router’s automatic range and not already in use. These values suit a network with mask 255.255.255.0.'))}
+document.getElementById('ir-tool').addEventListener('click',function(e){var b=e.target.closest('[data-r],[data-n],[data-d]');if(!b)return;['r','n','d'].forEach(function(k){if(b.hasAttribute('data-'+k))S[k]=b.getAttribute('data-'+k)});if(b.hasAttribute('data-r'))inp.value='';draw()});
+inp.addEventListener('input',function(){if(inp.value.trim()){S.r=inp.value.trim();draw()}});draw()})();</script>
+</body>
+</html>
