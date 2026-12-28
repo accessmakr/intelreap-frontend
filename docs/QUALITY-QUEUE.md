@@ -328,6 +328,7 @@ Built already: What is an IP address, Printer IP, Router IP, Slow DNS. Keyword c
 - **Tool:** PTR lookup via public DoH (T4)
 - **Diagrams (purpose of each):** Teaches: forward vs reverse lookup and the reversed in-addr.arpa name; Teaches: mail-server PTR check flow
 - **Notes:** Separate intent from reverse IP (A2).
+- **Status:** BUILT 2026-12 (queue item 15) from `specs/rdns.py`, `rdns_figs.py`, `rdns_tool.py`. Tool: own address in one tap, forward confirmation, mail verdict, copyable request to the provider; 19 mocked browser tests pass. 4 diagrams viewed, 13 FAQs. Competitor reads: Copahost, nslookup.io, IPGeolocation.io. Not tested against live DNS or the live backend.
 
 ### P5 Does Your IP Address Change?
 - **URL:** `/learn/does-ip-address-change`
