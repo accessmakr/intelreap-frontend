@@ -21,7 +21,8 @@
   "learn/what-is-a-good-internet-speed.html": "What Is a Good Internet Speed? How Much You Need",
   "learn/is-300-mbps-fast.html": "Is 300 Mbps Fast? What Each Speed Gets You",
   "learn/what-is-my-dns-server.html": "What Is My DNS Server? How to Find and Test It",
-  "learn/reverse-dns-lookup.html": "Reverse DNS Lookup: Check and Fix PTR Records"
+  "learn/reverse-dns-lookup.html": "Reverse DNS Lookup: Check and Fix PTR Records",
+  "learn/does-ip-address-change.html": "Does Your IP Address Change? Check Yours Over Time"
  },
  "related": {
   "learn/what-is-an-ip-address.html": [
@@ -38,8 +39,8 @@
     "why": "A private address in practice: your printer"
    },
    {
-    "to": "learn/what-is-reverse-ip-lookup.html",
-    "why": "What an address reveals about a website host"
+    "to": "learn/does-ip-address-change.html",
+    "why": "Track whether yours stays the same"
    }
   ],
   "guides/how-to-find-ip-address-of-any-device.html": [
@@ -356,6 +357,24 @@
    {
     "to": "learn/what-is-an-ip-address.html",
     "why": "What the address behind the name means"
+   },
+   {
+    "to": "learn/does-ip-address-change.html",
+    "why": "When and why an address changes"
+   }
+  ],
+  "learn/does-ip-address-change.html": [
+   {
+    "to": "learn/what-is-an-ip-address.html",
+    "why": "What the address is and what it reveals"
+   },
+   {
+    "to": "learn/find-router-ip-address.html",
+    "why": "Open your router to check its settings"
+   },
+   {
+    "to": "learn/reverse-dns-lookup.html",
+    "why": "See the name behind your address"
    }
   ]
  }

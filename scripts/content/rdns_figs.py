@@ -14,9 +14,9 @@ N3=['A missing name or a different','address fails the check.']
 C4=[['You','ask for the name'],['Your host or provider','manages the address'],['Reverse zone','gets the PTR record']]
 N4=['Your own domain settings','cannot create a PTR record.']
 def wide(C,label,note,acc):
-    n=len(C); w=188 if n==3 else 138; gap=(624-n*w)/(n-1); s=DEFS
+    n=len(C); w={2:260,3:188}.get(n,138); gap=(624-n*w)/(n-1); s=DEFS
     for i,c in enumerate(C):
-        x=8+i*(w+gap); s+=rb(x,16,w,70,c,acc=(i==acc),sz=12.5 if n==3 else 11.5)
+        x=8+i*(w+gap); s+=rb(x,16,w,70,c,acc=(i==acc),sz=12.5 if n<4 else 11)
         if i<n-1: s+=ln(x+w,51,x+w+gap,51)
     s+=mt(320,122,note,12)
     return mk('640 158',s,label)
