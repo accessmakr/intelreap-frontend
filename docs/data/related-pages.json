@@ -20,7 +20,8 @@
   "guides/how-to-enable-webgl.html": "How to Enable WebGL (and Fix WebGL Not Working)",
   "learn/what-is-a-good-internet-speed.html": "What Is a Good Internet Speed? How Much You Need",
   "learn/is-300-mbps-fast.html": "Is 300 Mbps Fast? What Each Speed Gets You",
-  "learn/what-is-my-dns-server.html": "What Is My DNS Server? How to Find and Test It"
+  "learn/what-is-my-dns-server.html": "What Is My DNS Server? How to Find and Test It",
+  "learn/reverse-dns-lookup.html": "Reverse DNS Lookup: Check and Fix PTR Records"
  },
  "related": {
   "learn/what-is-an-ip-address.html": [
@@ -121,6 +122,10 @@
    {
     "to": "learn/what-is-device-fingerprinting.html",
     "why": "Another way sites recognise visitors"
+   },
+   {
+    "to": "learn/reverse-dns-lookup.html",
+    "why": "Check and fix PTR records"
    }
   ],
   "learn/why-does-my-internet-speed-fluctuate.html": [
@@ -333,6 +338,24 @@
    {
     "to": "learn/what-is-reverse-ip-lookup.html",
     "why": "See the hostname behind a resolver address"
+   },
+   {
+    "to": "learn/reverse-dns-lookup.html",
+    "why": "Look up the name behind an address"
+   }
+  ],
+  "learn/reverse-dns-lookup.html": [
+   {
+    "to": "learn/what-is-reverse-ip-lookup.html",
+    "why": "List the sites that point to an address"
+   },
+   {
+    "to": "learn/what-is-my-dns-server.html",
+    "why": "See which resolver answers your lookups"
+   },
+   {
+    "to": "learn/what-is-an-ip-address.html",
+    "why": "What the address behind the name means"
    }
   ]
  }

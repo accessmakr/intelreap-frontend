@@ -325,6 +325,12 @@
   force = true
 
 [[redirects]]
+  from = "/learn/reverse-dns-lookup.html"
+  to = "/learn/reverse-dns-lookup"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/learn/what-is-my-dns-server.html"
   to = "/learn/what-is-my-dns-server"
   status = 301

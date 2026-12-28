@@ -150,6 +150,11 @@
    "modified": "2026-12-25",
    "published": "2026-12-24"
   },
+  "learn/reverse-dns-lookup.html": {
+   "kind": "article",
+   "modified": "2026-12-28",
+   "published": "2026-12-28"
+  },
   "learn/webrtc-leak-test-and-shield.html": {
    "kind": "article",
    "modified": "2026-11-18",
