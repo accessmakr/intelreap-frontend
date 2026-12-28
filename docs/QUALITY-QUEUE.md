@@ -336,6 +336,7 @@ Built already: What is an IP address, Printer IP, Router IP, Slow DNS. Keyword c
 - **Questions to answer:** When and why it changes; static vs dynamic; mobile vs home.
 - **Tool:** Live IP plus local-only "changed since last visit" (T1)
 - **Diagrams (purpose of each):** Teaches: lease and renewal over time; Teaches: what changes when you move between networks
+- **Status:** BUILT 2026-12 (queue item 16) from `specs/ip_change.py`, `ipchg_figs.py`, `ipchg_tool.py`. Tracker keeps up to 20 entries in the browser only; 17 mocked browser tests pass. 4 diagrams viewed, 12 FAQs. Leader read in full: IPGeolocation.io; others read from search text. Privacy policy storage sentence extended (no date moved). Not tested against the live backend.
 
 ### P8 Change the IP of One Device (Windows 11, static/local)
 - **URL:** `/learn/change-ip-address-one-device`
