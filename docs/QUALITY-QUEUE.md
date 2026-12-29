@@ -354,6 +354,7 @@ Built already: What is an IP address, Printer IP, Router IP, Slow DNS. Keyword c
 - **Tool:** Latency test to the Worker (T3)
 - **Diagrams (purpose of each):** Teaches: round trip time; Teaches: jitter is variation in latency, not a higher number
 - **Notes:** 18.1K searches. Cite ITU-T G.114 for voice delay if used.
+- **Status:** BUILT 2026-12 (queue item 18) from `specs/latency.py`, `latency_figs.py`, `latency_tool.py`. One-tap test uses the same two public endpoints as the speed stability tool, not the Worker (spares backend requests); 13 browser tests with simulated replies pass. 4 diagrams viewed, 11 FAQs. Not tested on a real network.
 
 ### P3 Find Your IP on iPhone and Android
 - **URL:** `/learn/find-ip-address-on-iphone-android`

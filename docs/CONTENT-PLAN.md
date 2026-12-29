@@ -180,3 +180,4 @@ Known data caveats: the same phrase shows different KD in different rows (for ex
 - New article D6 built (queue item 15): `/learn/reverse-dns-lookup`. Reverse IP page links to it (no date moved).
 - New article P5 built (queue item 16): `/learn/does-ip-address-change`.
 - New article P8 built (queue item 17): `/learn/change-ip-address-of-device`.
+- New article S3 built (queue item 18): `/learn/what-is-a-latency-test`.
