@@ -24,7 +24,8 @@
   "learn/reverse-dns-lookup.html": "Reverse DNS Lookup: Check and Fix PTR Records",
   "learn/does-ip-address-change.html": "Does Your IP Address Change? Check Yours Over Time",
   "learn/change-ip-address-of-device.html": "How to Change the IP Address of One Device",
-  "learn/what-is-a-latency-test.html": "What Is a Latency Test? Run One and Read It"
+  "learn/what-is-a-latency-test.html": "What Is a Latency Test? Run One and Read It",
+  "learn/find-ip-address-on-iphone-android.html": "How to Find an IP Address on iPhone and Android"
  },
  "related": {
   "learn/what-is-an-ip-address.html": [
@@ -59,8 +60,8 @@
     "why": "Printer-specific steps for Brother, HP, Epson and Canon"
    },
    {
-    "to": "learn/what-is-reverse-ip-lookup.html",
-    "why": "Look up who sits behind an address"
+    "to": "learn/find-ip-address-on-iphone-android.html",
+    "why": "The full steps for iPhone and Android"
    }
   ],
   "learn/find-router-ip-address.html": [
@@ -395,6 +396,10 @@
    {
     "to": "learn/find-printer-ip-address.html",
     "why": "Keep a printer on one address"
+   },
+   {
+    "to": "learn/find-ip-address-on-iphone-android.html",
+    "why": "Find your phone’s current address"
    }
   ],
   "learn/what-is-a-latency-test.html": [
@@ -409,6 +414,20 @@
    {
     "to": "learn/how-to-fix-slow-dns-lookup.html",
     "why": "Time the lookup before a page loads"
+   }
+  ],
+  "learn/find-ip-address-on-iphone-android.html": [
+   {
+    "to": "guides/how-to-find-ip-address-of-any-device.html",
+    "why": "Find addresses on computers and other devices"
+   },
+   {
+    "to": "learn/does-ip-address-change.html",
+    "why": "Why the address you found can change"
+   },
+   {
+    "to": "learn/what-is-an-ip-address.html",
+    "why": "What the numbers mean"
    }
   ]
  }

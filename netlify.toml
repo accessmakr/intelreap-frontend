@@ -325,6 +325,12 @@
   force = true
 
 [[redirects]]
+  from = "/learn/find-ip-address-on-iphone-android.html"
+  to = "/learn/find-ip-address-on-iphone-android"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/learn/what-is-a-latency-test.html"
   to = "/learn/what-is-a-latency-test"
   status = 301
