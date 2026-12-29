@@ -38,6 +38,7 @@
 - [Reverse DNS Lookup: Check and Fix PTR Records](https://intelreap.com/learn/reverse-dns-lookup): Run a reverse DNS lookup, confirm the PTR name points back and get one set.
 - [Does Your IP Address Change? Check Yours Over Time](https://intelreap.com/learn/does-ip-address-change): Check your IP, track changes over time and learn what triggers a new address.
 - [How to Change the IP Address of One Device](https://intelreap.com/learn/change-ip-address-of-device): Safe values, steps for each system and undo for a manual or reserved IP address.
+- [What Is a Latency Test? Run One and Read It](https://intelreap.com/learn/what-is-a-latency-test): One-tap latency and jitter test with published targets for calls.
 - [GPU Troubleshooting: Fix Common GPU Problems](https://intelreap.com/guides/gpu-troubleshooting-guide): Match your GPU symptom to the fix: driver crashes, black screens, high or low usage, glitches, HAGS, undervolting, Ti names and moving a PC with a card.
 - [How to Enable WebGL (and Fix WebGL Not Working)](https://intelreap.com/guides/how-to-enable-webgl): Check whether WebGL and WebGPU work in your browser, then fix it in Chrome, Edge, Firefox or Safari: acceleration, blocklists and error messages.
 - [How to Find an IP Address on Any Device or Site](https://intelreap.com/guides/how-to-find-ip-address-of-any-device): Find your public IP with a live check, your device's IP on Windows, Mac, Linux, iPhone and Android, your router, another device on your network, or the IP address of a website or game server.

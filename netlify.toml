@@ -325,6 +325,12 @@
   force = true
 
 [[redirects]]
+  from = "/learn/what-is-a-latency-test.html"
+  to = "/learn/what-is-a-latency-test"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/learn/change-ip-address-of-device.html"
   to = "/learn/change-ip-address-of-device"
   status = 301

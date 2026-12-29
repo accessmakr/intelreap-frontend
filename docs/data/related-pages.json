@@ -23,7 +23,8 @@
   "learn/what-is-my-dns-server.html": "What Is My DNS Server? How to Find and Test It",
   "learn/reverse-dns-lookup.html": "Reverse DNS Lookup: Check and Fix PTR Records",
   "learn/does-ip-address-change.html": "Does Your IP Address Change? Check Yours Over Time",
-  "learn/change-ip-address-of-device.html": "How to Change the IP Address of One Device"
+  "learn/change-ip-address-of-device.html": "How to Change the IP Address of One Device",
+  "learn/what-is-a-latency-test.html": "What Is a Latency Test? Run One and Read It"
  },
  "related": {
   "learn/what-is-an-ip-address.html": [
@@ -144,8 +145,8 @@
     "why": "A second connection for reliability"
    },
    {
-    "to": "learn/what-is-a-good-internet-speed.html",
-    "why": "Work out how much speed your household needs"
+    "to": "learn/what-is-a-latency-test.html",
+    "why": "Test delay and jitter with one tap"
    }
   ],
   "learn/can-you-have-two-isps-in-one-house.html": [
@@ -306,8 +307,8 @@
     "why": "Open your router to see what is using your connection"
    },
    {
-    "to": "learn/is-300-mbps-fast.html",
-    "why": "What each speed tier gets you, from 50 Mbps to 1 Gig"
+    "to": "learn/what-is-a-latency-test.html",
+    "why": "Check delay as well as speed"
    }
   ],
   "learn/is-300-mbps-fast.html": [
@@ -394,6 +395,20 @@
    {
     "to": "learn/find-printer-ip-address.html",
     "why": "Keep a printer on one address"
+   }
+  ],
+  "learn/what-is-a-latency-test.html": [
+   {
+    "to": "learn/why-does-my-internet-speed-fluctuate.html",
+    "why": "Compare two situations over 30 seconds"
+   },
+   {
+    "to": "learn/what-is-a-good-internet-speed.html",
+    "why": "Work out how much speed you need"
+   },
+   {
+    "to": "learn/how-to-fix-slow-dns-lookup.html",
+    "why": "Time the lookup before a page loads"
    }
   ]
  }
