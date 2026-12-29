@@ -180,6 +180,11 @@
     "file": "learn/what-is-a-gpu.html"
   },
   {
+    "url": "https://intelreap.com/learn/what-is-a-latency-test",
+    "lastmod": "2026-12-29",
+    "file": "learn/what-is-a-latency-test.html"
+  },
+  {
     "url": "https://intelreap.com/learn/what-is-a-vpn-concentrator",
     "lastmod": "2026-12-06",
     "file": "learn/what-is-a-vpn-concentrator.html"
@@ -228,10 +233,5 @@
     "url": "https://intelreap.com/terms-of-use",
     "lastmod": "2026-11-12",
     "file": "terms-of-use.html"
-  },
-  {
-    "url": "https://intelreap.com/learn/what-is-a-latency-test",
-    "lastmod": "2026-12-29",
-    "file": "learn/what-is-a-latency-test.html"
   }
 ]
