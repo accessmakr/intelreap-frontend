@@ -362,6 +362,7 @@ Built already: What is an IP address, Printer IP, Router IP, Slow DNS. Keyword c
 - **Questions to answer:** Which IP they mean (Wi-Fi private, public, mobile data); steps; "do phones have IPs".
 - **Tool:** OS-aware steps plus live public IP (T1)
 - **Diagrams (purpose of each):** Teaches: a phone has more than one address and which is which
+- **Status:** BUILT 2026-12 as `/learn/find-ip-address-on-iphone-android` from `specs/phone_ip.py`, `phoneip_figs.py`, `phoneip_tool.py`. 14 browser tests pass; 4 diagrams viewed, 11 FAQs. iPhone and Samsung paths rest on the TP-Link page and general guides, not Apple or Samsung pages. Not tested on real phones.
 
 ### P4 Find Your IP on Windows, Mac and Linux
 - **URL:** `/learn/find-ip-address-on-windows-mac-linux`

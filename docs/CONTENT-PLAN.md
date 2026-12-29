@@ -181,3 +181,4 @@ Known data caveats: the same phrase shows different KD in different rows (for ex
 - New article P5 built (queue item 16): `/learn/does-ip-address-change`.
 - New article P8 built (queue item 17): `/learn/change-ip-address-of-device`.
 - New article S3 built (queue item 18): `/learn/what-is-a-latency-test`.
+- New article P3 built: `/learn/find-ip-address-on-iphone-android`.
