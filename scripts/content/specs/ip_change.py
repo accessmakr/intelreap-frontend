@@ -4,9 +4,9 @@ from ipchg_figs import WIDE
 from ipchg_tool import tool_html,tool_js
 F1,F2,F3,F4=WIDE
 DESC="Yes, most home and mobile IP addresses can change. Check yours with one tap, track it over time and see what triggers a new address."
-TODAY=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+PUBLISHED='2026-12-28'  # fixed: a rebuild must never move a page date
 A=lambda u,t:'<a href="/learn/'+u+'">'+t+'</a>'
-S=dict(slug='does-ip-address-change',dir='learn',date=TODAY,date_label='',plan='P5',tool_html=tool_html,tool_js=tool_js,
+S=dict(slug='does-ip-address-change',dir='learn',date=PUBLISHED,date_label='',plan='P5',tool_html=tool_html,tool_js=tool_js,
 title="Does Your IP Address Change? Check Yours Over Time",
 headline="Does Your IP Address Change? When, Why and How to Tell",
 desc=DESC,

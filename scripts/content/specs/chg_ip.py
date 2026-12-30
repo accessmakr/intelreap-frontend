@@ -4,9 +4,9 @@ from chgip_figs import WIDE
 from chgip_tool import tool_html,tool_js
 F1,F2,F3,F4=WIDE
 DESC="Change the IP address of one computer, phone or printer: tap to get safe values, follow the steps for your system and undo it if needed."
-TODAY=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+PUBLISHED='2026-12-28'  # fixed: a rebuild must never move a page date
 A=lambda u,t:'<a href="/learn/'+u+'">'+t+'</a>'
-S=dict(slug='change-ip-address-of-device',dir='learn',date=TODAY,date_label='',plan='P8',tool_html=tool_html,tool_js=tool_js,
+S=dict(slug='change-ip-address-of-device',dir='learn',date=PUBLISHED,date_label='',plan='P8',tool_html=tool_html,tool_js=tool_js,
 title="How to Change the IP Address of One Device",
 headline="How to Change the IP Address of One Device: Windows, Mac, Phone and Printer",
 desc=DESC,

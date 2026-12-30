@@ -4,8 +4,8 @@ from dnssrv_figs import WIDE
 from dnssrv_tool import tool_html,tool_js
 F1,F2,F3,F4=WIDE
 DESC="What is my DNS server? Tap to see which resolver answers your browser, then find the DNS setting on Windows, Mac, iPhone, Android, Linux or your router."
-TODAY=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
-S=dict(slug='what-is-my-dns-server',dir='learn',date=TODAY,date_label='',plan='D2',
+PUBLISHED='2026-12-26'  # fixed: a rebuild must never move a page date
+S=dict(slug='what-is-my-dns-server',dir='learn',date=PUBLISHED,date_label='',plan='D2',
 tool_html=tool_html,tool_js=tool_js,
 title="What Is My DNS Server? How to Find and Test It",
 headline="What Is My DNS Server? Test the Resolver That Answers You and Find It on Any Device",

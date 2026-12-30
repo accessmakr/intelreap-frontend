@@ -4,9 +4,9 @@ from rdns_figs import WIDE
 from rdns_tool import tool_html,tool_js
 F1,F2,F3,F4=WIDE
 DESC="Run a reverse DNS lookup on your own IP in one tap, check that the PTR name points back, and get the request to send your provider if mail checks fail."
-TODAY=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+PUBLISHED='2026-12-28'  # fixed: a rebuild must never move a page date
 A=lambda u,t:'<a href="/learn/'+u+'">'+t+'</a>'
-S=dict(slug='reverse-dns-lookup',dir='learn',date=TODAY,date_label='',plan='D6',tool_html=tool_html,tool_js=tool_js,
+S=dict(slug='reverse-dns-lookup',dir='learn',date=PUBLISHED,date_label='',plan='D6',tool_html=tool_html,tool_js=tool_js,
 title="Reverse DNS Lookup: Check and Fix PTR Records",
 headline="Reverse DNS Lookup: What a PTR Record Is, How to Check It and How to Get One Set",
 desc=DESC,

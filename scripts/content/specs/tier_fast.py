@@ -4,11 +4,11 @@ from tierfast_figs import WIDE
 from tierfast_tool import tool_html,tool_js,calc
 F1,F2,F3,F4=WIDE
 DESC='Is 300 Mbps fast? See what 50 Mbps to 1 Gig gets you in 4K streams, calls and downloads, why upload and Wi-Fi matter, and how to read a plan name.'
-TODAY=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+PUBLISHED='2026-12-24'  # fixed: a rebuild must never move a page date
 TIER_ROWS=[]
 for t in (50,100,150,200,250,300,500,1000):
     c=calc(t,t); TIER_ROWS.append([('1 Gig (1,000 Mbps)' if t==1000 else f'{t} Mbps'),c['mbs'],str(c['k4']),str(c['k1080']),c['t100']])
-S=dict(slug='is-300-mbps-fast',dir='learn',date=TODAY,date_label='',plan='S2',
+S=dict(slug='is-300-mbps-fast',dir='learn',date=PUBLISHED,date_label='',plan='S2',
 tool_html=tool_html,tool_js=tool_js,
 title='Is 300 Mbps Fast? What Each Speed Gets You',
 headline='Is 300 Mbps Fast? What 50 Mbps to 1 Gig Gets You, and What the Plan Name Leaves Out',

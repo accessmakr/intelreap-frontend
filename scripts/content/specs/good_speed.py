@@ -4,8 +4,8 @@ from goodspeed_figs import WIDE
 from goodspeed_tool import tool_html,tool_js
 F1,F2,F3,F4=WIDE
 DESC='What is a good internet speed? Add up what your household does at once with a calculator, see published Mbps per activity, and find out why tests read low.'
-TODAY=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
-S=dict(slug='what-is-a-good-internet-speed',dir='learn',date=TODAY,date_label='',plan='S1',
+PUBLISHED='2026-12-20'  # fixed: a rebuild must never move a page date
+S=dict(slug='what-is-a-good-internet-speed',dir='learn',date=PUBLISHED,date_label='',plan='S1',
 tool_html=tool_html,tool_js=tool_js,
 title='What Is a Good Internet Speed? How Much You Need',
 headline='What Is a Good Internet Speed? How Much You Need, Activity by Activity',

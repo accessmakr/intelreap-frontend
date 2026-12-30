@@ -4,9 +4,9 @@ from phoneip_figs import WIDE
 from phoneip_tool import tool_html,tool_js
 F1,F2,F3,F4=WIDE
 DESC="Find the IP address on your iPhone or Android phone: see your public IP with one tap and get the exact steps for your Wi-Fi address."
-TODAY=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+PUBLISHED='2026-12-29'  # fixed: a rebuild must never move a page date
 A=lambda u,t:'<a href="/learn/'+u+'">'+t+'</a>'
-S=dict(slug='find-ip-address-on-iphone-android',dir='learn',date=TODAY,date_label='',plan='P3',tool_html=tool_html,tool_js=tool_js,
+S=dict(slug='find-ip-address-on-iphone-android',dir='learn',date=PUBLISHED,date_label='',plan='P3',tool_html=tool_html,tool_js=tool_js,
 title="How to Find an IP Address on iPhone and Android",
 headline="How to Find Your IP Address on an iPhone or Android Phone",
 desc=DESC,
