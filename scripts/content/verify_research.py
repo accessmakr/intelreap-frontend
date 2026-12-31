@@ -2,7 +2,7 @@
 """Every page with a research record must cite only pages listed as opened in it, and the record must map queries and leaders.
 PENDING lists new articles whose record is still owed; remove each entry when its record is written."""
 import glob,os,re,sys
-PENDING={'find-ip-address-on-iphone-android','change-ip-address-of-device','does-ip-address-change','reverse-dns-lookup','what-is-my-dns-server'}
+PENDING={'change-ip-address-of-device','does-ip-address-change','reverse-dns-lookup','what-is-my-dns-server'}
 NEW_SINCE='2026-12-26'
 def main():
     import json
