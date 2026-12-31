@@ -662,3 +662,12 @@ Method: each page's pre-rebuild text (`git show <commit>~1:<path>`, commits list
 Total restoration across the four pages: about 1,950 words. Each addition needs a primary source or an explicit 'general practice' label. Order when it starts: WebRTC and Two-ISPs first (clear regressions), then WebGL, then Reverse IP.
 
 **Admitted process faults behind O3.** I promised a Search Console query check for Two-ISPs and did not run it; I ran it only for WebGL and the VPN and MAC page. I changed the WebRTC title and dropped 'shield' without checking the impressions at stake. I condensed several valid sections instead of correcting their wrong sentences.
+
+### Full-standard redo of the thin new articles
+
+**To be done (logged 2026-12-31 at owner request, not started), in this order, before new article P4:**
+1. Redo P8, `/learn/change-ip-address-of-device`, to the full standard: map its queries, read three leading pages in full, open every cited source, fill the gaps, write the research record.
+2. Redo P5, `/learn/does-ip-address-change`, the same way.
+3. Redo D6, `/learn/reverse-dns-lookup`, the same way.
+4. Review D2, `/learn/what-is-my-dns-server`, against the same list and write its record.
+No page date moves. Remove each page from PENDING in `scripts/content/verify_research.py` when its record is written.

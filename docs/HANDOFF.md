@@ -60,6 +60,14 @@ intelreap.com was submitted to Google AdSense on 2026-11-12. Review can take a f
 | 13 panels | Retrofitted by the other agent (panel merges up to panel 11 are on main); not part of the article work |
 
 ## Outstanding (owner-approved 2026-11-19, not started)
+
+**To be done (logged 2026-12-31 at owner request, not started), in this order, before new article P4:**
+1. Redo P8, `/learn/change-ip-address-of-device`, to the full standard: map its queries, read three leading pages in full, open every cited source, fill the gaps, write the research record.
+2. Redo P5, `/learn/does-ip-address-change`, the same way.
+3. Redo D6, `/learn/reverse-dns-lookup`, the same way.
+4. Review D2, `/learn/what-is-my-dns-server`, against the same list and write its record.
+No page date moves. Remove each page from PENDING in `scripts/content/verify_research.py` when its record is written.
+
 These were approved as ledger items after the owner questioned how much the VPN and MAC rebuild cut (3,374 to 1,759 words). Nothing here is built yet. Full detail is in `docs/QUALITY-QUEUE.md` section 10.
 - **O1 Restore the five removed VPN and MAC topics as their own articles** (ExitLag, VPN in incognito, Steam pricing, qBittorrent binding, Mac VPN and device management). The old text is `git show ab620b9~1:learn/does-a-vpn-change-your-mac-address.html`. Each needs the standard process (audit, primary-source check, spec approval) and none is a copy-paste. The Steam and qBittorrent topics need an owner decision first because the AdSense review is pending.
 - **O2 Expand the VPN and MAC page only where useful** (find your MAC, router MAC filtering, hotspot login), target about 2,300 to 2,600 words, each addition sourced and judged at build.
