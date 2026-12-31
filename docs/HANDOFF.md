@@ -99,5 +99,5 @@ Every article links to 5 different pages from its body text, one link per paragr
 Adding links, a pointer sentence, wording fixes or removing notes never moves a page date. Only a real content rewrite or new page does.
 
 ## Research record rule (2026-12-30)
-Each new article has docs/research/<slug>.md: mapped queries and the section answering each, three leading pages read in full with gaps, and every cited page actually opened. `python3 scripts/content/verify_research.py` must report 0 problems; its PENDING list holds the articles still owed (P3, P8, P5, D6, D2 review).
+Each new article has docs/research/<slug>.md: mapped queries and the section answering each, three leading pages read in full with gaps, and every cited page actually opened. `python3 scripts/content/verify_research.py` must report 0 problems; its PENDING list holds the articles still owed (P8, P5, D6, D2 review).
 Rebuilds no longer move page dates (layout.py); to date a real rewrite, edit page-dates.json and run apply_dates.py.
