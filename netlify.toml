@@ -325,6 +325,12 @@
   force = true
 
 [[redirects]]
+  from = "/learn/how-to-change-ip-address.html"
+  to = "/learn/how-to-change-ip-address"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/learn/find-ip-address-on-windows-mac-linux.html"
   to = "/learn/find-ip-address-on-windows-mac-linux"
   status = 301

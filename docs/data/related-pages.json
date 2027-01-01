@@ -26,7 +26,8 @@
   "learn/change-ip-address-of-device.html": "How to Change the IP Address of One Device",
   "learn/what-is-a-latency-test.html": "What Is a Latency Test? Run One and Read It",
   "learn/find-ip-address-on-iphone-android.html": "How to Find an IP Address on iPhone and Android",
-  "learn/find-ip-address-on-windows-mac-linux.html": "Find Your IP Address on Windows, Mac or Linux"
+  "learn/find-ip-address-on-windows-mac-linux.html": "Find Your IP Address on Windows, Mac or Linux",
+  "learn/how-to-change-ip-address.html": "How to Change Your IP Address (What Works)"
  },
  "related": {
   "learn/what-is-an-ip-address.html": [
@@ -373,23 +374,19 @@
     "why": "What the address is and what it reveals"
    },
    {
-    "to": "learn/find-router-ip-address.html",
-    "why": "Open your router to check its settings"
-   },
-   {
     "to": "learn/reverse-dns-lookup.html",
     "why": "See the name behind your address"
    },
    {
     "to": "learn/find-ip-address-on-windows-mac-linux.html",
     "why": "Read your computer’s address"
+   },
+   {
+    "to": "learn/how-to-change-ip-address.html",
+    "why": "Methods to get a different address"
    }
   ],
   "learn/change-ip-address-of-device.html": [
-   {
-    "to": "learn/find-router-ip-address.html",
-    "why": "Open the router to reserve an address"
-   },
    {
     "to": "learn/does-ip-address-change.html",
     "why": "What makes the public address change"
@@ -401,6 +398,10 @@
    {
     "to": "learn/find-ip-address-on-iphone-android.html",
     "why": "Find your phone’s current address"
+   },
+   {
+    "to": "learn/how-to-change-ip-address.html",
+    "why": "Change the public address too"
    }
   ],
   "learn/what-is-a-latency-test.html": [
@@ -447,6 +448,20 @@
    {
     "to": "learn/does-ip-address-change.html",
     "why": "Why the address can change"
+   }
+  ],
+  "learn/how-to-change-ip-address.html": [
+   {
+    "to": "learn/does-ip-address-change.html",
+    "why": "When and why it changes on its own"
+   },
+   {
+    "to": "learn/change-ip-address-of-device.html",
+    "why": "Set one device’s address safely"
+   },
+   {
+    "to": "learn/webrtc-leak-test-and-shield.html",
+    "why": "Check the old address is not leaking"
    }
   ]
  }
