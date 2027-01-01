@@ -25,7 +25,8 @@
   "learn/does-ip-address-change.html": "Does Your IP Address Change? Check Yours Over Time",
   "learn/change-ip-address-of-device.html": "How to Change the IP Address of One Device",
   "learn/what-is-a-latency-test.html": "What Is a Latency Test? Run One and Read It",
-  "learn/find-ip-address-on-iphone-android.html": "How to Find an IP Address on iPhone and Android"
+  "learn/find-ip-address-on-iphone-android.html": "How to Find an IP Address on iPhone and Android",
+  "learn/find-ip-address-on-windows-mac-linux.html": "Find Your IP Address on Windows, Mac or Linux"
  },
  "related": {
   "learn/what-is-an-ip-address.html": [
@@ -380,8 +381,8 @@
     "why": "See the name behind your address"
    },
    {
-    "to": "learn/change-ip-address-of-device.html",
-    "why": "Change or fix one device’s address"
+    "to": "learn/find-ip-address-on-windows-mac-linux.html",
+    "why": "Read your computer’s address"
    }
   ],
   "learn/change-ip-address-of-device.html": [
@@ -428,6 +429,24 @@
    {
     "to": "learn/what-is-an-ip-address.html",
     "why": "What the numbers mean"
+   },
+   {
+    "to": "learn/find-ip-address-on-windows-mac-linux.html",
+    "why": "The steps for computers"
+   }
+  ],
+  "learn/find-ip-address-on-windows-mac-linux.html": [
+   {
+    "to": "learn/find-ip-address-on-iphone-android.html",
+    "why": "The same for phones"
+   },
+   {
+    "to": "learn/find-router-ip-address.html",
+    "why": "Use the gateway address"
+   },
+   {
+    "to": "learn/does-ip-address-change.html",
+    "why": "Why the address can change"
    }
   ]
  }
