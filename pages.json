@@ -150,6 +150,11 @@
     "file": "learn/find-router-ip-address.html"
   },
   {
+    "url": "https://intelreap.com/learn/how-to-change-ip-address",
+    "lastmod": "2027-01-01",
+    "file": "learn/how-to-change-ip-address.html"
+  },
+  {
     "url": "https://intelreap.com/learn/how-to-fix-slow-dns-lookup",
     "lastmod": "2026-11-06",
     "file": "learn/how-to-fix-slow-dns-lookup.html"
@@ -243,10 +248,5 @@
     "url": "https://intelreap.com/terms-of-use",
     "lastmod": "2026-11-12",
     "file": "terms-of-use.html"
-  },
-  {
-    "url": "https://intelreap.com/learn/how-to-change-ip-address",
-    "lastmod": "2027-01-01",
-    "file": "learn/how-to-change-ip-address.html"
   }
 ]
