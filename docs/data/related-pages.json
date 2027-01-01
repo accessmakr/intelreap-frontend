@@ -305,12 +305,12 @@
     "why": "What a second line does and does not do for speed"
    },
    {
-    "to": "learn/find-router-ip-address.html",
-    "why": "Open your router to see what is using your connection"
-   },
-   {
     "to": "learn/what-is-a-latency-test.html",
     "why": "Check delay as well as speed"
+   },
+   {
+    "to": "learn/is-300-mbps-fast.html",
+    "why": "What a given speed gets you"
    }
   ],
   "learn/is-300-mbps-fast.html": [
