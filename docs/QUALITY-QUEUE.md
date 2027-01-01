@@ -369,6 +369,7 @@ Built already: What is an IP address, Printer IP, Router IP, Slow DNS. Keyword c
 - **Keywords:** 8 keywords; primary: how to lookup an ip address on a computer (590, KD 56, CPC 1.07)
 - **Questions to answer:** Own local and public IP by OS.
 - **Tool:** OS-aware commands plus live public IP (T1)
+- **Status:** BUILT 2027-01-01 as `/learn/find-ip-address-on-windows-mac-linux`; research record in docs/research/. 17 browser tests pass.
 - **Diagrams (purpose of each):** none planned; use tables
 - **Notes:** Overlaps hub A1; keep to OS command detail.
 
@@ -665,7 +666,7 @@ Total restoration across the four pages: about 1,950 words. Each addition needs 
 
 ### Full-standard redo of the thin new articles
 
-**To be done (logged 2026-12-31 at owner request, not started), in this order, before new article P4:**
+**To be done (logged at owner request, not started). Owner, 2027-01-01: new articles resume first; these follow the new-article queue:**
 1. Redo P8, `/learn/change-ip-address-of-device`, to the full standard: map its queries, read three leading pages in full, open every cited source, fill the gaps, write the research record.
 2. Redo P5, `/learn/does-ip-address-change`, the same way.
 3. Redo D6, `/learn/reverse-dns-lookup`, the same way.
