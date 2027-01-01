@@ -185,3 +185,4 @@ Known data caveats: the same phrase shows different KD in different rows (for ex
 - 2026-12-30 S3 redone to the full standard: eight sections added, monitoring in the tool, two sourcing errors fixed, research record added. Build tool fixed so rebuilds do not move dates. Page date unchanged.
 - 2026-12-30 P3 redone to the full standard: Private Relay, iPad, private Wi-Fi address, hotspot, IPv6, new address, gateway and fault-finding added; research record written. Page date unchanged.
 - 2027-01-01 New article P4 built: `/learn/find-ip-address-on-windows-mac-linux`.
+- New article P6 built: `/learn/how-to-change-ip-address` (P7 folded in).

@@ -380,6 +380,7 @@ Built already: What is an IP address, Printer IP, Router IP, Slow DNS. Keyword c
 - **Tool:** Before/after check (T1)
 - **Diagrams (purpose of each):** Teaches: which address you are changing (public vs private); Teaches: release and renew sequence
 - **Notes:** Highest-volume change query, 4.4K.
+- **Status:** BUILT as `/learn/how-to-change-ip-address`; P7's phone queries are answered on it, so no separate P7 page. Research record in docs/research/. 13 browser tests pass.
 
 ### P7 Change Your IP on iPhone and Android
 - **URL:** `/learn/change-ip-address-iphone-android`
