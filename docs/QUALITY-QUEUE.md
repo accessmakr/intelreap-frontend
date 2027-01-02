@@ -397,6 +397,7 @@ Built already: What is an IP address, Printer IP, Router IP, Slow DNS. Keyword c
 - **Tool:** "Is my IP hidden" check (T1)
 - **Diagrams (purpose of each):** Teaches: what each method hides and what still leaks
 - **Notes:** CPC $2.4. Compare by method, not by brand.
+- **Status:** BUILT as `/learn/how-to-hide-ip-address`; research record in docs/research/. 13 browser tests pass.
 
 ### S6 Does a VPN Slow Down Your Internet?
 - **URL:** `/learn/does-vpn-slow-down-internet`
