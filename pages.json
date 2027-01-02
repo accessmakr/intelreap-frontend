@@ -160,6 +160,11 @@
     "file": "learn/how-to-fix-slow-dns-lookup.html"
   },
   {
+    "url": "https://intelreap.com/learn/how-to-hide-ip-address",
+    "lastmod": "2027-01-02",
+    "file": "learn/how-to-hide-ip-address.html"
+  },
+  {
     "url": "https://intelreap.com/learn/how-to-protect-your-privacy-online",
     "lastmod": "2026-12-18",
     "file": "learn/how-to-protect-your-privacy-online.html"
@@ -248,10 +253,5 @@
     "url": "https://intelreap.com/terms-of-use",
     "lastmod": "2026-11-12",
     "file": "terms-of-use.html"
-  },
-  {
-    "url": "https://intelreap.com/learn/how-to-hide-ip-address",
-    "lastmod": "2027-01-02",
-    "file": "learn/how-to-hide-ip-address.html"
   }
 ]
