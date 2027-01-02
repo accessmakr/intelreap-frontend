@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_ID = {
     "privacy": "Privasi",
     "cookies": "Cookie",
     "terms": "Ketentuan",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "Pelajari",
     "cookie_settings": "Pengaturan cookie",
     "free_line": "Gratis digunakan. Tidak perlu akun.",

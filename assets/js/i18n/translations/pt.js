@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_PT = {
     "privacy": "Privacidade",
     "cookies": "Cookies",
     "terms": "Termos",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "Aprender",
     "cookie_settings": "Definições de cookies",
     "free_line": "Uso gratuito. Não é necessária conta.",

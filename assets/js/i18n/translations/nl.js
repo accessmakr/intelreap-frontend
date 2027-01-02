@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_NL = {
     "privacy": "Privacy",
     "cookies": "Cookies",
     "terms": "Voorwaarden",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "Leren",
     "cookie_settings": "Cookie-instellingen",
     "free_line": "Gratis te gebruiken. Geen account nodig.",

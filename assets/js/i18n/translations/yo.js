@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_YO = {
     "privacy": "Àṣírí",
     "cookies": "Kuki",
     "terms": "Àwọn Ìlànà",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "Kọ́",
     "cookie_settings": "Ètò kúkì",
     "free_line": "Ọ̀fẹ́ láti lò. Kò nílò àkọọ́lẹ̀.",

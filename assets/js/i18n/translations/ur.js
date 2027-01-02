@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_UR = {
     "privacy": "پرائیویسی",
     "cookies": "کوکیز",
     "terms": "شرائط",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "سیکھیں",
     "cookie_settings": "کوکی کی ترتیبات",
     "free_line": "استعمال مفت۔ اکاؤنٹ کی ضرورت نہیں۔",

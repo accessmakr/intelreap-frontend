@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_AR = {
     "privacy": "الخصوصية",
     "cookies": "ملفات تعريف الارتباط",
     "terms": "الشروط",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "تعلّم",
     "cookie_settings": "إعدادات ملفات تعريف الارتباط",
     "free_line": "مجاني الاستخدام. لا حاجة لإنشاء حساب.",

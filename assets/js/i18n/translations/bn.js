@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_BN = {
     "privacy": "গোপনীয়তা",
     "cookies": "কুকি",
     "terms": "শর্তাবলী",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "শিখুন",
     "cookie_settings": "কুকি সেটিংস",
     "free_line": "বিনামূল্যে ব্যবহারযোগ্য। অ্যাকাউন্ট লাগে না।",

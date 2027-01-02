@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_HI = {
     "privacy": "गोपनीयता",
     "cookies": "कुकीज़",
     "terms": "शर्तें",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "सीखें",
     "cookie_settings": "कुकी सेटिंग्स",
     "free_line": "उपयोग मुफ़्त। किसी खाते की आवश्यकता नहीं।",

@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_KO = {
     "privacy": "개인정보",
     "cookies": "쿠키",
     "terms": "이용 약관",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "배우기",
     "cookie_settings": "쿠키 설정",
     "free_line": "무료로 사용할 수 있습니다. 계정이 필요 없습니다.",

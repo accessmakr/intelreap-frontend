@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_TR = {
     "privacy": "Gizlilik",
     "cookies": "Çerezler",
     "terms": "Şartlar",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "Öğren",
     "cookie_settings": "Çerez ayarları",
     "free_line": "Kullanımı ücretsizdir. Hesap gerekmez.",

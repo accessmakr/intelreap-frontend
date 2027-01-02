@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_TH = {
     "privacy": "ความเป็นส่วนตัว",
     "cookies": "คุกกี้",
     "terms": "เงื่อนไข",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "เรียนรู้",
     "cookie_settings": "การตั้งค่าคุกกี้",
     "free_line": "ใช้งานฟรี ไม่ต้องมีบัญชี",

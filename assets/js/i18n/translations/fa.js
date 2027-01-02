@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_FA = {
     "privacy": "حریم خصوصی",
     "cookies": "کوکی‌ها",
     "terms": "شرایط",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "آموزش",
     "cookie_settings": "تنظیمات کوکی",
     "free_line": "استفاده رایگان. بدون نیاز به حساب کاربری.",

@@ -117,11 +117,11 @@ const LegalEngine = (() => {
               Connect
             </h4>
             <a
-              href="https://twitter.com/intelreap"
+              href="https://github.com/intelreap-hq"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Twitter / X
+              GitHub
             </a>
           </div>
 

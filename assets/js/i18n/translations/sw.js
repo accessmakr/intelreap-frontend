@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_SW = {
     "privacy": "Faragha",
     "cookies": "Kuki",
     "terms": "Masharti",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "Jifunze",
     "cookie_settings": "Mipangilio ya vidakuzi",
     "free_line": "Matumizi ni bure. Hakuna akaunti inayohitajika.",

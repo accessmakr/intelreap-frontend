@@ -24,7 +24,7 @@ const INTELREAP_CONFIG = {
   // ─────────────────────────────────────
 
   social: {
-    twitter: 'https://twitter.com/intelreap'
+    github: 'https://github.com/intelreap-hq'
   },
 
   // ─────────────────────────────────────

@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_JA = {
     "privacy": "プライバシー",
     "cookies": "Cookie",
     "terms": "利用規約",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "学ぶ",
     "cookie_settings": "Cookie 設定",
     "free_line": "無料でご利用いただけます。アカウント登録は不要です。",

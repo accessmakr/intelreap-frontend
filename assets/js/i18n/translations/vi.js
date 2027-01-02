@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_VI = {
     "privacy": "Quyền Riêng Tư",
     "cookies": "Cookie",
     "terms": "Điều Khoản",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "Tìm hiểu",
     "cookie_settings": "Cài đặt cookie",
     "free_line": "Miễn phí sử dụng. Không cần tài khoản.",

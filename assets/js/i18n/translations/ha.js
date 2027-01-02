@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_HA = {
     "privacy": "Keɓantawa",
     "cookies": "Kuki",
     "terms": "Sharuɗɗa",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "Koyi",
     "cookie_settings": "Saitunan kukis",
     "free_line": "Amfani kyauta. Ba a buƙatar asusu.",

@@ -580,7 +580,7 @@ window.NDIC_TRANSLATIONS_ZH = {
     "privacy": "隐私",
     "cookies": "Cookie",
     "terms": "条款",
-    "twitter": "Twitter / X",
+    "github": "GitHub",
     "col_learn": "学习",
     "cookie_settings": "Cookie 设置",
     "free_line": "免费使用，无需账户。",
