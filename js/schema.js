@@ -35,7 +35,7 @@ const SchemaSystem = (() => {
     },
     description: 'IntelReap provides free real-time network and device intelligence. No login required.',
     sameAs: [
-      'https://github.com/intelreap-hq'
+      'https://github.com/intelreap-hq/intelreap'
     ]
   })
 

@@ -13,7 +13,7 @@ const INTELREAP_REGISTRY = {
     tagline: 'Real-time network and device intelligence.',
     baseUrl: 'https://intelreap.com',
     logo: '/assets/images/icons/icon-512.png',
-    github: 'https://github.com/intelreap-hq'
+    github: 'https://github.com/intelreap-hq/intelreap'
   },
 
   // ─────────────────────────────────────
