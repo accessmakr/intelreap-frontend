@@ -27,7 +27,8 @@
   "learn/what-is-a-latency-test.html": "What Is a Latency Test? Run One and Read It",
   "learn/find-ip-address-on-iphone-android.html": "How to Find an IP Address on iPhone and Android",
   "learn/find-ip-address-on-windows-mac-linux.html": "Find Your IP Address on Windows, Mac or Linux",
-  "learn/how-to-change-ip-address.html": "How to Change Your IP Address (What Works)"
+  "learn/how-to-change-ip-address.html": "How to Change Your IP Address (What Works)",
+  "learn/how-to-hide-ip-address.html": "How to Hide or Mask Your IP Address"
  },
  "related": {
   "learn/what-is-an-ip-address.html": [
@@ -196,6 +197,10 @@
    {
     "to": "learn/what-is-an-ip-address.html",
     "why": "What the leaked address shows"
+   },
+   {
+    "to": "learn/how-to-hide-ip-address.html",
+    "why": "Methods to hide your address"
    }
   ],
   "learn/what-is-device-fingerprinting.html": [
@@ -462,6 +467,24 @@
    {
     "to": "learn/webrtc-leak-test-and-shield.html",
     "why": "Check the old address is not leaking"
+   },
+   {
+    "to": "learn/how-to-hide-ip-address.html",
+    "why": "Keep your address from websites"
+   }
+  ],
+  "learn/how-to-hide-ip-address.html": [
+   {
+    "to": "learn/how-to-change-ip-address.html",
+    "why": "Get a different address instead"
+   },
+   {
+    "to": "learn/webrtc-leak-test-and-shield.html",
+    "why": "Find the leak a VPN can miss"
+   },
+   {
+    "to": "learn/how-to-protect-your-privacy-online.html",
+    "why": "What else can see you"
    }
   ]
  }

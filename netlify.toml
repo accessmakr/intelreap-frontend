@@ -325,6 +325,12 @@
   force = true
 
 [[redirects]]
+  from = "/learn/how-to-hide-ip-address.html"
+  to = "/learn/how-to-hide-ip-address"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/learn/how-to-change-ip-address.html"
   to = "/learn/how-to-change-ip-address"
   status = 301
